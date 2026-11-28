@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "huijuan-cli"
+version = "1.1.0"
+description = "绘卷 · 静态图像与版面链路（漫画 / 插图 / 海报 / 传单）：自带判据与工具，无插件时降级为任务包"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "huijuan" }]
+keywords = ["comic", "layout", "poster", "flyer", "gates", "agent-skill"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+]
+
+# 运行期零第三方依赖：Python 3.9+ 标准库即可跑完 P0–P6 并出任务包。
+dependencies = []
+
+[project.optional-dependencies]
+image = ["Pillow>=9.0"]
+print = ["reportlab>=4.0", "pypdf>=3.0"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.scripts]
+huijuan = "core.cli:main"
+
+[tool.setuptools]
+packages = ["core", "tools"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"

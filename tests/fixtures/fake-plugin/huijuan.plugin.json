@@ -1,0 +1,13 @@
+{
+  "schema": "huijuan.plugin/1",
+  "name": "fake-plugin",
+  "version": "0.2.2",
+  "kind": "provider",
+  "entry": { "cli": "bin/huijuan.py", "caps_file": "huijuan.caps.json" },
+  "capabilities": ["render.image", "layout.validate", "job.queue"],
+  "transport": { "http": { "health": "/health" }, "stdio": { "method": "jsonrpc", "frame": "line" } },
+  "compat": { "skill_versions": ">=1.0 <2.0", "python": ">=3.9" },
+  "limits": { "max_jobs": 2, "timeout_s": 60 },
+  "license": { "code": "Apache-2.0", "assets": "excluded" },
+  "_note": "测试用假插件：只声明能力，不实现端点。用于验证握手与升档，不参与出图。"
+}

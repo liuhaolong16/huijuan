@@ -1,0 +1,179 @@
+{
+  "page_id": "PG-01",
+  "episode_id": "EP-01",
+  "canvas": {
+    "width": 1748,
+    "height": 2480
+  },
+  "read_direction": "ltr",
+  "coord_space": "abs",
+  "bbox_format": "xyxy",
+  "summary_caption": "桌上一排待修的旧物：掉漆的收音机、停摆的闹钟、卷边的工具箱，暖光，背景是集市。",
+  "panels": [
+    {
+      "panel": 1,
+      "seq": 1,
+      "panel_id": "P-001",
+      "role": "master",
+      "beat_id": "B-01",
+      "essential": true,
+      "bbox": [
+        -36,
+        -36,
+        1784,
+        2516
+      ],
+      "bleed": true,
+      "area_ratio": 1.0,
+      "note": "桌上一排待修的旧物：掉漆的收音机、停摆的闹钟、卷边的工具箱，暖光，背景是集市。",
+      "desc": "a row of broken household objects on a wooden table, an old radio with chipped paint, a stopped alarm clock, a worn toolbox, warm morning light, outdoor repair market in the background bokeh",
+      "elements": [
+        {
+          "slot": "BG",
+          "z": 1,
+          "type": "background",
+          "bbox": [
+            142,
+            142,
+            1606,
+            1043
+          ],
+          "note": "主视觉：桌上一排待修的旧物：掉漆的收音机、停摆的",
+          "desc": "a row of broken household objects on a wooden table, an old radio with chipped paint, a stopped alarm clock, a worn toolbox, warm morning light, outdoor repair market in the background bokeh",
+          "asset_source": "self"
+        },
+        {
+          "slot": "C",
+          "z": 1,
+          "type": "text",
+          "bbox": [
+            142,
+            1072,
+            1606,
+            1297
+          ],
+          "note": "title：周末旧物修理集市",
+          "desc": "text block: title",
+          "asset_source": "self",
+          "text": {
+            "content": "周末旧物修理集市",
+            "lang": "zh",
+            "font_size": 76
+          }
+        },
+        {
+          "slot": "C_2",
+          "z": 1,
+          "type": "text",
+          "bbox": [
+            142,
+            1326,
+            1606,
+            1438
+          ],
+          "note": "subtitle：11.26 周六 9:00–17:0",
+          "desc": "text block: subtitle",
+          "asset_source": "self",
+          "text": {
+            "content": "11.26 周六 9:00–17:00",
+            "lang": "zh",
+            "font_size": 40
+          }
+        },
+        {
+          "slot": "C_3",
+          "z": 1,
+          "type": "text",
+          "bbox": [
+            142,
+            1467,
+            1606,
+            2007
+          ],
+          "note": "body：带来坏掉的小家电、钟表、衣物。志愿者",
+          "desc": "text block: body",
+          "asset_source": "self",
+          "text": {
+            "content": "带来坏掉的小家电、钟表、衣物。志愿者帮你看，能修就修，不收费。",
+            "lang": "zh",
+            "font_size": 28
+          }
+        },
+        {
+          "slot": "C_5",
+          "z": 1,
+          "type": "text",
+          "bbox": [
+            142,
+            2036,
+            1606,
+            2171
+          ],
+          "note": "cta：扫码报名摊位，或到现场直接排队",
+          "desc": "text block: cta",
+          "asset_source": "self",
+          "text": {
+            "content": "扫码报名摊位，或到现场直接排队",
+            "lang": "zh",
+            "font_size": 38
+          }
+        },
+        {
+          "slot": "C_6",
+          "z": 1,
+          "type": "text",
+          "bbox": [
+            142,
+            2200,
+            1606,
+            2335
+          ],
+          "note": "footer：旧钟表厂 3 号车间 · 咨询 01",
+          "desc": "text block: footer",
+          "asset_source": "self",
+          "text": {
+            "content": "旧钟表厂 3 号车间 · 咨询 010-0000 0000",
+            "lang": "zh",
+            "font_size": 22
+          }
+        },
+        {
+          "slot": "S",
+          "z": 3,
+          "type": "character",
+          "bbox": [
+            229,
+            196,
+            1519,
+            989
+          ],
+          "note": "主体",
+          "desc": "old radio, stopped alarm clock and worn toolbox",
+          "identity": "repair-objects",
+          "asset_source": "self"
+        },
+        {
+          "slot": "QR",
+          "z": 11,
+          "type": "object",
+          "bbox": [
+            1369,
+            2101,
+            1606,
+            2338
+          ],
+          "note": "二维码（静区 4 模块）",
+          "desc": "qr code with quiet zone",
+          "asset_source": "self",
+          "qr": {
+            "modules": 25,
+            "quiet_zone_modules": 4,
+            "ecc": "M",
+            "payload": "https://example.invalid/repair-market-signup",
+            "side_mm": 20
+          }
+        }
+      ]
+    }
+  ]
+}

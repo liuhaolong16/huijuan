@@ -1,0 +1,99 @@
+{
+  "id": "poster/story-1080x1920",
+  "kind": "poster",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "dpi": 72,
+  "bleed_mm": 0,
+  "bleed_px": 0,
+  "margin_px": 75,
+  "safe_mm": 0,
+  "safe_area": [
+    75,
+    75,
+    1005,
+    1845
+  ],
+  "font_scale": 1.0,
+  "regions": [
+    {
+      "id": "VISUAL",
+      "box": [
+        75,
+        75,
+        1005,
+        1181
+      ],
+      "z": 1,
+      "role": "visual",
+      "capacity": {
+        "chars": 0,
+        "font_px": 0
+      }
+    },
+    {
+      "id": "TITLE",
+      "box": [
+        75,
+        1204,
+        1005,
+        1418
+      ],
+      "z": 1,
+      "role": "title",
+      "capacity": {
+        "chars": 18,
+        "font_px": 91
+      }
+    },
+    {
+      "id": "SUB",
+      "box": [
+        75,
+        1441,
+        1005,
+        1548
+      ],
+      "z": 1,
+      "role": "subtitle",
+      "capacity": {
+        "chars": 24,
+        "font_px": 45
+      }
+    },
+    {
+      "id": "BODY",
+      "box": [
+        75,
+        1571,
+        1005,
+        1731
+      ],
+      "z": 1,
+      "role": "body",
+      "capacity": {
+        "chars": 80,
+        "font_px": 30
+      }
+    },
+    {
+      "id": "CTA",
+      "box": [
+        75,
+        1754,
+        1005,
+        1843
+      ],
+      "z": 1,
+      "role": "cta",
+      "capacity": {
+        "chars": 16,
+        "font_px": 38
+      }
+    }
+  ],
+  "panels": [],
+  "_note": "社媒海报：屏幕稿，无出血、无 CMYK"
+}

@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+"""路径无关门：代码/模板/示例/文档里不许出现本机绝对路径。
+
+豁免：`tests/fixtures/`（假插件夹具可以持本机路径？本轮不含绝对路径，仍显式豁免以便将来加夹具）
+以及本文件自身（它必须写出要扫的正则）。
+"""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PATTERNS = [
+    (re.compile(r"[A-Za-z]:\\\\"), "Windows 盘符路径（转义形式）"),
+    (re.compile(r"[A-Za-z]:\\"), "Windows 盘符路径"),
+    (re.compile(r"/Users/"), "macOS 家目录"),
+    (re.compile(r"/home/"), "Linux 家目录"),
+    (re.compile(r"file://"), "file:// 协议"),
+]
+TEXT_EXT = {".py", ".json", ".md", ".toml", ".txt", ".yml", ".yaml"}
+SKIP_DIRS = {".git", "__pycache__", ".huijuan", "pages", "gates", "jobs", "dist", "fixtures"}
+SELF = Path(__file__).resolve()
+
+
+class TestPathLeak(unittest.TestCase):
+    def test_无绝对路径(self):
+        hits = []
+        for p in ROOT.rglob("*"):
+            if not p.is_file() or p.suffix.lower() not in TEXT_EXT:
+                continue
+            if p.resolve() == SELF or any(part in SKIP_DIRS for part in p.parts):
+                continue
+            try:
+                text = p.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            for rx, why in PATTERNS:
+                m = rx.search(text)
+                if m:
+                    hits.append("%s: %s → %r" % (p.relative_to(ROOT), why, text[max(0, m.start() - 20):m.end() + 20]))
+        self.assertEqual(hits, [], "命中绝对路径：\n" + "\n".join(hits[:10]))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

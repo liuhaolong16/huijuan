@@ -1,0 +1,32 @@
+{
+  "schema": "huijuan.spec/1",
+  "title": "夜里修表的人",
+  "kind": "poster",
+  "size": { "width": 3508, "height": 4961 },
+  "audience": "对手作与旧物有兴趣的城市观众，路过看到就想进去",
+  "hierarchy": [
+    { "level": 1, "role": "title", "size_px": 263, "text": "夜里修表的人" },
+    { "level": 2, "role": "subtitle", "size_px": 140 },
+    { "level": 3, "role": "body", "size_px": 91 }
+  ],
+  "constraints": [
+    "不要人物特写，主体是器物与光",
+    "标题只用一种字体，不加描边",
+    "二维码放在右下，四周留白"
+  ],
+  "license_class": "apache",
+  "deliverables": ["html"],
+  "colorspace": "CMYK",
+  "dpi": 300,
+  "items": [
+    { "role": "title", "level": 1, "text": "夜里修表的人" },
+    { "role": "subtitle", "level": 2, "text": "个人器物展 · 11.26–12.10" },
+    { "role": "body", "level": 3, "text": "四十七只旧表与它们的修理记录。免费入场，周一闭馆。" },
+    { "role": "cta", "level": 4, "text": "扫码预约入场" },
+    { "role": "footer", "level": 5, "text": "旧钟表厂 3 号车间 · 地铁 2 号线钟厂站" }
+  ],
+  "contrast_pairs": [
+    { "role": "title", "fg": "#111111", "bg": "#FFFFFF", "large": true },
+    { "role": "body", "fg": "#222222", "bg": "#FFFFFF" }
+  ]
+}

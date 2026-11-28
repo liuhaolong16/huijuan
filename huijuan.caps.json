@@ -1,0 +1,46 @@
+{
+  "schema": "huijuan.caps/1",
+  "skill": "huijuan",
+  "version": "1.0.0",
+  "capabilities": [
+    {
+      "id": "render.image",
+      "handler": "core.cli:cmd_render",
+      "requires_plugin": false,
+      "fallback": "text-only 任务包（state=queued_text）",
+      "paid": true,
+      "confirm_required": true,
+      "_note": "真出图会花钱；不传 confirm 只 dryRun。无执行器时不产像素也不报错。"
+    },
+    {
+      "id": "layout.validate",
+      "handler": "core.gates:run_gates",
+      "requires_plugin": false,
+      "fallback": "内置几何/容量/对比度计算",
+      "paid": false
+    },
+    {
+      "id": "asset.store",
+      "handler": null,
+      "requires_plugin": true,
+      "fallback": "项目内相对路径（pages/ dist/），不依赖插件存储",
+      "paid": false,
+      "_note": "M4 才接线；当前素材只落项目目录。"
+    },
+    {
+      "id": "job.queue",
+      "handler": "tools.task_pack:make_jobs",
+      "requires_plugin": false,
+      "fallback": "jobs/*.jsonl（幂等 job_id）",
+      "paid": false
+    },
+    {
+      "id": "model.list",
+      "handler": "core.env:probe_executors",
+      "requires_plugin": true,
+      "fallback": "只报本机执行器是否可达，不猜模型清单",
+      "paid": false
+    }
+  ],
+  "error_codes": ["E_PLUGIN_DOWN", "E_AUTH", "E_CAP_MISSING", "E_VERSION", "E_TIMEOUT", "E_BAD_OUTPUT", "E_LICENSE"]
+}

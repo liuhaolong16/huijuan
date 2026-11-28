@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huijuan.local/schemas/project.schema.json",
+  "title": "huijuan 项目（project.json）",
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "kind",
+    "size"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "huijuan.project/1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ]
+    },
+    "size": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16
+        }
+      }
+    },
+    "medium": {
+      "enum": [
+        "page",
+        "strip",
+        "webtoon",
+        "single"
+      ]
+    },
+    "template": {
+      "type": "string"
+    },
+    "license_class": {
+      "enum": [
+        "apache",
+        "community",
+        "research-only",
+        "custom"
+      ]
+    },
+    "delivery": {
+      "enum": [
+        "single_pages",
+        "pdf",
+        "long_strip",
+        "html"
+      ]
+    },
+    "colorspace": {
+      "enum": [
+        "sRGB",
+        "CMYK"
+      ]
+    },
+    "has_alpha": {
+      "type": "boolean"
+    },
+    "plugin": {
+      "type": "string",
+      "description": "可选：插件端点或目录；不写则走探测链"
+    },
+    "baseline": {
+      "type": "string",
+      "description": "可选：上一话签名文件（相对项目根）"
+    },
+    "root_relative": {
+      "type": "boolean",
+      "description": "恒 true：项目内路径一律相对项目根"
+    },
+    "read_direction": {
+      "enum": [
+        "rtl",
+        "ltr",
+        "ttb"
+      ]
+    },
+    "episode_id": {
+      "type": "string"
+    },
+    "margin_px": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bleed_mm": {
+      "type": "number",
+      "minimum": 0
+    },
+    "safe_mm": {
+      "type": "number",
+      "minimum": 0
+    },
+    "dpi": {
+      "type": "integer",
+      "minimum": 72
+    },
+    "commercial": {
+      "type": "boolean"
+    },
+    "size_align": {
+      "type": "integer",
+      "description": "编译器要求的对齐倍数（来自工作流探测，不写死 16）"
+    },
+    "fonts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "font_substitution": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "默认渲染声明（model_id/variant/seed/license_class/size/colorspace/has_alpha）"
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "contrast_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  }
+}

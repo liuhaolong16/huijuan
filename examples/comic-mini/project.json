@@ -1,0 +1,39 @@
+{
+  "schema": "huijuan.project/1",
+  "name": "comic-mini",
+  "kind": "comic",
+  "size": { "width": 1080, "height": 1920 },
+  "medium": "strip",
+  "template": "comic/strip-4",
+  "read_direction": "ltr",
+  "episode_id": "EP-01",
+  "license_class": "apache",
+  "delivery": "html",
+  "colorspace": "sRGB",
+  "has_alpha": false,
+  "commercial": false,
+  "margin_px": 40,
+  "bleed_mm": 0,
+  "safe_mm": 0,
+  "dpi": 300,
+  "fonts": ["思源黑体"],
+  "font_substitution": [
+    { "want": "思源黑体", "hit": "Microsoft YaHei", "how": "substitute" }
+  ],
+  "baseline": ".huijuan/baseline.json",
+  "render": {
+    "model_id": "moss-image",
+    "variant": "int8-convrot",
+    "seed": 20261126,
+    "license_class": "apache",
+    "size": "1080x1920",
+    "colorspace": "sRGB",
+    "has_alpha": false,
+    "state": "queued_text"
+  },
+  "style": {
+    "en": "anime line art, flat cel shading, clean linework, neutral daylight white balance",
+    "zh": "二次元线条，平涂赛璐璐，线条干净，中性日光白平衡"
+  },
+  "root_relative": true
+}

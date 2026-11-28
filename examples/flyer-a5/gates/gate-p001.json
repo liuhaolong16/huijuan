@@ -1,0 +1,445 @@
+{
+  "schema": "huijuan.gate/1",
+  "page": "PG-01",
+  "kind": "flyer",
+  "criteria_digest": "sha256:d315f8df8f336d2c17762db0f6cc1f8e2bbd9b7d8948c625ca651e51f5cf635d",
+  "locked_at": "2026-11-27T01:26:08+08:00",
+  "layers": [
+    "p",
+    "u"
+  ],
+  "counts": {
+    "expected": 18,
+    "ran": 18,
+    "undetermined": 0,
+    "pass": 18,
+    "retry": 0,
+    "escalate": 0,
+    "override": 0
+  },
+  "entries": [
+    {
+      "gate": "P1",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "bleed_mm": 3.05,
+        "edges": [
+          {
+            "left": true,
+            "top": true,
+            "right": true,
+            "bottom": true
+          }
+        ],
+        "required": 3,
+        "dpi": 300
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P2",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "safe_mm": 5.0,
+        "violations": []
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P3",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "sizes": [
+          131,
+          70,
+          45
+        ],
+        "ratios": [
+          1.87,
+          1.56
+        ]
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P4",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "lines": 1,
+        "weight": "bold"
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P5",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "cta": true,
+        "declared": true
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P6",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "quiet_zone": [
+          {
+            "modules": 25,
+            "quiet_zone_modules": 4,
+            "side_px": 237,
+            "side_mm": 20.07,
+            "module_px": 7.18,
+            "quiet_zone_mm": 28.72,
+            "ecc": "M",
+            "payload_declared": true,
+            "panel": 1
+          }
+        ],
+        "side_mm": [
+          20.07
+        ],
+        "module_px": [
+          7.18
+        ],
+        "problems": [],
+        "dpi": 300
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P7",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "rows": [
+          {
+            "role": "title",
+            "level": 1,
+            "value": 31.4,
+            "unit": "pt"
+          },
+          {
+            "role": "subtitle",
+            "level": 2,
+            "value": 16.8,
+            "unit": "pt"
+          },
+          {
+            "role": "body",
+            "level": 3,
+            "value": 10.8,
+            "unit": "pt"
+          }
+        ],
+        "mode": "print",
+        "dpi": 300,
+        "required": 7
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P8",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "pairs": [
+          {
+            "role": "title",
+            "ratio": 15.44,
+            "required": 3.0
+          },
+          {
+            "role": "body",
+            "ratio": 12.73,
+            "required": 4.5
+          }
+        ],
+        "worst": null,
+        "required": 4.5
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P9",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "colorspace": "CMYK",
+        "required": "CMYK",
+        "declared": true
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P10",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "items": 5,
+        "whitespace_ratio": 0.364,
+        "limit": 7,
+        "covered_ratio": 0.636,
+        "required_whitespace": 0.25
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U1",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "files": [
+          {
+            "file": "p001.json",
+            "exists": true,
+            "bytes": 4891,
+            "decode_ok": true
+          },
+          {
+            "file": "p001.prompt.json",
+            "exists": true,
+            "bytes": 2521,
+            "decode_ok": true
+          }
+        ],
+        "bytes": 7412,
+        "decode_ok": true,
+        "basis": "declared"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U2",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "declared": [
+          1748,
+          2480
+        ],
+        "actual": [
+          1748,
+          2480
+        ],
+        "px_diff": 0,
+        "ratio_diff": 0.0
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U3",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "dpi": 300,
+        "min_side": 1748,
+        "mode": "print"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U4",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "colorspace": "CMYK",
+        "required": "CMYK",
+        "basis": "declared"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U5",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "has_alpha": false,
+        "basis": "declared",
+        "background": "CMYK"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U6",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "items": [
+          {
+            "text": "周末旧物修理集市",
+            "est_width": 608.0,
+            "box_width": 1464,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 1,
+            "slot": "C"
+          },
+          {
+            "text": "11.26 周六 9:00–17:00",
+            "est_width": 422.0,
+            "box_width": 1464,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 1,
+            "slot": "C_2"
+          },
+          {
+            "text": "带来坏掉的小家电、钟表、衣物。志愿者帮你看，能修",
+            "est_width": 868.0,
+            "box_width": 1464,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 1,
+            "slot": "C_3"
+          },
+          {
+            "text": "扫码报名摊位，或到现场直接排队",
+            "est_width": 570.0,
+            "box_width": 1464,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 1,
+            "slot": "C_5"
+          },
+          {
+            "text": "旧钟表厂 3 号车间 · 咨询 010-0000",
+            "est_width": 398.2,
+            "box_width": 1464,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 1,
+            "slot": "C_6"
+          }
+        ],
+        "worst_overflow": 0.0,
+        "est_width": 608.0,
+        "box_width": 1464
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U7",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "declared": [
+          "思源黑体"
+        ],
+        "found": [
+          {
+            "want": "思源黑体",
+            "hit": "Noto Sans CJK SC",
+            "how": "substitute"
+          }
+        ],
+        "substitution": [],
+        "embedded": null,
+        "note": ""
+      },
+      "attribution": "asset",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U8",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "asset_source": [
+          {
+            "slot": "BG",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C_2",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C_3",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C_5",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C_6",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "S",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "QR",
+            "panel": 1,
+            "asset_source": "self"
+          }
+        ],
+        "license_class": "apache",
+        "commercial": false,
+        "missing_source": [],
+        "license_violation": []
+      },
+      "attribution": "asset",
+      "status_class": "frozen",
+      "round": 1
+    }
+  ],
+  "overrides": []
+}

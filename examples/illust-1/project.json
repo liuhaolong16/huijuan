@@ -1,0 +1,26 @@
+{
+  "schema": "huijuan.project/1",
+  "name": "illust-1",
+  "kind": "illust",
+  "size": {
+    "width": 1080,
+    "height": 1080
+  },
+  "medium": "single",
+  "template": "illust/square-1080",
+  "read_direction": "ltr",
+  "episode_id": "EP-01",
+  "license_class": "apache",
+  "delivery": "html",
+  "colorspace": "sRGB",
+  "has_alpha": false,
+  "commercial": false,
+  "margin_px": 54,
+  "bleed_mm": 0.0,
+  "safe_mm": 0.0,
+  "dpi": 72,
+  "fonts": [
+    "思源黑体"
+  ],
+  "root_relative": true
+}

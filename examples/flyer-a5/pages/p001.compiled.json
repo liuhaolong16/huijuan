@@ -1,0 +1,99 @@
+{
+  "page_id": "PG-01",
+  "canvas": {
+    "width": 1748,
+    "height": 2480
+  },
+  "coord_space": "abs_centralized",
+  "bbox_format": "yxyx",
+  "boxes": [
+    {
+      "panel": 1,
+      "slot": "BG",
+      "type": "background",
+      "bbox": [
+        -1098,
+        -732,
+        -197,
+        732
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "C",
+      "type": "text",
+      "bbox": [
+        -168,
+        -732,
+        57,
+        732
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "C_2",
+      "type": "text",
+      "bbox": [
+        86,
+        -732,
+        198,
+        732
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "C_3",
+      "type": "text",
+      "bbox": [
+        227,
+        -732,
+        767,
+        732
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "C_5",
+      "type": "text",
+      "bbox": [
+        796,
+        -732,
+        931,
+        732
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "C_6",
+      "type": "text",
+      "bbox": [
+        960,
+        -732,
+        1095,
+        732
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "S",
+      "type": "character",
+      "bbox": [
+        -1044,
+        -645,
+        -251,
+        645
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "QR",
+      "type": "object",
+      "bbox": [
+        861,
+        495,
+        1098,
+        732
+      ]
+    }
+  ]
+}

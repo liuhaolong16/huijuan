@@ -1,0 +1,26 @@
+{
+  "schema": "huijuan.project/1",
+  "name": "poster-a3",
+  "kind": "poster",
+  "size": {
+    "width": 3508,
+    "height": 4961
+  },
+  "medium": "single",
+  "template": "poster/a3-portrait",
+  "read_direction": "ltr",
+  "episode_id": "EP-01",
+  "license_class": "apache",
+  "delivery": "html",
+  "colorspace": "CMYK",
+  "has_alpha": false,
+  "commercial": false,
+  "margin_px": 236,
+  "bleed_mm": 3.0,
+  "safe_mm": 5.0,
+  "dpi": 300,
+  "fonts": [
+    "思源黑体"
+  ],
+  "root_relative": true
+}

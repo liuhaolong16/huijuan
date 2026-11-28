@@ -1,0 +1,25 @@
+{
+  "schema": "huijuan.breakdown/1",
+  "kind": "flyer",
+  "summary_caption": "桌上一排待修的旧物：掉漆的收音机、停摆的闹钟、卷边的工具箱，暖光，背景是集市。",
+  "visual": {
+    "desc": "a row of broken household objects on a wooden table, an old radio with chipped paint, a stopped alarm clock, a worn toolbox, warm morning light, outdoor repair market in the background bokeh",
+    "subject_desc": "old radio, stopped alarm clock and worn toolbox",
+    "identity": "repair-objects",
+    "asset_source": "self"
+  },
+  "items": [
+    { "role": "title", "text": "周末旧物修理集市" },
+    { "role": "subtitle", "text": "11.26 周六 9:00–17:00" },
+    { "role": "body", "text": "带来坏掉的小家电、钟表、衣物。志愿者帮你看，能修就修，不收费。" },
+    { "role": "cta", "text": "扫码报名摊位，或到现场直接排队" },
+    { "role": "footer", "text": "旧钟表厂 3 号车间 · 咨询 010-0000 0000" }
+  ],
+  "qr": {
+    "modules": 25,
+    "quiet_zone_modules": 4,
+    "ecc": "M",
+    "payload": "https://example.invalid/repair-market-signup",
+    "side_mm": 20
+  }
+}

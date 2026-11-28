@@ -1,0 +1,5 @@
+# 全仓禁用行尾转换（与 aigc-plugin 同一约定）：
+# 本仓参与 self-evolve 的「改后必验 / 不过字节还原」，字节级比对是判据前提。
+# Windows 下 core.autocrlf=true 会在 checkout 时把 LF 改成 CRLF，让生成物与盘上文件
+# 的大小/hash 全部判「漂移」。`* -text` 对文本与二进制都不做转换，存什么就是什么。
+* -text

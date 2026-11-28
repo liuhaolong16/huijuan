@@ -1,0 +1,40 @@
+{
+  "schema": "huijuan.prompt/1",
+  "page_id": "PG-01",
+  "style": {
+    "en": "anime line art, flat cel shading, clean linework",
+    "zh": "二次元线条，平涂赛璐璐，线条干净"
+  },
+  "panels": [
+    {
+      "panel": 1,
+      "prompt_en": "panel 1, MS shot, camera at eye height, a person under a shop awning holding a paper bag, puddles reflecting pale sky light, a vendor closing a stall far away, rain almost stopped, muted blue-grey palette, soft overcast light, with speech balloon reading: 雨停之前, anime line art, flat cel shading, clean linework",
+      "prompt_zh": "第1格，机位平视，雨要停了：屋檐下抱着纸袋的人，脚边积水映着天光，远处有人在收摊。，气泡文字：雨停之前，二次元线条，平涂赛璐璐，线条干净",
+      "negative": [
+        "text artifacts",
+        "extra limbs",
+        "watermark",
+        "low contrast"
+      ],
+      "text_items": [
+        {
+          "content": "雨停之前",
+          "lang": "zh",
+          "font_size": 64
+        }
+      ],
+      "slots": [
+        "BG",
+        "S",
+        "C"
+      ]
+    }
+  ],
+  "criteria_digest": "sha256:d315f8df8f336d2c17762db0f6cc1f8e2bbd9b7d8948c625ca651e51f5cf635d",
+  "generated_by": "huijuan/prompt@1.0.0",
+  "lint": {
+    "ok": true,
+    "problems": [],
+    "panels": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "huijuan.project/1",
+  "name": "flyer-a5",
+  "kind": "flyer",
+  "size": {
+    "width": 1748,
+    "height": 2480
+  },
+  "medium": "single",
+  "template": "flyer/a5-portrait",
+  "read_direction": "ltr",
+  "episode_id": "EP-01",
+  "license_class": "apache",
+  "delivery": "html",
+  "colorspace": "CMYK",
+  "has_alpha": false,
+  "commercial": false,
+  "margin_px": 142,
+  "bleed_mm": 3.0,
+  "safe_mm": 5.0,
+  "dpi": 300,
+  "fonts": [
+    "思源黑体"
+  ],
+  "root_relative": true
+}

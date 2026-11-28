@@ -1,0 +1,234 @@
+{
+  "schema": "huijuan.gate/1",
+  "page": "PG-01",
+  "kind": "illust",
+  "criteria_digest": "sha256:d315f8df8f336d2c17762db0f6cc1f8e2bbd9b7d8948c625ca651e51f5cf635d",
+  "locked_at": "2026-11-27T01:26:09+08:00",
+  "layers": [
+    "p",
+    "u"
+  ],
+  "counts": {
+    "expected": 10,
+    "ran": 10,
+    "undetermined": 0,
+    "pass": 10,
+    "retry": 0,
+    "escalate": 0,
+    "override": 0
+  },
+  "entries": [
+    {
+      "gate": "P7",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "rows": [
+          {
+            "role": "title",
+            "level": 1,
+            "value": 64,
+            "unit": "px"
+          },
+          {
+            "role": "body",
+            "level": 2,
+            "value": 32,
+            "unit": "px"
+          }
+        ],
+        "mode": "screen",
+        "dpi": 72,
+        "required": 16
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "P8",
+      "group": "P",
+      "verdict": "PASS",
+      "evidence": {
+        "pairs": [
+          {
+            "role": "title",
+            "ratio": 16.82,
+            "required": 3.0
+          }
+        ],
+        "worst": null,
+        "required": 4.5
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U1",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "files": [
+          {
+            "file": "p001.json",
+            "exists": true,
+            "bytes": 2278,
+            "decode_ok": true
+          },
+          {
+            "file": "p001.prompt.json",
+            "exists": true,
+            "bytes": 1344,
+            "decode_ok": true
+          }
+        ],
+        "bytes": 3622,
+        "decode_ok": true,
+        "basis": "declared"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U2",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "declared": [
+          1080,
+          1080
+        ],
+        "actual": [
+          1080,
+          1080
+        ],
+        "px_diff": 0,
+        "ratio_diff": 0.0
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U3",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "min_side": 1080,
+        "mode": "screen",
+        "basis": "declared"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U4",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "colorspace": "sRGB",
+        "required": "sRGB",
+        "basis": "declared"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U5",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "has_alpha": false,
+        "basis": "declared",
+        "background": "sRGB"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U6",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "items": [
+          {
+            "text": "雨停之前",
+            "est_width": 256.0,
+            "box_width": 972,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 1,
+            "slot": "C"
+          }
+        ],
+        "worst_overflow": 0.0,
+        "est_width": 256.0,
+        "box_width": 972
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U7",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "declared": [
+          "思源黑体"
+        ],
+        "found": [
+          {
+            "want": "思源黑体",
+            "hit": "Noto Sans CJK SC",
+            "how": "substitute"
+          }
+        ],
+        "substitution": [],
+        "embedded": null,
+        "note": ""
+      },
+      "attribution": "asset",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U8",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "asset_source": [
+          {
+            "slot": "BG",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "S",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C",
+            "panel": 1,
+            "asset_source": "self"
+          }
+        ],
+        "license_class": "apache",
+        "commercial": false,
+        "missing_source": [],
+        "license_violation": []
+      },
+      "attribution": "asset",
+      "status_class": "frozen",
+      "round": 1
+    }
+  ],
+  "overrides": []
+}

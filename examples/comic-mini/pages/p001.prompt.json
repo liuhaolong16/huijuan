@@ -1,0 +1,106 @@
+{
+  "schema": "huijuan.prompt/1",
+  "page_id": "PG-01",
+  "style": {
+    "en": "anime line art, flat cel shading, clean linework, neutral daylight white balance",
+    "zh": "二次元线条，平涂赛璐璐，线条干净，中性日光白平衡"
+  },
+  "panels": [
+    {
+      "panel": 1,
+      "prompt_en": "panel 1, FS shot, camera at eye height, wide shot of a shabby watchmaker workshop at night, MIGUEL stands with his back to camera in the foreground, a worn guitar rests on the workbench, warm desk lamp light, with speech balloon reading: 埃克特？, anime line art, flat cel shading, clean linework, neutral daylight white balance",
+      "prompt_zh": "第1格，全身，机位平视，黑发青年（米格尔）背对镜头站在工坊台面前，交代空间与灯位；关键道具：台面上的旧吉他，气泡文字：埃克特？，二次元线条，平涂赛璐璐，线条干净，中性日光白平衡",
+      "negative": [
+        "text artifacts",
+        "extra limbs",
+        "watermark",
+        "low contrast"
+      ],
+      "text_items": [
+        {
+          "content": "埃克特？",
+          "lang": "zh",
+          "font_size": 30
+        }
+      ],
+      "slots": [
+        "F",
+        "BG",
+        "S",
+        "C"
+      ]
+    },
+    {
+      "panel": 2,
+      "prompt_en": "panel 2, MS shot, camera at eye height, medium shot of the worn guitar and scattered watch parts on the workbench, dust in the lamplight, with speech balloon reading: 他走了, anime line art, flat cel shading, clean linework, neutral daylight white balance",
+      "prompt_zh": "第2格，中景，机位平视，同空间的连接镜：台面特写，旧吉他占画面主体；作用是把视线从人引到物，气泡文字：他走了，二次元线条，平涂赛璐璐，线条干净，中性日光白平衡",
+      "negative": [
+        "text artifacts",
+        "extra limbs",
+        "watermark",
+        "low contrast"
+      ],
+      "text_items": [
+        {
+          "content": "他走了",
+          "lang": "zh",
+          "font_size": 30
+        }
+      ],
+      "slots": [
+        "F",
+        "BG",
+        "S",
+        "C"
+      ]
+    },
+    {
+      "panel": 3,
+      "prompt_en": "panel 3, CU shot, camera at eye height, close-up of MIGUEL's face, eyes lowered, tired and quiet, soft lamp light from the left, with speech balloon reading: ……, anime line art, flat cel shading, clean linework, neutral daylight white balance",
+      "prompt_zh": "第3格，特写，机位平视，米格尔正面特写，眼睛半垂；这格是情绪落点，不给动作，气泡文字：……，二次元线条，平涂赛璐璐，线条干净，中性日光白平衡",
+      "negative": [
+        "text artifacts",
+        "extra limbs",
+        "watermark",
+        "low contrast"
+      ],
+      "text_items": [
+        {
+          "content": "……",
+          "lang": "zh",
+          "font_size": 30
+        }
+      ],
+      "slots": [
+        "F",
+        "BG",
+        "S",
+        "C"
+      ]
+    },
+    {
+      "panel": 4,
+      "prompt_en": "panel 4, WS shot, camera at eye height, wide shot of an empty wooden chair in the workshop, the guitar leaning against it, no people, anime line art, flat cel shading, clean linework, neutral daylight white balance",
+      "prompt_zh": "第4格，全景，机位平视，收束镜：空椅子与吉他，人不在画面里；作用是留白，二次元线条，平涂赛璐璐，线条干净，中性日光白平衡",
+      "negative": [
+        "text artifacts",
+        "extra limbs",
+        "watermark",
+        "low contrast"
+      ],
+      "text_items": [],
+      "slots": [
+        "F",
+        "BG",
+        "S"
+      ]
+    }
+  ],
+  "criteria_digest": "sha256:d315f8df8f336d2c17762db0f6cc1f8e2bbd9b7d8948c625ca651e51f5cf635d",
+  "generated_by": "huijuan/prompt@1.0.0",
+  "lint": {
+    "ok": true,
+    "problems": [],
+    "panels": 4
+  }
+}

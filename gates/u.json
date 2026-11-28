@@ -1,0 +1,215 @@
+{
+  "schema": "huijuan.gates/1",
+  "group": "U",
+  "count": 8,
+  "gates": [
+    {
+      "gate": "U1",
+      "group": "U",
+      "name": "产物存在可读",
+      "layer": "run",
+      "kinds": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ],
+      "status_class": "frozen",
+      "threshold": {},
+      "evidence": [
+        "files",
+        "bytes",
+        "decode_ok",
+        "basis"
+      ],
+      "on_fail": "RETRY",
+      "attribution": "param",
+      "legacy_id": "",
+      "ref": ""
+    },
+    {
+      "gate": "U2",
+      "group": "U",
+      "name": "尺寸与比例",
+      "layer": "run",
+      "kinds": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ],
+      "status_class": "frozen",
+      "threshold": {
+        "px_tolerance": 2,
+        "ratio_tolerance": 0.005
+      },
+      "evidence": [
+        "declared",
+        "actual",
+        "px_diff",
+        "ratio_diff"
+      ],
+      "on_fail": "RETRY",
+      "attribution": "param",
+      "legacy_id": "",
+      "ref": ""
+    },
+    {
+      "gate": "U3",
+      "group": "U",
+      "name": "分辨率达标",
+      "layer": "run",
+      "kinds": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ],
+      "status_class": "frozen",
+      "threshold": {
+        "print_dpi_min": 300,
+        "screen_min_side": 1080
+      },
+      "evidence": [
+        "dpi",
+        "min_side",
+        "mode"
+      ],
+      "on_fail": "RETRY",
+      "attribution": "param",
+      "legacy_id": "",
+      "ref": ""
+    },
+    {
+      "gate": "U4",
+      "group": "U",
+      "name": "色彩空间",
+      "layer": "run",
+      "kinds": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ],
+      "status_class": "frozen",
+      "threshold": {
+        "screen": "sRGB",
+        "print": "CMYK"
+      },
+      "evidence": [
+        "colorspace",
+        "profile",
+        "basis"
+      ],
+      "on_fail": "ESCALATE",
+      "attribution": "param",
+      "legacy_id": "",
+      "ref": ""
+    },
+    {
+      "gate": "U5",
+      "group": "U",
+      "name": "透明与底色",
+      "layer": "run",
+      "kinds": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ],
+      "status_class": "frozen",
+      "threshold": {
+        "white_bg_no_alpha": true
+      },
+      "evidence": [
+        "has_alpha",
+        "background",
+        "basis"
+      ],
+      "on_fail": "RETRY",
+      "attribution": "param",
+      "legacy_id": "",
+      "ref": ""
+    },
+    {
+      "gate": "U6",
+      "group": "U",
+      "name": "文字溢出",
+      "layer": "page",
+      "kinds": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ],
+      "status_class": "frozen",
+      "threshold": {
+        "overflow_ratio_max": 0.0
+      },
+      "evidence": [
+        "items",
+        "est_width",
+        "box_width",
+        "overflow_ratio"
+      ],
+      "on_fail": "RETRY",
+      "attribution": "layout",
+      "legacy_id": "",
+      "ref": ""
+    },
+    {
+      "gate": "U7",
+      "group": "U",
+      "name": "字体可用性",
+      "layer": "run",
+      "kinds": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ],
+      "status_class": "frozen",
+      "threshold": {
+        "require_pdf_embedding": true
+      },
+      "evidence": [
+        "declared",
+        "found",
+        "substitution",
+        "embedded"
+      ],
+      "on_fail": "RETRY",
+      "attribution": "asset",
+      "legacy_id": "",
+      "ref": ""
+    },
+    {
+      "gate": "U8",
+      "group": "U",
+      "name": "素材来源与许可",
+      "layer": "run",
+      "kinds": [
+        "comic",
+        "illust",
+        "poster",
+        "flyer"
+      ],
+      "status_class": "frozen",
+      "threshold": {
+        "require_asset_source": true,
+        "commercial_forbidden": [
+          "research-only"
+        ]
+      },
+      "evidence": [
+        "asset_source",
+        "license_class",
+        "commercial"
+      ],
+      "on_fail": "ESCALATE",
+      "attribution": "asset",
+      "legacy_id": "",
+      "ref": ""
+    }
+  ]
+}

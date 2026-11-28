@@ -1,0 +1,10 @@
+{
+  "_note": "上一话（EP-00）的版式签名。C9 拿它与本页比对，距离 ≤ drift_max 即通过。",
+  "signature": {
+    "panels": 4,
+    "gutter": 20,
+    "margin": 40,
+    "aspect": 0.5625,
+    "density": 1.80
+  }
+}

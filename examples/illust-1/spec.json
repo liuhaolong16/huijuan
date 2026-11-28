@@ -1,0 +1,26 @@
+{
+  "schema": "huijuan.spec/1",
+  "title": "雨停之前",
+  "kind": "illust",
+  "size": { "width": 1080, "height": 1080 },
+  "audience": "读者配图 / 社媒单图，情绪向，不承载行动指令",
+  "hierarchy": [
+    { "level": 1, "role": "title", "size_px": 64, "text": "雨停之前" },
+    { "level": 2, "role": "body", "size_px": 32 }
+  ],
+  "constraints": [
+    "一张主视觉，不要拼图",
+    "标题只占底部一行",
+    "不写字号小于 24 的说明文字"
+  ],
+  "license_class": "apache",
+  "deliverables": ["html"],
+  "colorspace": "sRGB",
+  "dpi": 72,
+  "items": [
+    { "role": "title", "level": 1, "text": "雨停之前" }
+  ],
+  "contrast_pairs": [
+    { "role": "title", "fg": "#0B0B0B", "bg": "#E8EEF2", "large": true }
+  ]
+}

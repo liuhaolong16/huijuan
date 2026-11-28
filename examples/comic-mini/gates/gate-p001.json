@@ -1,0 +1,795 @@
+{
+  "schema": "huijuan.gate/1",
+  "page": "PG-01",
+  "kind": "comic",
+  "criteria_digest": "sha256:d315f8df8f336d2c17762db0f6cc1f8e2bbd9b7d8948c625ca651e51f5cf635d",
+  "locked_at": "2026-11-27T01:25:58+08:00",
+  "layers": [
+    "c",
+    "s",
+    "u"
+  ],
+  "counts": {
+    "expected": 31,
+    "ran": 31,
+    "undetermined": 0,
+    "pass": 31,
+    "retry": 0,
+    "escalate": 0,
+    "override": 0
+  },
+  "entries": [
+    {
+      "gate": "C1",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "checked": 1,
+        "mismatch": 0,
+        "detail": []
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C2",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "dup_subjects": [],
+        "char_bbox_w": [
+          640,
+          640,
+          640,
+          640
+        ]
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C3",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "gutter_min_px": 20,
+        "required": 20,
+        "overlaps": [],
+        "bubble_ratio": [],
+        "over_by": 0,
+        "bubble_range": {
+          "w": [
+            0.15,
+            0.55
+          ],
+          "h": [
+            0.08,
+            0.4
+          ]
+        }
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C4",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "read_direction": "ltr",
+        "inversions": 0,
+        "seq": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C5",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "elements": 15,
+        "multi_owner": [],
+        "missing": []
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C6",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "panel": 1,
+        "overflow_ratio": 0.0,
+        "load_ratio": 0.0088,
+        "load_panel": 1,
+        "limit": 0.0,
+        "load_limit": 0.12
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C7",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "panels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ambiguous": 0,
+        "detail": []
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C8",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "min_font_px": 24.0,
+        "small": [],
+        "clipped": [],
+        "contrast": "not_declared"
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C9",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "signature": {
+          "panels": 4,
+          "gutter": 20,
+          "margin": 40,
+          "aspect": 0.5625,
+          "density": 1.8582
+        },
+        "baseline": {
+          "panels": 4,
+          "gutter": 20,
+          "margin": 40,
+          "aspect": 0.5625,
+          "density": 1.8
+        },
+        "distance": 0.0065,
+        "limit": 0.15
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C10",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "template_slots": {
+          "P1": [
+            "BG",
+            "C",
+            "F",
+            "S"
+          ],
+          "P2": [
+            "BG",
+            "C",
+            "F",
+            "S"
+          ],
+          "P3": [
+            "BG",
+            "C",
+            "F",
+            "S"
+          ],
+          "P4": [
+            "BG",
+            "C",
+            "F",
+            "S"
+          ]
+        },
+        "missing": [],
+        "extra": []
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C11",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "panels": 4,
+        "conflicts": [],
+        "conflicts_count": 0
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C12",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "missing": [],
+        "render": {
+          "model_id": "moss-image",
+          "variant": "int8-convrot",
+          "seed": 20261126,
+          "license_class": "apache",
+          "size": "1080x1920",
+          "colorspace": "sRGB",
+          "has_alpha": false,
+          "state": "queued_text"
+        }
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C13",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "master_count": 2,
+        "cropped": []
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C14",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "emphasis_count": 4,
+        "area_ratio": 0.312,
+        "required": 0.08
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "C15",
+      "group": "C",
+      "verdict": "PASS",
+      "evidence": {
+        "pair_intent": [
+          "人与物并置：人还在问，物已经回答"
+        ],
+        "human_review": "sample"
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "S1",
+      "group": "S",
+      "verdict": "PASS",
+      "evidence": {
+        "shots": [
+          "FS",
+          "MS",
+          "CU",
+          "WS"
+        ],
+        "steps": [
+          1,
+          2,
+          -4
+        ],
+        "same_run": 1
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "S2",
+      "group": "S",
+      "verdict": "PASS",
+      "evidence": {
+        "eyeline_y": [
+          [
+            1,
+            806
+          ],
+          [
+            2,
+            806
+          ],
+          [
+            3,
+            806
+          ],
+          [
+            4,
+            806
+          ]
+        ],
+        "delta": 0,
+        "ratio": 0.0,
+        "limit": 0.04,
+        "calibration": "provisional"
+      },
+      "attribution": "asset",
+      "status_class": "provisional",
+      "round": 1
+    },
+    {
+      "gate": "S3",
+      "group": "S",
+      "verdict": "PASS",
+      "evidence": {
+        "horizon_y": [
+          [
+            1,
+            1056
+          ],
+          [
+            2,
+            1056
+          ],
+          [
+            3,
+            1056
+          ],
+          [
+            4,
+            1056
+          ]
+        ],
+        "delta": 0,
+        "ratio": 0.0,
+        "limit": 0.03,
+        "calibration": "provisional"
+      },
+      "attribution": "param",
+      "status_class": "provisional",
+      "round": 1
+    },
+    {
+      "gate": "S4",
+      "group": "S",
+      "verdict": "PASS",
+      "evidence": {
+        "panels": [
+          {
+            "panel": 1,
+            "focus_ratio": 0.312
+          },
+          {
+            "panel": 2,
+            "focus_ratio": 0.312
+          },
+          {
+            "panel": 3,
+            "focus_ratio": 0.312
+          },
+          {
+            "panel": 4,
+            "focus_ratio": 0.312
+          }
+        ],
+        "out_of_range": [],
+        "calibration": "provisional"
+      },
+      "attribution": "structure",
+      "status_class": "provisional",
+      "round": 1
+    },
+    {
+      "gate": "S5",
+      "group": "S",
+      "verdict": "PASS",
+      "evidence": {
+        "motion_dirs": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "conflicts": [],
+        "calibration": "provisional"
+      },
+      "attribution": "layout",
+      "status_class": "provisional",
+      "round": 1
+    },
+    {
+      "gate": "S6",
+      "group": "S",
+      "verdict": "PASS",
+      "evidence": {
+        "shot_types": [
+          [
+            1,
+            "normal"
+          ],
+          [
+            2,
+            "normal"
+          ],
+          [
+            3,
+            "normal"
+          ],
+          [
+            4,
+            "normal"
+          ]
+        ],
+        "axis_breaks": []
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "S7",
+      "group": "S",
+      "verdict": "PASS",
+      "evidence": {
+        "depth_layers": [
+          {
+            "panel": 1,
+            "depth_layers": 2,
+            "surface_count": 3
+          },
+          {
+            "panel": 2,
+            "depth_layers": 2,
+            "surface_count": 3
+          },
+          {
+            "panel": 3,
+            "depth_layers": 2,
+            "surface_count": 3
+          },
+          {
+            "panel": 4,
+            "depth_layers": 2,
+            "surface_count": 3
+          }
+        ],
+        "surface_count": 3
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "S8",
+      "group": "S",
+      "verdict": "PASS",
+      "evidence": {
+        "camera_height": [
+          [
+            1,
+            "eye"
+          ],
+          [
+            2,
+            "eye"
+          ],
+          [
+            3,
+            "eye"
+          ],
+          [
+            4,
+            "eye"
+          ]
+        ],
+        "delta": 0.0,
+        "dutch_panels": [],
+        "limit": 0.1
+      },
+      "attribution": "structure",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U1",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "files": [
+          {
+            "file": "p001.json",
+            "exists": true,
+            "bytes": 9696,
+            "decode_ok": true
+          },
+          {
+            "file": "p001.prompt.json",
+            "exists": true,
+            "bytes": 3932,
+            "decode_ok": true
+          }
+        ],
+        "bytes": 13628,
+        "decode_ok": true,
+        "basis": "declared"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U2",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "declared": [
+          1080,
+          1920
+        ],
+        "actual": [
+          1080,
+          1920
+        ],
+        "px_diff": 0,
+        "ratio_diff": 0.0
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U3",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "min_side": 1080,
+        "mode": "screen",
+        "basis": "declared"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U4",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "colorspace": "sRGB",
+        "required": "sRGB",
+        "basis": "declared"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U5",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "has_alpha": false,
+        "basis": "declared",
+        "background": "sRGB"
+      },
+      "attribution": "param",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U6",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "items": [
+          {
+            "text": "埃克特？",
+            "est_width": 120.0,
+            "box_width": 260,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 1,
+            "slot": "C"
+          },
+          {
+            "text": "埃克特？",
+            "est_width": 120.0,
+            "box_width": 260,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 1,
+            "slot": "C"
+          },
+          {
+            "text": "他走了",
+            "est_width": 90.0,
+            "box_width": 260,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 2,
+            "slot": "C"
+          },
+          {
+            "text": "他走了",
+            "est_width": 90.0,
+            "box_width": 260,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 2,
+            "slot": "C"
+          },
+          {
+            "text": "……",
+            "est_width": 30.0,
+            "box_width": 260,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 3,
+            "slot": "C"
+          },
+          {
+            "text": "……",
+            "est_width": 30.0,
+            "box_width": 260,
+            "est_lines": 1,
+            "overflow_ratio": 0.0,
+            "approx": true,
+            "panel": 3,
+            "slot": "C"
+          }
+        ],
+        "worst_overflow": 0.0,
+        "est_width": 120.0,
+        "box_width": 260
+      },
+      "attribution": "layout",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U7",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "declared": [
+          "思源黑体"
+        ],
+        "found": [
+          {
+            "want": "思源黑体",
+            "hit": "Noto Sans CJK SC",
+            "how": "substitute"
+          }
+        ],
+        "substitution": [
+          {
+            "want": "思源黑体",
+            "hit": "Microsoft YaHei",
+            "how": "substitute"
+          }
+        ],
+        "embedded": null,
+        "note": "已记录替代链"
+      },
+      "attribution": "asset",
+      "status_class": "frozen",
+      "round": 1
+    },
+    {
+      "gate": "U8",
+      "group": "U",
+      "verdict": "PASS",
+      "evidence": {
+        "asset_source": [
+          {
+            "slot": "BG",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "S",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C",
+            "panel": 1,
+            "asset_source": "self"
+          },
+          {
+            "slot": "BG",
+            "panel": 2,
+            "asset_source": "self"
+          },
+          {
+            "slot": "S",
+            "panel": 2,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C",
+            "panel": 2,
+            "asset_source": "self"
+          },
+          {
+            "slot": "BG",
+            "panel": 3,
+            "asset_source": "self"
+          },
+          {
+            "slot": "S",
+            "panel": 3,
+            "asset_source": "self"
+          },
+          {
+            "slot": "C",
+            "panel": 3,
+            "asset_source": "self"
+          },
+          {
+            "slot": "BG",
+            "panel": 4,
+            "asset_source": "self"
+          },
+          {
+            "slot": "S",
+            "panel": 4,
+            "asset_source": "self"
+          }
+        ],
+        "license_class": "apache",
+        "commercial": false,
+        "missing_source": [],
+        "license_violation": []
+      },
+      "attribution": "asset",
+      "status_class": "frozen",
+      "round": 1
+    }
+  ],
+  "overrides": []
+}

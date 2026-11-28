@@ -1,0 +1,20 @@
+{
+  "schema": "huijuan.spec/1",
+  "title": "修表匠的工坊 · 第一页",
+  "kind": "comic",
+  "size": { "width": 1080, "height": 1920 },
+  "audience": "默认受众：喜欢静物叙事与克制动作为主的条漫读者（需人确认）",
+  "hierarchy": [
+    { "level": 1, "role": "title", "size_px": 60, "text": "第一话 · 工坊" },
+    { "level": 2, "role": "subtitle", "size_px": 40 },
+    { "level": 3, "role": "body", "size_px": 26 }
+  ],
+  "constraints": [
+    "一页四格，纵向读",
+    "不要出现文字以外的装饰性角标",
+    "人物不做夸张变形"
+  ],
+  "license_class": "apache",
+  "deliverables": ["html"],
+  "colorspace": "sRGB"
+}

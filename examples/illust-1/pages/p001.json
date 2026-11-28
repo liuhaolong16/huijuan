@@ -1,0 +1,82 @@
+{
+  "page_id": "PG-01",
+  "episode_id": "EP-01",
+  "canvas": {
+    "width": 1080,
+    "height": 1080
+  },
+  "read_direction": "ltr",
+  "coord_space": "abs",
+  "bbox_format": "xyxy",
+  "summary_caption": "雨要停了：屋檐下抱着纸袋的人，脚边积水映着天光，远处有人在收摊。",
+  "panels": [
+    {
+      "panel": 1,
+      "seq": 1,
+      "panel_id": "P-001",
+      "role": "master",
+      "beat_id": "B-01",
+      "essential": true,
+      "bbox": [
+        0,
+        0,
+        1080,
+        1080
+      ],
+      "bleed": false,
+      "area_ratio": 1.0,
+      "note": "雨要停了：屋檐下抱着纸袋的人，脚边积水映着天光，远处有人在收摊。",
+      "desc": "a person under a shop awning holding a paper bag, puddles reflecting pale sky light, a vendor closing a stall far away, rain almost stopped, muted blue-grey palette, soft overcast light",
+      "elements": [
+        {
+          "slot": "BG",
+          "z": 1,
+          "type": "background",
+          "bbox": [
+            54,
+            54,
+            1026,
+            885
+          ],
+          "note": "主视觉：雨要停了：屋檐下抱着纸袋的人，脚边积水映",
+          "desc": "a person under a shop awning holding a paper bag, puddles reflecting pale sky light, a vendor closing a stall far away, rain almost stopped, muted blue-grey palette, soft overcast light",
+          "asset_source": "self"
+        },
+        {
+          "slot": "S",
+          "z": 3,
+          "type": "character",
+          "bbox": [
+            112,
+            103,
+            968,
+            836
+          ],
+          "note": "主体",
+          "desc": "a young person in a thin pale coat holding a paper bag, seen from the side",
+          "identity": "pedestrian",
+          "asset_source": "self"
+        },
+        {
+          "slot": "C",
+          "z": 6,
+          "type": "text",
+          "bbox": [
+            54,
+            928,
+            1026,
+            1015
+          ],
+          "note": "title：雨停之前",
+          "desc": "text block: title",
+          "asset_source": "self",
+          "text": {
+            "content": "雨停之前",
+            "lang": "zh",
+            "font_size": 64
+          }
+        }
+      ]
+    }
+  ]
+}

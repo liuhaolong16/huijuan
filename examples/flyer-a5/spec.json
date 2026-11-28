@@ -1,0 +1,32 @@
+{
+  "schema": "huijuan.spec/1",
+  "title": "周末旧物修理集市",
+  "kind": "flyer",
+  "size": { "width": 1748, "height": 2480 },
+  "audience": "住在附近、家里有坏掉小家电的居民（会被贴在楼道和店门口）",
+  "hierarchy": [
+    { "level": 1, "role": "title", "size_px": 131, "text": "周末旧物修理集市" },
+    { "level": 2, "role": "subtitle", "size_px": 70 },
+    { "level": 3, "role": "body", "size_px": 45 }
+  ],
+  "constraints": [
+    "一眼能看清时间地点",
+    "必须有一个明确的行动指令",
+    "二维码四周不能贴边"
+  ],
+  "license_class": "apache",
+  "deliverables": ["html"],
+  "colorspace": "CMYK",
+  "dpi": 300,
+  "items": [
+    { "role": "title", "level": 1, "text": "周末旧物修理集市" },
+    { "role": "subtitle", "level": 2, "text": "11.26 周六 9:00–17:00" },
+    { "role": "body", "level": 3, "text": "带来坏掉的小家电、钟表、衣物。志愿者帮你看，能修就修，不收费。" },
+    { "role": "cta", "level": 4, "text": "扫码报名摊位，或到现场直接排队" },
+    { "role": "footer", "level": 5, "text": "旧钟表厂 3 号车间 · 咨询 010-0000 0000" }
+  ],
+  "contrast_pairs": [
+    { "role": "title", "fg": "#1A1A1A", "bg": "#F5F1E8", "large": true },
+    { "role": "body", "fg": "#2A2A2A", "bg": "#F5F1E8" }
+  ]
+}

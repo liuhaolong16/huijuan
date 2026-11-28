@@ -1,0 +1,14 @@
+{
+  "schema": "huijuan.breakdown/1",
+  "kind": "illust",
+  "summary_caption": "雨要停了：屋檐下抱着纸袋的人，脚边积水映着天光，远处有人在收摊。",
+  "visual": {
+    "desc": "a person under a shop awning holding a paper bag, puddles reflecting pale sky light, a vendor closing a stall far away, rain almost stopped, muted blue-grey palette, soft overcast light",
+    "subject_desc": "a young person in a thin pale coat holding a paper bag, seen from the side",
+    "identity": "pedestrian",
+    "asset_source": "self"
+  },
+  "items": [
+    { "role": "title", "text": "雨停之前" }
+  ]
+}

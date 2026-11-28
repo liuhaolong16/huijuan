@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huijuan.local/schemas/page.schema.json",
+  "title": "漫画页（page）——落盘真值形态（继承 manga-pipeline v0.3 page.schema.json）",
+  "description": "草稿态。坐标一律绝对像素 xyxy、左上原点；归一化与中心化都不得出现在本文件中。",
+  "type": "object",
+  "required": [
+    "page_id",
+    "canvas",
+    "read_direction",
+    "panels"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "page_id": {
+      "type": "string",
+      "pattern": "^PG-[0-9]{2}$"
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^EP-[0-9]{2}$"
+    },
+    "canvas": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16
+        }
+      }
+    },
+    "read_direction": {
+      "enum": [
+        "rtl",
+        "ltr",
+        "ttb"
+      ]
+    },
+    "coord_space": {
+      "const": "abs"
+    },
+    "bbox_format": {
+      "const": "xyxy"
+    },
+    "summary_caption": {
+      "type": "string",
+      "minLength": 1
+    },
+    "render": {
+      "type": "object",
+      "description": "渲染声明（C12 判五字段）：生产条件，不进 layout_signature",
+      "required": [
+        "model_id",
+        "variant",
+        "seed",
+        "license_class",
+        "size"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "license_class": {
+          "enum": [
+            "apache",
+            "community",
+            "research-only",
+            "custom"
+          ]
+        },
+        "size": {
+          "type": "string"
+        },
+        "colorspace": {
+          "enum": [
+            "sRGB",
+            "CMYK"
+          ]
+        },
+        "has_alpha": {
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "queued_text",
+            "done"
+          ]
+        }
+      }
+    },
+    "panels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 9,
+      "items": {
+        "$ref": "#/$defs/panel"
+      }
+    }
+  },
+  "$defs": {
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "绝对像素 [x1,y1,x2,y2]，左上原点；出血框可为负"
+    },
+    "panel": {
+      "type": "object",
+      "required": [
+        "panel",
+        "seq",
+        "role",
+        "essential",
+        "bbox",
+        "area_ratio",
+        "note",
+        "desc",
+        "elements"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "panel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "panel_id": {
+          "type": "string",
+          "pattern": "^P-[0-9]{3}$"
+        },
+        "role": {
+          "enum": [
+            "master",
+            "bridge"
+          ]
+        },
+        "beat_id": {
+          "type": "string",
+          "pattern": "^B-[0-9]{2}$"
+        },
+        "essential": {
+          "type": "boolean"
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "shape": {
+          "enum": [
+            "rect",
+            "slant",
+            "bleed_frame",
+            "borderless"
+          ]
+        },
+        "gutter": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bleed": {
+          "type": "boolean"
+        },
+        "area_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "span": {
+          "enum": [
+            "single",
+            "spread"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "shot_size": {
+              "enum": [
+                "EWS",
+                "WS",
+                "FS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU"
+              ]
+            },
+            "camera_height": {
+              "enum": [
+                "eye",
+                "high",
+                "low"
+              ]
+            },
+            "shot_type": {
+              "enum": [
+                "normal",
+                "ots",
+                "dutch",
+                "pov"
+              ]
+            },
+            "eyeline_y": {
+              "type": "number"
+            },
+            "horizon_y": {
+              "type": "number"
+            },
+            "motion_dir": {
+              "type": "number"
+            },
+            "pov_owner": {
+              "type": "string"
+            },
+            "surface_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "depth_layers": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "axis_break": {
+              "type": "object",
+              "required": [
+                "allowed",
+                "reason"
+              ],
+              "properties": {
+                "allowed": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "pair_intent": {
+          "type": "string"
+        },
+        "rhythm_point": {
+          "type": "boolean"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "slot",
+        "type",
+        "bbox",
+        "note",
+        "desc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "type": "string",
+          "pattern": "^[A-Z]+(_[2-9][0-9]*)?$"
+        },
+        "type": {
+          "enum": [
+            "panel_frame",
+            "character",
+            "object",
+            "local",
+            "text",
+            "effect",
+            "background"
+          ]
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "z": {
+          "type": "integer"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity": {
+          "type": "string"
+        },
+        "asset_source": {
+          "type": "string",
+          "description": "U8：素材来源（URL/授权号/自摄声明）"
+        },
+        "cross_panel": {
+          "type": "object",
+          "required": [
+            "edge",
+            "in_front_of"
+          ],
+          "properties": {
+            "edge": {
+              "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ]
+            },
+            "in_front_of": {
+              "type": "string"
+            }
+          }
+        },
+        "text": {
+          "type": "object",
+          "required": [
+            "content",
+            "lang",
+            "font_size"
+          ],
+          "properties": {
+            "content": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lang": {
+              "enum": [
+                "zh",
+                "en",
+                "ja"
+              ]
+            },
+            "font_size": {
+              "type": "integer",
+              "minimum": 6
+            }
+          }
+        },
+        "dialogue": {
+          "type": "object",
+          "required": [
+            "speaker",
+            "content"
+          ],
+          "properties": {
+            "speaker": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            },
+            "speech_rate": {
+              "enum": [
+                "slow",
+                "mid",
+                "fast"
+              ]
+            }
+          }
+        },
+        "qr": {
+          "type": "object",
+          "description": "P6 用：二维码几何（不存图像，只存参数）",
+          "required": [
+            "modules",
+            "quiet_zone_modules"
+          ],
+          "properties": {
+            "modules": {
+              "type": "integer",
+              "minimum": 21
+            },
+            "quiet_zone_modules": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ecc": {
+              "enum": [
+                "L",
+                "M",
+                "Q",
+                "H"
+              ]
+            },
+            "payload": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

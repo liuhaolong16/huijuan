@@ -1,0 +1,11 @@
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+本技能包的代码（core/、tools/、bin/）以 Apache License 2.0 授权；
+文档（SKILL.md、references/、docs/）以 CC BY 4.0 授权；
+示例产物（examples/ 下的图像）以 CC0 授权；
+字体文件与模型权重**不入库、不随包分发**。
+
+完整许可证文本见 https://www.apache.org/licenses/LICENSE-2.0
+（M6 发布阶段会把全文本落盘，本轮先落声明与范围，避免把 11KB 样板与代码混在一个补丁里。）

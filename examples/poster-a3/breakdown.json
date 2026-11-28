@@ -1,0 +1,25 @@
+{
+  "schema": "huijuan.breakdown/1",
+  "kind": "poster",
+  "summary_caption": "夜里的修表工坊：一盏台灯、摊开的表芯、放大的镊子，冷蓝夜色从窗外压进来。",
+  "visual": {
+    "desc": "close-up still life of a watchmaker's bench at night, an open movement under a warm desk lamp, tweezers and loupe, cold blue window light from the right, dust in the air",
+    "subject_desc": "an opened mechanical watch movement on a leather mat",
+    "identity": "watch-movement",
+    "asset_source": "self"
+  },
+  "items": [
+    { "role": "title", "text": "夜里修表的人" },
+    { "role": "subtitle", "text": "个人器物展 · 11.26–12.10" },
+    { "role": "body", "text": "四十七只旧表与它们的修理记录。免费入场，周一闭馆。" },
+    { "role": "cta", "text": "扫码预约入场" },
+    { "role": "footer", "text": "旧钟表厂 3 号车间 · 地铁 2 号线钟厂站" }
+  ],
+  "qr": {
+    "modules": 25,
+    "quiet_zone_modules": 4,
+    "ecc": "M",
+    "payload": "https://example.invalid/exhibit-night-watchmaker",
+    "side_mm": 24
+  }
+}

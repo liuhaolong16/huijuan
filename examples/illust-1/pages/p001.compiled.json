@@ -1,0 +1,44 @@
+{
+  "page_id": "PG-01",
+  "canvas": {
+    "width": 1080,
+    "height": 1080
+  },
+  "coord_space": "abs_centralized",
+  "bbox_format": "yxyx",
+  "boxes": [
+    {
+      "panel": 1,
+      "slot": "BG",
+      "type": "background",
+      "bbox": [
+        -486,
+        -486,
+        345,
+        486
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "S",
+      "type": "character",
+      "bbox": [
+        -437,
+        -428,
+        296,
+        428
+      ]
+    },
+    {
+      "panel": 1,
+      "slot": "C",
+      "type": "text",
+      "bbox": [
+        388,
+        -486,
+        475,
+        486
+      ]
+    }
+  ]
+}
