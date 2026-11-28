@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from core import contracts                                      # noqa: E402
+from huijuan.core import contracts                                      # noqa: E402
 
 
 def good_page():

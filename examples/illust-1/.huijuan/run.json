@@ -1,7 +1,7 @@
 {
   "schema": "huijuan.run/1",
   "project": "illust-1",
-  "stage": "P9",
+  "stage": "P4",
   "criteria_digest": "sha256:d315f8df8f336d2c17762db0f6cc1f8e2bbd9b7d8948c625ca651e51f5cf635d",
   "mode": "standalone",
   "pages": {

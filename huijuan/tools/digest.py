@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sys
 
-from core.digest import criteria_digest, gate_count, load_gates
+from huijuan.core.digest import criteria_digest, gate_count, load_gates
 
 
 def summary() -> dict:

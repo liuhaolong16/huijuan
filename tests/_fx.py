@@ -10,7 +10,6 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BIN = ROOT / "bin" / "huijuan.py"
 EXAMPLE = ROOT / "examples" / "comic-mini"
 EXAMPLES = {k: ROOT / "examples" / v for k, v in {
     "comic": "comic-mini", "illust": "illust-1", "poster": "poster-a3", "flyer": "flyer-a5"}.items()}
@@ -28,8 +27,13 @@ def fresh(tag: str = "case", source=None) -> Path:
 
 
 def run(*args, cwd=None) -> tuple:
-    p = subprocess.run([sys.executable, str(BIN), *[str(a) for a in args]],
-                       capture_output=True, cwd=str(cwd or ROOT))
+    # 走 `python -m huijuan`（不依赖 bin/ 里的脚本，避免脚本名遮住同名包）
+    import os
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONPATH"] = str(ROOT) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    p = subprocess.run([sys.executable, "-m", "huijuan", *[str(a) for a in args]],
+                       capture_output=True, cwd=str(cwd or ROOT), env=env)
     return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
 
 

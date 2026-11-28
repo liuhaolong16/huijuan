@@ -10,7 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from core.digest import text_sha256
+from huijuan.core.digest import text_sha256
 
 
 def job_id(page_id: str, panel: int, prompt_sha: str) -> str:

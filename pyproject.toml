@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "huijuan-cli"
-version = "1.1.0"
+version = "1.0.0"
 description = "绘卷 · 静态图像与版面链路（漫画 / 插图 / 海报 / 传单）：自带判据与工具，无插件时降级为任务包"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -26,10 +26,15 @@ print = ["reportlab>=4.0", "pypdf>=3.0"]
 dev = ["pytest>=7.0", "ruff>=0.4"]
 
 [project.scripts]
-huijuan = "core.cli:main"
+huijuan = "huijuan.core.cli:main"
 
 [tool.setuptools]
-packages = ["core", "tools"]
+packages = ["huijuan", "huijuan.core", "huijuan.tools"]
+
+# 技能内容随包走：SKILL.md / references / templates / 判据 / 合同 / 版本
+[tool.setuptools.package-data]
+huijuan = ["VERSION", "gates/*.json", "schemas/*.json",
+           "skill/SKILL.md", "skill/references/*.md", "skill/templates/*/*.json"]
 
 [tool.ruff]
 line-length = 120

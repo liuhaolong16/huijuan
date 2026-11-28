@@ -1,0 +1,49 @@
+{
+  "name": "huijuan-aigc-skill",
+  "version": "1.0.0",
+  "description": "绘卷：静态图像与版面链路（漫画格序 / 插图 / 海报 / 传单）。41 道可失败判据 + 18 个模板，无插件也能跑完 P0–P6 并产出提示词、版式与任务包。",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "huijuan": "bin/huijuan.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "huijuan": {
+    "python": ">=3.9",
+    "note": "内核是 Python（无第三方依赖）；bin/huijuan.mjs 是 Node 包装，负责找到解释器并转发。纯 Node 环境需自备 Python。"
+  },
+  "files": [
+    "SKILL.md",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "bin/",
+    "huijuan/",
+    "tests/",
+    "examples/",
+    "docs/"
+  ],
+  "scripts": {
+    "version": "node bin/huijuan.mjs version",
+    "doctor": "node bin/huijuan.mjs doctor",
+    "test:unit": "python -m unittest discover -s tests -p \"test_*.py\"",
+    "test:neg": "python tests/negcontrol/run_all.py",
+    "test:accept": "python tests/acceptance.py",
+    "test": "npm run test:unit && npm run test:neg && npm run test:accept"
+  },
+  "keywords": [
+    "aigc",
+    "comic",
+    "layout",
+    "poster",
+    "flyer",
+    "skill"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://example.invalid/huijuan.git"
+  }
+}

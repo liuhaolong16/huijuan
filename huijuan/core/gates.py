@@ -172,7 +172,7 @@ def gate_U5(page, ctx):
 
 
 def gate_U6(page, ctx):
-    from tools.capacity import estimate_overflow
+    from huijuan.tools.capacity import estimate_overflow
     rows, worst = [], 0.0
     for pn, el in _elements(page):
         items = []
@@ -368,7 +368,7 @@ def gate_C6(page, ctx):
     旧包 G17 用"装载率 ≤12%（暂定）"，那是**暂定上限**；计划书把 C6 定为
     「气泡/旁白容量 vs 字数，溢出率 = 0」，与 U6 分工：C6 判气泡内文字、U6 判通用文本。
     """
-    from tools.capacity import estimate_overflow, load_ratio
+    from huijuan.tools.capacity import estimate_overflow, load_ratio
     lim = T("C6", "overflow_ratio_max")
     lr_lim = T("C6", "load_ratio_max")
     worst_ov, worst_lr, panel_ov, panel_lr = 0.0, 0.0, None, None
@@ -703,7 +703,7 @@ def gate_S8(page, ctx):
 
 # ───────────────────────────── P 组（10） ─────────────────────────────
 def gate_P1(page, ctx):
-    from tools.bleed import bleed_ok
+    from huijuan.tools.bleed import bleed_ok
     pj = ctx.get("project") or {}
     dpi = int(pj.get("dpi") or 300)
     bleeds = []
@@ -724,7 +724,7 @@ def gate_P1(page, ctx):
 
 
 def gate_P2(page, ctx):
-    from tools.bleed import safe_violations
+    from huijuan.tools.bleed import safe_violations
     pj = ctx.get("project") or {}
     safe = pj.get("safe_mm") or T("P2", "safe_mm_min")
     viol = []
@@ -754,7 +754,7 @@ def gate_P3(page, ctx):
 
 
 def gate_P4(page, ctx):
-    from tools.capacity import estimate_overflow
+    from huijuan.tools.capacity import estimate_overflow
     h = (ctx.get("spec") or {}).get("hierarchy") or []
     if not h:
         return _null("规格书没有层级，主标题无从判")
@@ -785,7 +785,7 @@ def gate_P5(page, ctx):
 
 def gate_P6(page, ctx):
     """二维码合规：静区模块数、边长（mm 与 px）、单模块像素（打印可扫性）。"""
-    from tools.qrcheck import check as qr_check, verdicts as qr_verdicts
+    from huijuan.tools.qrcheck import check as qr_check, verdicts as qr_verdicts
     qrs = [(pn, el) for pn, el in _elements(page) if el.get("qr") or el.get("slot") == "QR"]
     if not qrs:
         return _null("本页没有二维码（物料未声明扫码入口）")
@@ -832,7 +832,7 @@ def gate_P8(page, ctx):
     pairs = (ctx.get("spec") or {}).get("contrast_pairs") or []
     if not pairs:
         return _null("未声明文字/背景色对，对比度判不了（工具已有，缺输入）")
-    from tools.contrast import ratio
+    from huijuan.tools.contrast import ratio
     worst, rows = 999.0, []
     for p in pairs:
         r = ratio(p.get("fg"), p.get("bg"))
@@ -866,7 +866,7 @@ def gate_P10(page, ctx):
 
     按框算会把「一行字占满整条横幅」当成糊满，窄幅传单会恒红——那是判据量错对象。
     """
-    from tools.capacity import estimate_overflow
+    from huijuan.tools.capacity import estimate_overflow
     items = (ctx.get("spec") or {}).get("items") or (ctx.get("breakdown") or {}).get("items") or []
     n = len(items)
     limit = T("P10", "flyer_items_max")

@@ -28,7 +28,7 @@ def next_stage(project: str) -> dict:
 
 def build_layout(breakdown: dict, tpl: dict, project: dict, **kw) -> dict:
     """拆格表 + 模板 → page dict（绝对像素 xyxy）。"""
-    from tools.layout_compile import build_page
+    from huijuan.tools.layout_compile import build_page
     return build_page(breakdown, tpl, project, **kw)
 
 
@@ -40,13 +40,13 @@ def check_gates(page: dict, kind: str, layer: str = "all", ctx: dict | None = No
 
 def compose_prompt(page: dict, style: dict | None = None) -> dict:
     """双语提示词。"""
-    from tools.prompt_build import compose_prompt as _f
+    from huijuan.tools.prompt_build import compose_prompt as _f
     return _f(page, style)
 
 
 def make_taskpack(page: dict, prompt: dict, model_hint: str = "") -> dict:
     """text-only 任务包（job 列表 + 幂等键）。"""
-    from tools.task_pack import make_jobs
+    from huijuan.tools.task_pack import make_jobs
     jobs = make_jobs(page, prompt, model_hint)
     return {"ok": True, "state": "queued_text", "jobs": jobs, "count": len(jobs)}
 

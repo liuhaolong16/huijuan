@@ -7,8 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from core import gates                                          # noqa: E402
-from core.digest import criteria_digest, gate_count, load_gates  # noqa: E402
+from huijuan.core import gates                                          # noqa: E402
+from huijuan.core.digest import criteria_digest, gate_count, load_gates  # noqa: E402
 
 
 class TestGateRegistry(unittest.TestCase):

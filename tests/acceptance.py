@@ -22,8 +22,13 @@ FAILS = []
 
 
 def run(*args):
-    p = subprocess.run([sys.executable, str(BIN), *[str(a) for a in args]],
-                       capture_output=True, cwd=str(ROOT))
+    # 统一走模块入口（bin/ 里那个同名脚本会遮住包，已删除）
+    import os
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONPATH"] = str(ROOT)
+    p = subprocess.run([sys.executable, "-m", "huijuan", *[str(a) for a in args]],
+                       capture_output=True, cwd=str(ROOT), env=env)
     return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
 
 
@@ -48,7 +53,7 @@ check("给了怎么补", bool(env.get("missing")), "%d 条建议" % len(env.get(
 
 print("\n【2】判据：41 门")
 sys.path.insert(0, str(ROOT))
-from core.digest import criteria_digest, load_gates                  # noqa: E402
+from huijuan.core.digest import criteria_digest, load_gates                  # noqa: E402
 gs = load_gates()
 check("门数=41", len(gs) == 41, "实际 %d" % len(gs))
 check("字段齐", all(set(g) >= {"gate", "group", "name", "layer", "kinds", "status_class",

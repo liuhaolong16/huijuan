@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from core import env                                            # noqa: E402
+from huijuan.core import env                                            # noqa: E402
 
 
 class TestEnv(unittest.TestCase):
@@ -23,7 +23,8 @@ class TestEnv(unittest.TestCase):
         self.assertEqual(env.env_exit_code(e), 3, "有降级 → 退出码 3")
 
     def test_假插件可升档(self):
-        fake = ROOT / "tests" / "fixtures" / "fake-plugin"
+        # 夹具跟着本文件走：tests/ 目录整体搬家时这里不需要再改
+        fake = Path(__file__).resolve().parent / "fixtures" / "fake-plugin"
         e = env.probe_env(cli_plugin=str(fake))
         self.assertTrue(e["plugin"]["found"], e["plugin"])
         self.assertEqual(e["mode"], "plugin")

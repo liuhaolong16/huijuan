@@ -70,7 +70,7 @@ def n2():
 # ── N3：不拆格直接写提示词 → 阶段机拒绝 ─────────────────────────────
 def n3():
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from core.stage import check_transition
+    from huijuan.core.stage import check_transition
     r1 = check_transition("P1", "P4", "comic")
     r2 = check_transition("P2", "P7", "comic")
     ok = (not r1["ok"]) and (not r2["ok"]) and "拆格" in r1["reason"]
@@ -92,7 +92,7 @@ def n4():
 # ── N5：判据 digest 变化 → 旧门表标「已过期」 ────────────────────────
 def n5():
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from core.digest import criteria_digest, is_stale
+    from huijuan.core.digest import criteria_digest, is_stale
     d1, d2 = criteria_digest(), criteria_digest()
     ok = d1 == d2 and is_stale("sha256:" + "0" * 64) is True and is_stale(d1) is False
     check("N5", ok, "digest 稳定=%s；旧 digest 判过期=%s" % (d1 == d2, is_stale("sha256:" + "0" * 64)))

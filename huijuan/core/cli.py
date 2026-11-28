@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from . import contracts, digest, env, gates, report, stage
-from tools import font_probe, layout_compile, prompt_build, task_pack
+from huijuan.tools import font_probe, layout_compile, prompt_build, task_pack
 
 SKILL_VERSION = env.SKILL_VERSION
 

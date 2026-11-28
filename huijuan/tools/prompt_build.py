@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-from core.digest import criteria_digest
+from huijuan.core.digest import criteria_digest
 
 # 不许写进 prompt 的东西（§旧 04 §7）：它们是给人看的话，不是画面
 BANNED = ["很好看", "氛围感", "高级感", "电影感", "有张力", "beautiful", "masterpiece", "8k", "best quality"]

@@ -46,9 +46,11 @@ class TestKinds(unittest.TestCase):
         self.assertNotIn("S1", ids)
 
     def test_模板齐全且媒体模板有区域(self):
-        tdir = ROOT / "templates"
+        # 模板随包走（huijuan/skill/templates），测试不许硬编码源码树相对路径
+        from huijuan.core.env import skill_root
+        tdir = skill_root() / "templates"
         files = sorted(tdir.glob("*/*.json"))
-        self.assertGreaterEqual(len(files), 17, "模板数量：%d" % len(files))
+        self.assertGreaterEqual(len(files), 18, "模板数量：%d" % len(files))
         for p in files:
             d = json.loads(p.read_text(encoding="utf-8"))
             self.assertIn("canvas", d)

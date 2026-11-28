@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PATTERNS = [
-    (re.compile(r"[A-Za-z]:\\\\"), "Windows 盘符路径（转义形式）"),
-    (re.compile(r"[A-Za-z]:\\"), "Windows 盘符路径"),
+    # 只认「盘符 + 反斜杠 + ≥2 个路径字符」；否则正则转义（`\s*`、`\d+`）会被误报成绝对路径
+    (re.compile(r"[A-Za-z]:\\[A-Za-z0-9_.\-]{2,}"), "Windows 盘符路径"),
     (re.compile(r"/Users/"), "macOS 家目录"),
     (re.compile(r"/home/"), "Linux 家目录"),
     (re.compile(r"file://"), "file:// 协议"),
