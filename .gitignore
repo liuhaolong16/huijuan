@@ -14,3 +14,10 @@ examples/*/dist/
 # 编辑器
 .idea/
 .vscode/
+
+# 样例的历史产物：可重生成，不进仓库（baseline.json 是输入，必须留）
+examples/**/pages/
+examples/**/gates/
+examples/**/dist/
+examples/**/jobs/
+examples/**/.huijuan/run.json
