@@ -29,6 +29,8 @@ MAP = [
     ("huijuan", "huijuan", {"skill"}),                  # 包本身，但不再嵌套 skill/
     ("bin", "bin"),
     ("tests", "tests"),
+    ("tools", "tools"),                                 # 开发门：技能目录要能自己跑预算/漂移/许可/分发
+    ("contracts", "contracts"),                          # CLI 契约：tests/test_contract.py 要读它
     ("examples", "examples"),
     ("docs", "docs"),
     ("package.json", "package.json"),
