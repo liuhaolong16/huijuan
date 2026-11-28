@@ -1,0 +1,76 @@
+{
+  "schema": "huijuan.cli-contract/1",
+  "version": "1.0.0",
+  "_note": "对外唯一契约：命令 → 允许的退出码 + --json 输出的顶层键。改键名必须先改这里，并让 tests/test_contract.py 变红。",
+  "exit_codes": {
+    "0": "通过",
+    "1": "门禁红（有 RETRY/ESCALATE）",
+    "2": "用法/参数错",
+    "3": "环境缺（已降级，非阻断）",
+    "4": "插件/执行器不可用（已降级，非阻断）",
+    "5": "内部错误"
+  },
+  "commands": {
+    "doctor": {
+      "json": true,
+      "exit": [0, 3],
+      "keys": ["schema", "skill_version", "mode", "plugin", "degradations", "fonts", "missing"]
+    },
+    "init": {
+      "json": true,
+      "exit": [0, 2],
+      "keys": ["ok", "project_json"]
+    },
+    "spec": {
+      "json": true,
+      "exit": [0, 2],
+      "keys": ["ok", "spec"]
+    },
+    "breakdown": {
+      "json": true,
+      "exit": [0, 2],
+      "keys": ["ok", "kind", "summary"]
+    },
+    "layout": {
+      "json": true,
+      "exit": [0, 2],
+      "keys": ["ok", "page", "panels", "boxes"]
+    },
+    "prompt": {
+      "json": true,
+      "exit": [0, 1, 2],
+      "keys": ["ok", "prompt", "lint"]
+    },
+    "gate": {
+      "json": true,
+      "exit": [0, 1, 2],
+      "keys": ["ok", "report", "scorecard"]
+    },
+    "run": {
+      "json": true,
+      "exit": [0, 1],
+      "keys": ["ok", "counts", "deliver"]
+    },
+    "render": {
+      "json": true,
+      "exit": [0, 2, 3, 4],
+      "keys": ["ok"],
+      "_note": "dryRun 只回 ok/dryRun/mode/jobs；真跑无执行器时回 mode/state/jobs/task_pack"
+    },
+    "export": {
+      "json": true,
+      "exit": [0, 2, 3],
+      "keys": ["ok", "format", "out"]
+    },
+    "plugin": {
+      "json": false,
+      "exit": [2],
+      "_note": "M4 未实现；调用必须明确返回 2 并说明原因"
+    },
+    "serve": {
+      "json": false,
+      "exit": [2],
+      "_note": "M4 未实现"
+    }
+  }
+}

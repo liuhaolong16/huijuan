@@ -34,10 +34,15 @@ MEDIA_ITEM_ROLES = {"poster": ["title", "subtitle", "body", "cta", "footer"],
                     "illust": ["title"]}
 
 EXIT = {"ok": 0, "gate": 1, "usage": 2, "env": 3, "plugin": 4, "internal": 5}
+# 组合命令（run）在 --json 下必须只输出**一个** JSON 对象，
+# 否则下游 json.loads 会 "Extra data"；子步骤的打印在这里被静音。
+SILENT = False
 
 
 # ───────────────────────────── 小工具 ─────────────────────────────
 def _out(obj, as_json, human_lines):
+    if SILENT:
+        return
     if as_json:
         print(json.dumps(obj, ensure_ascii=False, indent=2))
     else:
@@ -472,11 +477,16 @@ def cmd_export(args) -> int:
 def cmd_run(args) -> int:
     """验收用：在已有 spec/breakdown 的项目上把 layout→prompt→gate→deliver 跑完。"""
     project = _project(args)
-    for step in (cmd_layout, cmd_prompt, cmd_gate):
-        code = step(args)
-        if code not in (EXIT["ok"],):
-            if args.stop_on_fail:
-                return code
+    global SILENT
+    prev, SILENT = SILENT, bool(args.json)      # --json 下子步骤静音，只留最后那一个对象
+    try:
+        for step in (cmd_layout, cmd_prompt, cmd_gate):
+            code = step(args)
+            if code not in (EXIT["ok"],):
+                if args.stop_on_fail:
+                    return code
+    finally:
+        SILENT = prev
     pj = _load(project / "project.json") or {}
     reports = []
     for g in sorted((project / "gates").glob("gate-*.json")):

@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.12"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 环境自检（必须显式 3 才算就位）
+        run: |
+          python -c "import sys; print(sys.version); assert sys.version_info[0] == 3"
+
+      - name: 单元测试（36+）
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: 负控（10 条必须全红，证明门真的会响）
+        run: python tests/negcontrol/run_all.py
+
+      - name: 验收（四形态 + 交付 + 互证 + 路径泄漏 + 负控）
+        run: python tests/acceptance.py
+
+      - name: 预算门（description/入口/SKILL 行数/references）
+        run: python tools/budget.py --strict
+
+      - name: 文档漂移门（文档数字 == 磁盘事实）
+        run: python tools/doc_drift.py
+
+      - name: 许可与素材扫描（0 二进制 / 0 盘符 / MIT+NOTICE+PROVENANCE）
+        run: python tools/license_scan.py
+
+      - name: 模板索引未过期
+        run: python tools/templates_index.py --check
+
+      - name: 版本四处一致
+        run: python tools/sync_version.py --check
+
+      - name: 分发链（打 zip/wheel + 干净环境解压验货）
+        run: |
+          python tools/build_dist.py
+          python tools/verify_dist.py

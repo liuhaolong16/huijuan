@@ -1,0 +1,129 @@
+{
+  "id": "flyer/dl-card",
+  "kind": "flyer",
+  "canvas": {
+    "width": 1169,
+    "height": 2480
+  },
+  "dpi": 300,
+  "bleed_mm": 3,
+  "bleed_px": 36,
+  "margin_px": 142,
+  "safe_mm": 5,
+  "safe_area": [
+    142,
+    142,
+    1027,
+    2338
+  ],
+  "font_scale": 1.0,
+  "regions": [
+    {
+      "id": "VISUAL",
+      "box": [
+        142,
+        142,
+        1027,
+        1043
+      ],
+      "z": 1,
+      "role": "visual",
+      "capacity": {
+        "chars": 0,
+        "font_px": 0
+      }
+    },
+    {
+      "id": "TITLE",
+      "box": [
+        142,
+        1072,
+        1027,
+        1297
+      ],
+      "z": 1,
+      "role": "title",
+      "capacity": {
+        "chars": 26,
+        "font_px": 76
+      }
+    },
+    {
+      "id": "SUB",
+      "box": [
+        142,
+        1326,
+        1027,
+        1438
+      ],
+      "z": 1,
+      "role": "subtitle",
+      "capacity": {
+        "chars": 40,
+        "font_px": 40
+      }
+    },
+    {
+      "id": "BODY",
+      "box": [
+        142,
+        1467,
+        1027,
+        2007
+      ],
+      "z": 1,
+      "role": "body",
+      "capacity": {
+        "chars": 220,
+        "font_px": 28
+      }
+    },
+    {
+      "id": "CTA",
+      "box": [
+        142,
+        2036,
+        1027,
+        2171
+      ],
+      "z": 1,
+      "role": "cta",
+      "capacity": {
+        "chars": 24,
+        "font_px": 38
+      }
+    },
+    {
+      "id": "FOOTER",
+      "box": [
+        142,
+        2200,
+        1027,
+        2335
+      ],
+      "z": 1,
+      "role": "footer",
+      "capacity": {
+        "chars": 80,
+        "font_px": 22
+      }
+    },
+    {
+      "id": "QR",
+      "box": [
+        790,
+        2101,
+        1027,
+        2338
+      ],
+      "z": 11,
+      "role": "qr",
+      "capacity": {
+        "chars": 0,
+        "font_px": 0
+      }
+    }
+  ],
+  "panels": [],
+  "_note": "传单：必须有一条 CTA/联系方式，二维码 20mm（静区 4 模块）"
+}

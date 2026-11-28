@@ -1,0 +1,11 @@
+
+[dev]
+pytest>=7.0
+ruff>=0.4
+
+[image]
+Pillow>=9.0
+
+[print]
+reportlab>=4.0
+pypdf>=3.0

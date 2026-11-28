@@ -2,49 +2,77 @@
 
 criteria_digest 恒见 `python tools/digest.py`。**改阈值必须记在这里**（改了多少、为什么）。
 
-## 1.1.0（2026-11-27）· 四类形态全部可跑
+## 1.0.0（2026-11-29）· 首个公开发布（可售卖形态）
 
-上一版只通了漫画：门定义齐了，但模板与装配链只有 comic。用户明确要「插图、海报、宣传单也能生成」，本轮补齐。
+这是第一个对外版本。内容与 0.2.x 等价，变的是**发行物本身**。
+
+### 结构
+- 包名：`core` / `tools` 裸名 → **`huijuan.core` / `huijuan.tools`**（装到用户机不再与同名包冲突）。
+- 删除 `bin/huijuan.py`：它与包同名，脚本目录先入 `sys.path` 会遮住 `huijuan` 包（实测 `'huijuan' is not a package`）；统一 `python -m huijuan`。
+- 新增 `bin/huijuan.mjs`：Node 包装，`version` 不需要 Python；其余转发 `python -m huijuan`，退出码原样透出。
+- 版本单一真源 `huijuan/VERSION`，`tools/sync_version.py --check` 同步 pyproject / package.json / SKILL。
+- 模板清单改为生成物 `huijuan/skill/templates/index.json`（消灭「文档 17 / 磁盘 18」这类漂移）。
+- 测试目录 `huijuan_tests/` → `tests/`（商店形态要求保留 tests）。
+
+### 许可与合规
+- Apache 声明 → **MIT 全文 + 商用授权可选条款**。
+- 新增 `NOTICE`、`PROVENANCE.md`（11 条来源，逐条标「只吸收思想、未复制原文」与许可状态）。
+- 新增 `tools/license_scan.py`：0 二进制 / 0 盘符 / MIT+NOTICE+PROVENANCE 才放行。
+
+### 内容手术（按「只写模型不知道的」）
+- `SKILL.md` **136 行 → 60 行**；description **300 → 120 字符**。
+- 删除与 CLI 重复的内容（P0–P9 表、命令表、模板清单、门摘要表），改为「何时用 / 不做什么 / 三条红线 / 对外契约」。
+- 与绘梦的边界写成表：出片剪辑归绘梦，本技能只做静态画面与版面。
+
+### 工程门（全部可失败）
+- `tools/budget.py --strict`：description / 入口字节 / SKILL 行数 / references 行数。
+- `tools/doc_drift.py`：文档声明数字必须等于磁盘事实。
+- `tools/templates_index.py --check`：索引未过期。
+- `tools/sync_product.py --write|--check`：产品仓 == 真源子集（逐文件 sha256 + 聚合）。
+- `tools/make_plugin_mirror.py`：生成 `aigc-plugin/skills/huijuan` 技能形态。
+- 样例产物出库（`.gitignore`），只保留 `baseline.json` 等输入。
+
+### 数字（复验）
+- 41 门 / 18 模板 / 4 样例 / 10 负控。
+- 四形态：漫画 31/31/0、插画 10/10/0、海报 18/18/0、传单 18/18/0。
+- `unittest` 36 项、负控 10/10、acceptance 全过、path-leak 0、license_scan 0。
+
+## 0.2.0（2026-11-28）· 四类形态全部可跑
+
+上一版只通漫画：门定义齐了，但模板与装配链只有 comic。补齐插图 / 海报 / 传单。
 
 ### 新增
-- **模板 12 个**（累计 17）：插图 `square-1080` `portrait-4x5` `wide-16x9` `a4-print`；
-  海报 `a3-portrait` `a2-portrait` `story-1080x1920` `square-1080`；
-  传单 `a5-portrait` `a4-portrait` `dl-card` `trifold-a4-landscape`。
-  单页模板用 `regions`（视觉区/标题/副标题/正文/正文续/CTA/页脚/二维码），漫画仍用 `panels`。
-- **装配链**：`tools/layout_compile.build_single_page()`——按区域角色把主视觉、条目文字、二维码装成一张满版页；区域 → 槽位固定映射（`visual→BG+S`、`title→C`、`subtitle→C_2`、`body→C_3`、`body_2→C_4`、`cta→C_5`、`footer→C_6`、`qr→QR`）。
-- **命令按形态分叉**：`init`（画布/dpi/出血/色彩从模板带出，size 与模板不符即拒绝）、`spec`（按 kind 生成层级；印刷稿带 dpi/items/contrast_pairs）、`breakdown`（单页出「条目+主视觉+二维码」骨架）、`layout`（漫画走格、单页走区域）。
-- **二维码判据 P6 真实现**：`tools/qrcheck.py` 判静区模块数、边长（mm 与 px）、单模块像素。
-- **样例 3 个**：`examples/poster-a3`（18/18/0）、`examples/flyer-a5`（18/18/0）、`examples/illust-1`（10/10/0）。
-- **负控补 2 条**（累计 10）：N7 传单删掉 CTA → P5 红；N8 二维码静区 2 模块 → P6 红。
+- 模板 5 → **18**：插图 `square-1080` `portrait-4x5` `wide-16x9` `a4-print`；
+  海报 `a3-portrait` `a2-portrait` `story-1080x1920` `square-1080` `social-1080x1440`；
+  传单 `a5-portrait` `a4-portrait` `dl-card` `trifold-a4-landscape`（累计：漫画 5 / 插画 4 / 海报 5 / 传单 4）。
+- 单页装配链 `build_single_page()`：按 `regions` 把主视觉、条目文字、二维码装成满版页；区域→槽位固定映射。
+- `init/spec/breakdown/layout` 按 kind 分叉；`init` 从模板带出画布、dpi、出血、安全距、色彩。
+- P6 真实现（`tools/qrcheck.py`）：静区模块数、边长 mm/px、单模块像素。
+- 样例 3 个（海报/传单/插画）；负控补 N7（传单缺 CTA）、N8（二维码静区 2 模块）。
 
-### 修正（都是在“真跑三类物料”时暴露的）
+### 修正（真跑暴露的）
 | 编号 | 问题 | 修正 |
 |---|---|---|
-| D9 | 模板数量按计划书是 13（5 漫画 / 0 插图 / 4 海报 / 4 传单），插图没人管 | **17 个**：插图补 4 个。插图是用户第一个点名的形态，按“计划书没写所以不做”是错的 |
-| D10 | 槽位闭集原来只有 `F S S_N TL TL_N C C_N L L_N BG BG_N`，没有二维码位 | 增加 **`QR`** 槽位（正则可以表达，已在 `references/02` 写明）。二维码是物料硬需求，硬塞进 `S_2` 会让 P6 找不到对象 |
-| D11 | `P7` 拿「px」比「pt」：印刷稿字号判据恒错 | 印刷按 `px×72/dpi` 换算成 pt 再比；屏幕仍比 px。**单位混用会同时造成误红与漏红** |
-| D12 | `P10` 用**文本框面积**算留白 → 窄幅传单恒红（一行字占满横幅也被当成糊满） | 改为按**文字估算面积**算覆盖（`字数×字号²×1.2`，封顶框面积） |
-| D13 | 字体探测按“族名”匹配文件名，Windows 上雅黑是 `msyh.ttc`、宋体是 `simsun.ttc` → 永远报缺字体 | 给替代链补 `FILE_ALIASES`（族名→文件名前缀）。**族名 ≠ 文件名**，这是 U7 在打印样例上才暴露的 |
-| D14 | 二维码/出血用四舍五入，声明 20mm 换回 19.98mm → P6 误红 | 像素尺寸改**向上取整**（声明值必须被满足，不能被舍掉） |
+| D9 | 计划书模板表 13 个且插图为 0 | 补到 18 个（插图是用户第一个点名的形态） |
+| D10 | 槽位闭集没有二维码位 | 增加 `QR` 槽（否则 P6 找不到判对象） |
+| D11 | P7 拿 px 比 pt | 印刷按 `px×72/dpi` 换算 |
+| D12 | P10 用文本框面积算留白 | 改按文字估算面积（窄幅传单不再恒红） |
+| D13 | 字体按族名匹配文件名（雅黑是 msyh.ttc） | 补 `FILE_ALIASES` |
+| D14 | 二维码/出血四舍五入致 20mm 变 19.98mm | 改向上取整 |
 
-### 数字（复验命令）
-- 门：41 落地 41；裁剪 comic 31 / 单格 23 / illust 10 / poster 18 / flyer 18。
-- 四形态：31/31/0、10/10/0、18/18/0、18/18/0（应跑/实跑/未判定）。
-- 负控 10/10 全红；`unittest` 36 项 exit 0；`tests/acceptance.py` exit 0；路径泄漏 0 命中。
+## 0.1.0（M1–M3，2026-11-27）· 骨架与判据
 
-## 1.0.0（M1–M3，2026-11-27）
+- 骨架：CLI、探测降档（`doctor` exit 3）、阶段机、合同校验、门引擎、判据锁、报告。
+- 判据 41 条（U8/C15/S8/P10），`references/05-gates.md` 含旧 23 门**原文全录**与映射表。
+- 5 个漫画模板、4 格样例 31/31/0、8 条负控。
 
-首版：骨架 + doctor 降档（exit 3）+ 41 门 JSON + 门引擎 + 5 个漫画模板 + 4 格样例 31/31/0 + 8 条负控。
-
-### 与计划书不一致之处（显式披露，不静默改设计）
-
+### 与计划书不一致之处（显式披露）
 | 编号 | 原设计 | 实现 | 为什么 |
 |---|---|---|---|
-| D1 | §6.2 U1–U5 判图像产物 | U 组引入 `basis: image｜declared`：P6 判声明物，P8 重跑判真图，证据写 basis | 计划书同时要求「P6 阶段 31 门未判定 0」，而 P6 还没有图；不区分只能假绿或必然 5 条 null |
-| D2 | 旧包 G2–G5「待标定 → null」；新 §6.4 给了阈值 | `status_class: provisional`：阈内 PASS（标 provisional），越阈记 null + 差值 | 未标定判红会误伤，判绿则假绿；标定后改 `frozen` |
-| D3 | 旧 G13 人物框 150–300px、G14 气泡 80–100×150–300px | C2 只判重复主体；C3 气泡改比例（宽 15–55%、高 8–40%） | 绝对像素只在旧包那张 2480 宽样本上成立；旧包自己在 G17 也写过「装载率无量纲」 |
-| D4 | §7.2 13 个模板（5 漫画 / 0 插图 / 4 海报 / 4 传单） | 见 1.1.0 D9（17 个） | 用户明确要插图 |
-| D5 | C6 依据旧 G17「装载率 ≤12% 暂定」 | 按 §6.3 改「溢出率 = 0」硬门，装载率降为附加证据 | 沿用暂定口径会让 N2（60 字塞小气泡）只得 null，负控抓不住 = 门没接 |
-| D6 | §10.2 负控 10 条 | 1.0.0 先做 8 条；1.1.0 补齐 N7/N8 | 无 flyer 模板与 qrcheck 时硬做只能假测 |
-| D7 | §5.5 命令 11 条 | `plugin`/`serve` 返回 exit 2 并明说 M4 | 属 M4 插件联动 |
-| D8 | §5.1 目录树含 `adapters/` `modules/` `media` 等 | 只建实现的目录，不建空壳 | 空目录会让人以为能力已存在 |
+| D1 | U1–U5 判图像产物 | `basis: image｜declared` 双态：P6 判声明物，P8 重跑判真图 | 计划书同时要求「P6 阶段未判定 0」，而那时还没有图 |
+| D2 | 旧 G2–G5 待标定 → null；新表给了阈值 | `status_class: provisional`：阈内 PASS、越阈记 null+差值 | 未标定判红会误伤，判绿则假绿 |
+| D3 | 旧 G13 人物框 150–300px、G14 气泡 80–100px | C2 只判重复主体；C3 气泡按比例（宽 15–55%、高 8–40%） | 绝对像素只在旧包那张 2480 宽样本上成立 |
+| D5 | C6 依据旧 G17「装载率 ≤12% 暂定」 | 按计划书改「溢出率 = 0」硬门，装载率降为附加证据 | 否则 N2（60 字塞爆气泡）只得 null，负控抓不住 |
+| D6 | 负控 10 条 | 0.1.0 先 8 条，0.2.0 补齐 N7/N8 | 无模板/无 qrcheck 时硬做只能假测 |
+| D7 | 命令 11 条 | `plugin`/`serve` 返回 exit 2 并明说 M4 | 属插件联动阶段 |
+| D8 | 目录树含 adapters/modules 等 | 只建实现的目录，不建空壳 | 空目录会让人以为能力已存在 |

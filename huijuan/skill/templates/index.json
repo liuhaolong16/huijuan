@@ -1,0 +1,264 @@
+{
+  "schema": "huijuan.templates-index/1",
+  "count": 18,
+  "by_kind": {
+    "comic": 5,
+    "flyer": 4,
+    "illust": 4,
+    "poster": 5
+  },
+  "templates": [
+    {
+      "id": "comic/page-a4-4",
+      "kind": "comic",
+      "path": "comic/page-a4-4.json",
+      "canvas": {
+        "width": 2480,
+        "height": 3508
+      },
+      "dpi": null,
+      "bleed_mm": 0,
+      "panels": 4,
+      "regions": 0,
+      "sha256": "2f0d6888459be89f"
+    },
+    {
+      "id": "comic/page-b5-6",
+      "kind": "comic",
+      "path": "comic/page-b5-6.json",
+      "canvas": {
+        "width": 2079,
+        "height": 2953
+      },
+      "dpi": null,
+      "bleed_mm": 0,
+      "panels": 6,
+      "regions": 0,
+      "sha256": "1075cd2eb513a241"
+    },
+    {
+      "id": "comic/strip-4",
+      "kind": "comic",
+      "path": "comic/strip-4.json",
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "dpi": null,
+      "bleed_mm": 0,
+      "panels": 4,
+      "regions": 0,
+      "sha256": "d856bb8c7321a381"
+    },
+    {
+      "id": "comic/strip-6",
+      "kind": "comic",
+      "path": "comic/strip-6.json",
+      "canvas": {
+        "width": 1080,
+        "height": 2880
+      },
+      "dpi": null,
+      "bleed_mm": 0,
+      "panels": 6,
+      "regions": 0,
+      "sha256": "3c0f3d8ec987fb7b"
+    },
+    {
+      "id": "comic/strip-8",
+      "kind": "comic",
+      "path": "comic/strip-8.json",
+      "canvas": {
+        "width": 1080,
+        "height": 3840
+      },
+      "dpi": null,
+      "bleed_mm": 0,
+      "panels": 8,
+      "regions": 0,
+      "sha256": "9a205f7bdcf7bd08"
+    },
+    {
+      "id": "flyer/a4-portrait",
+      "kind": "flyer",
+      "path": "flyer/a4-portrait.json",
+      "canvas": {
+        "width": 2480,
+        "height": 3508
+      },
+      "dpi": 300,
+      "bleed_mm": 3,
+      "panels": 0,
+      "regions": 7,
+      "sha256": "580dd093070cf8a0"
+    },
+    {
+      "id": "flyer/a5-portrait",
+      "kind": "flyer",
+      "path": "flyer/a5-portrait.json",
+      "canvas": {
+        "width": 1748,
+        "height": 2480
+      },
+      "dpi": 300,
+      "bleed_mm": 3,
+      "panels": 0,
+      "regions": 7,
+      "sha256": "e0b18e4ef8175260"
+    },
+    {
+      "id": "flyer/dl-card",
+      "kind": "flyer",
+      "path": "flyer/dl-card.json",
+      "canvas": {
+        "width": 1169,
+        "height": 2480
+      },
+      "dpi": 300,
+      "bleed_mm": 3,
+      "panels": 0,
+      "regions": 7,
+      "sha256": "548d7d32fd87206f"
+    },
+    {
+      "id": "flyer/trifold-a4-landscape",
+      "kind": "flyer",
+      "path": "flyer/trifold-a4-landscape.json",
+      "canvas": {
+        "width": 3508,
+        "height": 2480
+      },
+      "dpi": 300,
+      "bleed_mm": 3,
+      "panels": 0,
+      "regions": 8,
+      "sha256": "c18868be0fd73dea"
+    },
+    {
+      "id": "illust/a4-print",
+      "kind": "illust",
+      "path": "illust/a4-print.json",
+      "canvas": {
+        "width": 2480,
+        "height": 3508
+      },
+      "dpi": 300,
+      "bleed_mm": 3,
+      "panels": 0,
+      "regions": 2,
+      "sha256": "fc4921ef663f647d"
+    },
+    {
+      "id": "illust/portrait-4x5",
+      "kind": "illust",
+      "path": "illust/portrait-4x5.json",
+      "canvas": {
+        "width": 1080,
+        "height": 1350
+      },
+      "dpi": 72,
+      "bleed_mm": 0,
+      "panels": 0,
+      "regions": 2,
+      "sha256": "54cba0cab5f7aafa"
+    },
+    {
+      "id": "illust/square-1080",
+      "kind": "illust",
+      "path": "illust/square-1080.json",
+      "canvas": {
+        "width": 1080,
+        "height": 1080
+      },
+      "dpi": 72,
+      "bleed_mm": 0,
+      "panels": 0,
+      "regions": 2,
+      "sha256": "19b7732b4875dbe3"
+    },
+    {
+      "id": "illust/wide-16x9",
+      "kind": "illust",
+      "path": "illust/wide-16x9.json",
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "dpi": 72,
+      "bleed_mm": 0,
+      "panels": 0,
+      "regions": 1,
+      "sha256": "2c6a67e880a6634b"
+    },
+    {
+      "id": "poster/a2-portrait",
+      "kind": "poster",
+      "path": "poster/a2-portrait.json",
+      "canvas": {
+        "width": 4961,
+        "height": 7016
+      },
+      "dpi": 300,
+      "bleed_mm": 3,
+      "panels": 0,
+      "regions": 7,
+      "sha256": "4b7f1b7f19b13b68"
+    },
+    {
+      "id": "poster/a3-portrait",
+      "kind": "poster",
+      "path": "poster/a3-portrait.json",
+      "canvas": {
+        "width": 3508,
+        "height": 4961
+      },
+      "dpi": 300,
+      "bleed_mm": 3,
+      "panels": 0,
+      "regions": 7,
+      "sha256": "0a1665915da58b1c"
+    },
+    {
+      "id": "poster/social-1080x1440",
+      "kind": "poster",
+      "path": "poster/social-1080x1440.json",
+      "canvas": {
+        "width": 1080,
+        "height": 1440
+      },
+      "dpi": 72,
+      "bleed_mm": 0,
+      "panels": 0,
+      "regions": 7,
+      "sha256": "6f4bd4f504050362"
+    },
+    {
+      "id": "poster/square-1080",
+      "kind": "poster",
+      "path": "poster/square-1080.json",
+      "canvas": {
+        "width": 1080,
+        "height": 1080
+      },
+      "dpi": 72,
+      "bleed_mm": 0,
+      "panels": 0,
+      "regions": 5,
+      "sha256": "ef1738290c85d66f"
+    },
+    {
+      "id": "poster/story-1080x1920",
+      "kind": "poster",
+      "path": "poster/story-1080x1920.json",
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "dpi": 72,
+      "bleed_mm": 0,
+      "panels": 0,
+      "regions": 5,
+      "sha256": "832b49d1e7f667db"
+    }
+  ]
+}

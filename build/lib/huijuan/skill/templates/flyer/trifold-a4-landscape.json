@@ -1,0 +1,144 @@
+{
+  "id": "flyer/trifold-a4-landscape",
+  "kind": "flyer",
+  "canvas": {
+    "width": 3508,
+    "height": 2480
+  },
+  "dpi": 300,
+  "bleed_mm": 3,
+  "bleed_px": 36,
+  "margin_px": 118,
+  "safe_mm": 5,
+  "safe_area": [
+    118,
+    118,
+    3390,
+    2362
+  ],
+  "font_scale": 1.0,
+  "regions": [
+    {
+      "id": "VISUAL",
+      "box": [
+        118,
+        118,
+        1161,
+        2362
+      ],
+      "z": 1,
+      "role": "visual",
+      "capacity": {
+        "chars": 0,
+        "font_px": 0
+      }
+    },
+    {
+      "id": "TITLE",
+      "box": [
+        1208,
+        118,
+        2251,
+        663
+      ],
+      "z": 6,
+      "role": "title",
+      "capacity": {
+        "chars": 30,
+        "font_px": 84
+      }
+    },
+    {
+      "id": "SUB",
+      "box": [
+        1208,
+        713,
+        2251,
+        961
+      ],
+      "z": 7,
+      "role": "subtitle",
+      "capacity": {
+        "chars": 40,
+        "font_px": 40
+      }
+    },
+    {
+      "id": "BODY",
+      "box": [
+        1208,
+        1010,
+        2251,
+        2362
+      ],
+      "z": 8,
+      "role": "body",
+      "capacity": {
+        "chars": 260,
+        "font_px": 26
+      }
+    },
+    {
+      "id": "BODY_2",
+      "box": [
+        2298,
+        118,
+        3341,
+        1482
+      ],
+      "z": 8,
+      "role": "body",
+      "capacity": {
+        "chars": 220,
+        "font_px": 26
+      }
+    },
+    {
+      "id": "CTA",
+      "box": [
+        2298,
+        1556,
+        3341,
+        1754
+      ],
+      "z": 9,
+      "role": "cta",
+      "capacity": {
+        "chars": 24,
+        "font_px": 36
+      }
+    },
+    {
+      "id": "QR",
+      "box": [
+        2298,
+        2102,
+        2558,
+        2362
+      ],
+      "z": 11,
+      "role": "qr",
+      "capacity": {
+        "chars": 0,
+        "font_px": 0
+      }
+    },
+    {
+      "id": "FOOTER",
+      "box": [
+        2605,
+        2173,
+        3388,
+        2362
+      ],
+      "z": 10,
+      "role": "footer",
+      "capacity": {
+        "chars": 70,
+        "font_px": 22
+      }
+    }
+  ],
+  "panels": [],
+  "_note": "三折页：三栏（视觉 / 标题正文 / 正文续+CTA+码）"
+}

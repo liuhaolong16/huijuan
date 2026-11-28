@@ -1,0 +1,129 @@
+{
+  "id": "poster/a3-portrait",
+  "kind": "poster",
+  "canvas": {
+    "width": 3508,
+    "height": 4961
+  },
+  "dpi": 300,
+  "bleed_mm": 3,
+  "bleed_px": 36,
+  "margin_px": 236,
+  "safe_mm": 5,
+  "safe_area": [
+    236,
+    236,
+    3272,
+    4725
+  ],
+  "font_scale": 1.0,
+  "regions": [
+    {
+      "id": "VISUAL",
+      "box": [
+        236,
+        236,
+        3272,
+        2796
+      ],
+      "z": 1,
+      "role": "visual",
+      "capacity": {
+        "chars": 0,
+        "font_px": 0
+      }
+    },
+    {
+      "id": "TITLE",
+      "box": [
+        236,
+        2855,
+        3272,
+        3252
+      ],
+      "z": 1,
+      "role": "title",
+      "capacity": {
+        "chars": 24,
+        "font_px": 96
+      }
+    },
+    {
+      "id": "SUB",
+      "box": [
+        236,
+        3311,
+        3272,
+        3531
+      ],
+      "z": 1,
+      "role": "subtitle",
+      "capacity": {
+        "chars": 30,
+        "font_px": 48
+      }
+    },
+    {
+      "id": "BODY",
+      "box": [
+        236,
+        3590,
+        3272,
+        4208
+      ],
+      "z": 1,
+      "role": "body",
+      "capacity": {
+        "chars": 140,
+        "font_px": 34
+      }
+    },
+    {
+      "id": "CTA",
+      "box": [
+        236,
+        4267,
+        3272,
+        4487
+      ],
+      "z": 1,
+      "role": "cta",
+      "capacity": {
+        "chars": 22,
+        "font_px": 44
+      }
+    },
+    {
+      "id": "FOOTER",
+      "box": [
+        236,
+        4546,
+        3272,
+        4722
+      ],
+      "z": 1,
+      "role": "footer",
+      "capacity": {
+        "chars": 60,
+        "font_px": 24
+      }
+    },
+    {
+      "id": "QR",
+      "box": [
+        2988,
+        4441,
+        3272,
+        4725
+      ],
+      "z": 11,
+      "role": "qr",
+      "capacity": {
+        "chars": 0,
+        "font_px": 0
+      }
+    }
+  ],
+  "panels": [],
+  "_note": "海报：出血 3mm，二维码 24mm 见方（静区 4 模块），页脚放联系与地址"
+}

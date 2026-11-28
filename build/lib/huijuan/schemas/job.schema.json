@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huijuan.local/schemas/job.schema.json",
+  "title": "出图任务包（jobs/*.jsonl 的一行）",
+  "type": "object",
+  "required": [
+    "schema",
+    "job_id",
+    "page",
+    "panel",
+    "prompt_sha",
+    "state"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "huijuan.job/1"
+    },
+    "job_id": {
+      "type": "string",
+      "description": "sha256(page+panel+prompt_sha) 前 16 位"
+    },
+    "page": {
+      "type": "string"
+    },
+    "panel": {
+      "type": "integer"
+    },
+    "prompt_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "size": {
+      "type": "string"
+    },
+    "model_hint": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "queued_text",
+        "queued",
+        "running",
+        "done",
+        "failed"
+      ]
+    },
+    "attempts": {
+      "type": "integer"
+    },
+    "asset_id": {
+      "type": "string"
+    }
+  }
+}

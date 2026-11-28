@@ -1,0 +1,2 @@
+[console_scripts]
+huijuan = huijuan.core.cli:main

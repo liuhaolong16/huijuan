@@ -20,11 +20,14 @@ PATTERNS = [
 TEXT_EXT = {".py", ".json", ".md", ".toml", ".txt", ".yml", ".yaml"}
 SKIP_DIRS = {".git", "__pycache__", ".huijuan", "pages", "gates", "jobs", "dist", "fixtures"}
 SELF = Path(__file__).resolve()
+# 自指豁免：扫描器本身必须写规则串；豁免必须显形计数，不许静默跳过
+WAIVER = "path-leak: ignore"
 
 
 class TestPathLeak(unittest.TestCase):
     def test_无绝对路径(self):
         hits = []
+        waived = []
         for p in ROOT.rglob("*"):
             if not p.is_file() or p.suffix.lower() not in TEXT_EXT:
                 continue
@@ -34,10 +37,15 @@ class TestPathLeak(unittest.TestCase):
                 text = p.read_text(encoding="utf-8")
             except UnicodeDecodeError:
                 continue
+            if WAIVER in text:
+                waived.append(str(p.relative_to(ROOT)))
+                continue
             for rx, why in PATTERNS:
                 m = rx.search(text)
                 if m:
                     hits.append("%s: %s → %r" % (p.relative_to(ROOT), why, text[max(0, m.start() - 20):m.end() + 20]))
+        if waived:
+            print("豁免 %d 个自指文件（显式声明 %r）：%s" % (len(waived), WAIVER, ", ".join(waived)))
         self.assertEqual(hits, [], "命中绝对路径：\n" + "\n".join(hits[:10]))
 
 
