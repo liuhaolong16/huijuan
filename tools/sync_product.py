@@ -19,12 +19,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent
-DST = Path(r"D:\AIGC\huijuan")
+# 产品仓路径必须由调用方给（`--dest` 或 HUIJUAN_PRODUCT_DIR）：
+# 代码里写死盘符会违反 path-leak 门，也让别人无法复用这个脚本。
+DST = Path(os.environ.get("HUIJUAN_PRODUCT_DIR", "")) if os.environ.get("HUIJUAN_PRODUCT_DIR") else None
 
 try:                                    # Windows 控制台默认 GBK，✓/✗ 会直接抛 UnicodeEncodeError
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -105,6 +108,8 @@ def aggregate(items: list) -> str:
 
 
 def write_product(items: list) -> dict:
+    if DST is None:
+        raise SystemExit("缺少产品仓路径：传 --dest <目录> 或设 HUIJUAN_PRODUCT_DIR")
     DST.mkdir(parents=True, exist_ok=True)
     for d, p in items:
         t = DST / d
@@ -126,6 +131,8 @@ def write_product(items: list) -> dict:
 
 
 def check(items: list) -> int:
+    if DST is None:
+        raise SystemExit("缺少产品仓路径：传 --dest <目录> 或设 HUIJUAN_PRODUCT_DIR")
     mf = DST / "manifest.json"
     if not mf.exists():
         print("✗ 产品仓没有 manifest.json：先跑 --write")
@@ -156,9 +163,12 @@ def check(items: list) -> int:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--dest", help="产品仓目录（也可用 HUIJUAN_PRODUCT_DIR）")
     ap.add_argument("--write", action="store_true", help="写产品仓")
     ap.add_argument("--check", action="store_true", help="比对哈希（默认）")
     a = ap.parse_args()
+    if a.dest:
+        globals()["DST"] = Path(a.dest)
     items = collect()
     if a.write:
         man = write_product(items)

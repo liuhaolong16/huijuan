@@ -9,12 +9,13 @@
 """
 from __future__ import annotations
 
+import os
 import shutil
 import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent
-DST_ROOT = Path(r"D:\AIGC\aigc-plugin\skills")
+DST_ROOT = Path(os.environ["HUIJUAN_PLUGIN_SKILLS"]) if os.environ.get("HUIJUAN_PLUGIN_SKILLS") else None
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -66,6 +67,9 @@ def copy_item(src: Path, dst: Path, skip_children=(), example: bool = False):
 
 
 def main() -> int:
+    if DST_ROOT is None:
+        print("缺少插件技能目录：设 HUIJUAN_PLUGIN_SKILLS=<.../skills>")
+        return 1
     dst = DST_ROOT / "huijuan"
     if dst.exists():
         shutil.rmtree(dst)
