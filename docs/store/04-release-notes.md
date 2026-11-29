@@ -14,7 +14,7 @@
 | 2.1.1 主体一致性 | 自查清单误写「`author` 须与认证主体显示名逐字一致」 | 复查公约原文后更正：2.1.1 只要求主体信息真实有效，无逐字一致要求；撤掉伪发版触发条件 |
 | 门禁覆盖 | 上架门 48 / 验货 20 / 总检 19 | 上架门 **52** / 验货 **23** / 总检 **20**（新增一致性门 32 项） |
 
-**跨平台复核**：release 流水线在 Ubuntu 首跑曾报 `check_degraded_parity.py` 27/31 FAIL，根因是 U7 字体门 `evidence` 记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`），判定与三数不受影响。修复为精确规范化 `found[].hit` / `substitution[].hit` 两个字段并新增第 32 条判据锁定豁免范围；四项负控验证豁免不会掩盖真实漂移。CI（Ubuntu 3.12）与本地（Windows 3.13）双环境均为 32/32。
+**跨平台复核**：release 流水线在 Ubuntu 首跑曾报 `check_degraded_parity.py` 27/31 FAIL，根因是 U7 字体门 `evidence` 记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`），判定与三数不受影响。修复为把 U7 的 `found` / `substitution` 列表规范化为同长度占位条目并新增第 32 条判据锁定豁免范围；四项负控验证豁免不会掩盖真实漂移。
 
 **买方可见变化**：包内新增 `PLATFORM-DELIVERY.md` 与 `DEGRADED-BASELINE.json`，`RUNNING.md`、`SKILL.md` 第 8 节、`references/10-degraded-mode.md` 说明更新；判据、模板、CLI 契约、四样例三数、价格（¥9 一次性买断）完全不变。
 

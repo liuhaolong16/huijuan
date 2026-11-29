@@ -57,8 +57,8 @@ def main() -> int:
         "demo": True,
         "demo_notice": "本文件只覆盖随包四个演示样例，属于演示数据，不是真实项目的评测成绩，不得作为效果宣传或成功记录（公约 2.5.1）。用户新项目仍按 gates/*.json 现场判定。",
         "host_sensitive_fields": {
-            "U7": ["found[].hit", "substitution[].hit"],
-            "reason": "U7 如实记录宿主机实际命中的字体名（Windows: Microsoft YaHei / Linux: Noto Sans CJK SC），该值随环境变化属正常，判定与三数不受影响。tools/check_degraded_parity.py 只在比对时规范化这两个字段，其余逐门证据逐字段严格比对；豁免范围由门自身断言，不得扩大。"
+            "U7": ["found", "substitution"],
+            "reason": "U7 依赖宿主机字体环境，found / substitution 列表里的字体名与命中方式随 OS 变化（Windows: Microsoft YaHei / Linux: Noto Sans CJK SC），判定与三数不受影响。tools/check_degraded_parity.py 只在比对时把这两个列表规范化为同长度占位条目（仍验证字段存在与条数一致），U7 其余 evidence 键与其余 40 门逐字段严格比对；豁免范围由门自身断言，不得扩大。"
         },
         "source": "python -m huijuan gate --project examples/<name> --json",
         "regenerate": "python tools/freeze_baseline.py",

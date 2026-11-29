@@ -19,7 +19,7 @@
 
 这一节解决的是「降级模式下能否稳定复现三数」：对随包样例，答案来自**包内可自证的冻结证据 + 本地一致性门**，不需要先在平台云端实测一遍。诚实边界：它证明的是「降级回放与 CLI 同源」，不是「平台一定装了 Python」；云端是否有解释器由平台环境决定，与本判定路径无关。
 
-**跨平台差异（已知且已声明）**：U7 字体门的 `evidence` 会如实记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）。基线保留生成机器的原值；`tools/check_degraded_parity.py` 只在比对时把 `found[].hit` 与 `substitution[].hit` 规范化为占位符，其余字段逐项严格比对。豁免清单写在基线 `host_sensitive_fields`，并由该门断言范围精确、不得扩大。CI（Ubuntu）与本地（Windows）双环境均已验证 32/32。
+**跨平台差异（已知且已声明）**：U7 字体门依赖宿主机字体环境，其 `evidence.found` / `evidence.substitution` 列表里的字体名与命中方式随 OS 变化（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）；判定、三数与 U7 其它证据键不受影响。基线保留生成机器的原值；`tools/check_degraded_parity.py` 只在比对时把这两个列表规范化为同长度占位条目（仍验证字段存在与条数一致），**其余 40 门与 U7 的其它键逐字段严格比对**。豁免清单写在基线 `host_sensitive_fields`，并由该门第 32 条判据锁定范围、不得扩大；门的汇总行会列出红项名，便于 CI 定位。
 
 ## 探测顺序
 

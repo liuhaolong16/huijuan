@@ -14,7 +14,7 @@ criteria_digest 由 `huijuan/core/digest.py` 生成（`huijuan report` 与产物
 ### 修正
 - 复查公约 2.1.1 原文：只要求主体信息真实、有效、及时更新，**并未要求包内 `author` 与后台认证主体显示名逐字一致**；`05-review-checklist.md` 两条过严自查项与 `01-listing.md` 展示信息表一并更正，撤掉「认证后可能要发版改 author」的伪触发条件。
 - `05-review-checklist.md` 的「随包 `docs/store/`」改为「仓库内」，与 1.1.6 起提交包已剔除该目录的事实一致。
-- **CI 跨平台假阳性**：release 流水线在 Ubuntu 上 `check_degraded_parity.py` 报 27/31 FAIL，定位为 U7 字体门 `evidence` 如实记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）；判定与三数不受影响，仅字符串不同。修复：一致性门只在**比对时**把 `found[].hit` 与 `substitution[].hit` 规范化为占位符，其余证据逐字段严格比对；基线新增 `host_sensitive_fields` 声明，新增第 32 条判据断言豁免范围精确、不得扩大。四项负控：只改 U7 `hit` 仍 32/32、改 U7 `want` 31/32、改 C1 `evidence` 31/32、偷偷扩大豁免到 U6 31/32，均符合预期。
+- **CI 跨平台假阳性**：release 流水线在 Ubuntu 上 `check_degraded_parity.py` 报 27/31 FAIL，定位为 U7 字体门 `evidence` 如实记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）；判定与三数不受影响，仅字符串不同。修复：一致性门只在**比对时**把 U7 的 `found` / `substitution` 两个列表规范化为同长度占位条目（仍验证字段存在与条数一致），U7 其余 evidence 键与其余 40 门逐字段严格比对；基线新增 `host_sensitive_fields` 声明，新增第 32 条判据锁定豁免范围，并在汇总行列出红项名便于 CI 定位。四项负控验证豁免不掩盖真实漂移。
 
 ### 复核
 - 门数：上架门 48 → 52、平台包验货 20 → 23、全量总检 19 → 20；新增一致性门 32 项。

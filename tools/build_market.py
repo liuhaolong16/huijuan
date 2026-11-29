@@ -91,7 +91,7 @@ PLATFORM_DELIVERY_MD = '''# 平台版交付清单 · 绘卷 __VERSION__
 
 - 当前版本：`__VERSION__`，对应 GitHub Release tag `v__VERSION__`。
 - 判据阈值只存于 `scripts/huijuan/gates/*.json`，代码里零硬编码阈值；`criteria_digest` 用于确认门表未被改动。
-- `DEGRADED-BASELINE.json` 由 `tools/freeze_baseline.py` 从 CLI 实跑冻结，并由一致性门逐门比对，判据或代码变化会触发基线重冻，不会静默漂移。U7 记录的宿主机字体名是已声明的环境差异，比对时按 `host_sensitive_fields` 精确规范化，其余证据逐字段严格比对；CI（Ubuntu）与本地（Windows）双环境均通过。
+- `DEGRADED-BASELINE.json` 由 `tools/freeze_baseline.py` 从 CLI 实跑冻结，并由一致性门逐门比对，判据或代码变化会触发基线重冻，不会静默漂移。U7 的宿主机字体列表是已声明的环境差异，比对时按 `host_sensitive_fields` 只保留条数，其余证据逐字段严格比对。
 - 缺陷与反馈见 `SUPPORT.md`，安全漏洞见 `SECURITY.md`；反馈走平台渠道或仓库 Issues。
 
 ## 6. 演示数据标注

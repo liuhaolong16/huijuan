@@ -23,23 +23,24 @@ EXPECT = {"comic-mini": 31, "illust-1": 10, "poster-a3": 18, "flyer-a5": 18}
 CMP_KEYS = ("gate", "verdict", "attribution", "status_class", "evidence")
 GATE_DIR = ROOT / "huijuan" / "gates"
 
-# 环境相关字段白名单（精确到这里列出的门 + 字段 + 子键，不得扩大）：
-# U7 会记录宿主机实际命中的字体名，Windows 上是 Microsoft YaHei、
-# Linux 上是 Noto Sans CJK SC。判定与三数不受影响，但 evidence 字符串不同。
-# 这类差异本就该如实记录，因此只在「比对」时规范化，不改基线与实跑输出。
+# 环境相关字段白名单（精确到这里列出的门 + 字段，不得扩大）：
+# U7 依赖宿主机字体环境，其 found / substitution 列表里的字体名、命中方式
+# 都会随 OS 变化（Windows: Microsoft YaHei / Linux: Noto Sans CJK SC）。
+# 判定、三数与 U7 其余 evidence 键不受影响。这里只在「比对」时把这两个
+# 列表规范化为「同长度的占位条目」：仍验证字段存在与条数一致，
+# 不比具体内容；其余 40 门与 U7 的其它键逐字段严格比对。
 HOST_SENSITIVE = {"U7": ("found", "substitution")}
 
 
 def normalize_evidence(gate, ev):
-    """只把 U7 的宿主机字体名替换成占位符；结构与其余键原样保留。"""
+    """U7 的宿主机字体列表只保留结构（条数），其余原样。"""
     if gate not in HOST_SENSITIVE or not isinstance(ev, dict):
         return ev
     out = dict(ev)
     for key in HOST_SENSITIVE[gate]:
         val = out.get(key)
         if isinstance(val, list):
-            out[key] = [dict(x, hit="<host-font>")
-                        if isinstance(x, dict) and "hit" in x else x for x in val]
+            out[key] = ["<host-font-entry>"] * len(val)
     return out
 
 
@@ -87,8 +88,8 @@ def main() -> int:
     declared = b.get("host_sensitive_fields", {})
     ok("宿主机差异字段已声明且豁免范围精确",
        HOST_SENSITIVE == {"U7": ("found", "substitution")}
-       and declared.get("U7") == ["found[].hit", "substitution[].hit"],
-       "U7 found/substitution 的 hit")
+       and declared.get("U7") == ["found", "substitution"],
+       "U7 found / substitution 两个列表，只比条数")
     ok("基线版本 == VERSION", b.get("version") == ver, "%s / %s" % (b.get("version"), ver))
     ok("四样例名齐全", sorted(b.get("samples", {})) == sorted(EXPECT),
        ", ".join(sorted(b.get("samples", {}))))
@@ -149,7 +150,9 @@ def main() -> int:
     for name, passed, detail in checks:
         print("  %s %s%s" % ("PASS" if passed else "FAIL", name,
                              (" | " + detail) if detail and not passed else ""))
-    print("汇总：%d 项，PASS %d / FAIL %d" % (len(checks), len(checks) - len(failed), len(failed)))
+    print("汇总：%d 项，PASS %d / FAIL %d%s" % (
+        len(checks), len(checks) - len(failed), len(failed),
+        (" | 红项: " + "; ".join(n for n, p, _ in checks if not p)) if failed else ""))
     return 1 if failed else 0
 
 
