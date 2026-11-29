@@ -55,7 +55,8 @@ def collect_skill() -> list:
     add(ROOT / "huijuan", "huijuan")
     add(ROOT / "bin", "bin")
     add(ROOT / "examples", "examples", example=True)
-    for name in ("README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "PROVENANCE.md", "package.json"):
+    for name in ("README.md", "CHANGELOG.md", "LICENSE", "COMMERCIAL.md", "NOTICE",
+                 "PROVENANCE.md", "package.json"):
         p = ROOT / name
         if p.exists():
             items.append((name, p))
