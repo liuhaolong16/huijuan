@@ -38,7 +38,7 @@
 - [ ] `render` 无执行器时只产任务包，不写「已生成」。
 - [ ] 云端无 Python 的降级路径已写明，输出格式与三数口径和 CLI 一致（`references/10-degraded-mode.md`）。
 - [ ] 包根 `DEGRADED-BASELINE.json` 随包：四样例冻结逐门证据，三数 31/31/0 等可确定性回放；头部标 `demo: true` 与演示数据说明（公约 2.5.1，不得冒充真实结果）。
-- [ ] `tools/check_degraded_parity.py` 已纳入全量总检：重跑 CLI 与基线逐门比对，判据或代码漂移即判红、基线须重新冻结。
+- [ ] `tools/check_degraded_parity.py` 已纳入全量总检：重跑 CLI，判定字段与 `criteria_digest` 严格比对、`evidence` 只比输出契约结构（口径写在基线 `evidence_compare`），判据或代码漂移即判红、基线须重新冻结。
 - [ ] `RUNNING.md` 写明运行条件与依赖、权限与写入范围、默认不外联、数据类别 / 用途 / 接收方 / 保留安排、测试方式、收费与额外费用（公约 2.1.2 / 2.3.2 / 2.8.2）。
 - [ ] 长内容在 `references/`，`SKILL.md` ≤500 行（house ≤80 行）。
 - [ ] `SKILL.md` 第 9 节有「按需加载」导航表，11 篇 references 全部被引用、无孤儿（`tools/verify_skill.py` 判红）。

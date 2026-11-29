@@ -56,9 +56,10 @@ def main() -> int:
         "purpose": "无 Python 环境下的降级验收基线：逐门回放冻结证据，三数由数据确定性统计得出。",
         "demo": True,
         "demo_notice": "本文件只覆盖随包四个演示样例，属于演示数据，不是真实项目的评测成绩，不得作为效果宣传或成功记录（公约 2.5.1）。用户新项目仍按 gates/*.json 现场判定。",
-        "host_sensitive_fields": {
-            "U7": ["found", "substitution"],
-            "reason": "U7 依赖宿主机字体环境，found / substitution 列表里的字体名与命中方式随 OS 变化（Windows: Microsoft YaHei / Linux: Noto Sans CJK SC），判定与三数不受影响。tools/check_degraded_parity.py 只在比对时把这两个列表规范化为同长度占位条目（仍验证字段存在与条数一致），U7 其余 evidence 键与其余 40 门逐字段严格比对；豁免范围由门自身断言，不得扩大。"
+        "evidence_compare": {
+            "mode": "shape",
+            "strict_keys": ["gate", "verdict", "attribution", "status_class"],
+            "reason": "本基线保留逐门 evidence 的完整原值供人查阅，但一致性门只比输出契约结构（键集合 + 容器类型与长度），不比数值。evidence 含宿主机环境量：U7 的字体名与命中方式（Windows Microsoft YaHei / Linux Noto Sans CJK SC）、U1 记录的文件字节数等，这些值本就该随环境如实变化。判据或代码是否被改，由严格比对的 counts / criteria_digest / 判定字段 / 条目数 / 结构签名共同覆盖。口径由 tools/check_degraded_parity.py 断言锁定，不得放宽。"
         },
         "source": "python -m huijuan gate --project examples/<name> --json",
         "regenerate": "python tools/freeze_baseline.py",

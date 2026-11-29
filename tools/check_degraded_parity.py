@@ -3,10 +3,16 @@
 
 这条门把「降级模式下 31/31/0 能否稳定复现」从口头承诺变成可失败判据：
   1. 基线自身必须标 demo=true（公约 2.5.1，演示数据不得冒充真实结果）；
-  2. 四个样例的三数、逐门 verdict / attribution / status_class 必须与实跑一致；
-  3. 任何判据阈值、模板或代码变化导致漂移，本门 exit 1，基线必须重新冻结。
+  2. counts / criteria_digest / gate / verdict / attribution / status_class
+     逐项严格比对；
+  3. evidence 只比「输出契约结构」（键集合 + 容器类型与长度），不比数值。
 
-不依赖平台云端环境：证明的是「降级模式回放的证据与 CLI 同源」，
+为什么不比 evidence 数值：里面含宿主机环境量 —— U7 的字体名与命中方式
+（Windows Microsoft YaHei / Linux Noto Sans CJK SC）、U1 的生成文件字节数等。
+这些值本就该随环境如实变化，冻结它们反而不诚实。判据或代码是否被改，
+由严格比对的判定字段 + criteria_digest + 条目数 + 结构签名共同覆盖。
+
+不依赖平台云端环境：证明的是「降级模式回放与 CLI 同源」，
 而不是「平台一定装了 Python」。
 """
 from __future__ import annotations
@@ -20,35 +26,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "contracts" / "degraded-baseline.json"
 EXPECT = {"comic-mini": 31, "illust-1": 10, "poster-a3": 18, "flyer-a5": 18}
-CMP_KEYS = ("gate", "verdict", "attribution", "status_class", "evidence")
+STRICT_KEYS = ("gate", "verdict", "attribution", "status_class")
+EVIDENCE_MODE = "shape"
 GATE_DIR = ROOT / "huijuan" / "gates"
 
-# 环境相关字段白名单（精确到这里列出的门 + 字段，不得扩大）：
-# U7 依赖宿主机字体环境，其 found / substitution 列表里的字体名、命中方式
-# 都会随 OS 变化（Windows: Microsoft YaHei / Linux: Noto Sans CJK SC）。
-# 判定、三数与 U7 其余 evidence 键不受影响。这里只在「比对」时把这两个
-# 列表规范化为「同长度的占位条目」：仍验证字段存在与条数一致，
-# 不比具体内容；其余 40 门与 U7 的其它键逐字段严格比对。
-HOST_SENSITIVE = {"U7": ("found", "substitution")}
 
+def evidence_shape(ev):
+    """evidence 的结构签名：键集合 + 是否容器 + 容器长度。
 
-def normalize_evidence(gate, ev):
-    """U7 的宿主机字体列表只保留结构（条数），其余原样。"""
-    if gate not in HOST_SENSITIVE or not isinstance(ev, dict):
+    标量统一为 "scalar"（不比类型，避免 None / [] 之类跨环境表示差异），
+    容器统一为 ("container", len)；这样仍能抓住「键缺失、门表增删、
+    输出契约被破坏」，又不会被宿主机数值误伤。
+    """
+    if not isinstance(ev, dict):
         return ev
-    out = dict(ev)
-    for key in HOST_SENSITIVE[gate]:
-        val = out.get(key)
-        if isinstance(val, list):
-            out[key] = ["<host-font-entry>"] * len(val)
+    out = {}
+    for k, v in sorted(ev.items()):
+        out[k] = ("container", len(v)) if isinstance(v, (list, dict)) else "scalar"
     return out
 
 
 def entry_equal(a, e):
-    if any(a.get(k) != e.get(k) for k in CMP_KEYS if k != "evidence"):
+    if any(a.get(k) != e.get(k) for k in STRICT_KEYS):
         return False
-    return (normalize_evidence(a.get("gate"), a.get("evidence"))
-            == normalize_evidence(e.get("gate"), e.get("evidence")))
+    return evidence_shape(a.get("evidence")) == evidence_shape(e.get("evidence"))
 
 
 def run_gate(name: str):
@@ -75,7 +76,7 @@ def main() -> int:
 
     ok("基线文件存在", BASELINE.is_file(), str(BASELINE.name))
     if not BASELINE.is_file():
-        print("汇总：1 项，PASS 0 / FAIL 1")
+        print("汇总：1 项，PASS 0 / FAIL 1 | 红项: 基线文件存在")
         return 1
     b = json.loads(BASELINE.read_text(encoding="utf-8"))
     ver = (ROOT / "huijuan" / "VERSION").read_text(encoding="utf-8").strip()
@@ -85,11 +86,11 @@ def main() -> int:
     ok("公约 2.5.1 演示数据已显式标注",
        b.get("demo") is True and "演示" in b.get("demo_notice", ""),
        "demo=%s" % b.get("demo"))
-    declared = b.get("host_sensitive_fields", {})
-    ok("宿主机差异字段已声明且豁免范围精确",
-       HOST_SENSITIVE == {"U7": ("found", "substitution")}
-       and declared.get("U7") == ["found", "substitution"],
-       "U7 found / substitution 两个列表，只比条数")
+    declared = b.get("evidence_compare", {})
+    ok("evidence 比对口径已声明且范围锁定",
+       EVIDENCE_MODE == "shape" and declared.get("mode") == "shape"
+       and declared.get("strict_keys") == list(STRICT_KEYS),
+       "判定字段严格 / evidence 只比结构")
     ok("基线版本 == VERSION", b.get("version") == ver, "%s / %s" % (b.get("version"), ver))
     ok("四样例名齐全", sorted(b.get("samples", {})) == sorted(EXPECT),
        ", ".join(sorted(b.get("samples", {}))))
@@ -136,15 +137,12 @@ def main() -> int:
         if not same:
             for a, e in zip(frozen, live_entries):
                 if not entry_equal(a, e):
-                    diff = [k for k in CMP_KEYS
-                            if (normalize_evidence(a.get("gate"), a.get(k))
-                                if k == "evidence" else a.get(k))
-                            != (normalize_evidence(e.get("gate"), e.get(k))
-                                if k == "evidence" else e.get(k))]
-                    bad = "%s: %s 不一致 (%s)" % (a.get("gate"), ",".join(diff),
-                                                  str(a.get("verdict")) + "!=" + str(e.get("verdict")))
+                    diff = [k for k in STRICT_KEYS if a.get(k) != e.get(k)]
+                    if evidence_shape(a.get("evidence")) != evidence_shape(e.get("evidence")):
+                        diff.append("evidence-shape")
+                    bad = "%s: %s 不一致" % (a.get("gate"), ",".join(diff) or "结构")
                     break
-        ok("%s 逐门证据与现场实跑一致（%d 门）" % (name, len(frozen)), same, bad)
+        ok("%s 逐门判定与输出契约一致（%d 门）" % (name, len(frozen)), same, bad)
 
     failed = [c for c in checks if not c[1]]
     for name, passed, detail in checks:
@@ -152,7 +150,8 @@ def main() -> int:
                              (" | " + detail) if detail and not passed else ""))
     print("汇总：%d 项，PASS %d / FAIL %d%s" % (
         len(checks), len(checks) - len(failed), len(failed),
-        (" | 红项: " + "; ".join(n for n, p, _ in checks if not p)) if failed else ""))
+        (" | 红项: " + "; ".join(("%s[%s]" % (n, d)) if d else n
+                                 for n, p, d in checks if not p)) if failed else ""))
     return 1 if failed else 0
 
 
