@@ -56,7 +56,7 @@ def load(project: Path, rel: str) -> dict:
 def save(project: Path, rel: str, obj) -> None:
     p = project / rel
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    p.write_bytes((json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 
 def verdict(rep: dict, gid: str):

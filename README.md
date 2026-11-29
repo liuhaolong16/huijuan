@@ -91,9 +91,11 @@ python tools/verify_all.py                    # 一条命令跑完全部门
 | `tools/` | 开发门：预算、漂移、许可、索引、版本、上架校验、上架包构建与验货 |
 | `SECURITY.md` `CONTRIBUTING.md` `SUPPORT.md` | 漏洞披露、贡献规则、支持渠道 |
 
-## 开放平台上架版（1.1.1）
+## 开放平台上架版（1.1.2）
 
-`tools/build_market.py` 产出符合官方技能基础结构的 `huijuan-market-1.1.1.zip`（顶层唯一目录 `huijuan/`，`scripts/` 放 Python 内核）；`tools/verify_market.py` 在干净临时目录解压后跑 18 项判据（含四个样例的三数）。
+`tools/build_market.py` 产出符合官方技能基础结构的 `huijuan-market-1.1.2.zip`（顶层唯一目录 `huijuan/`，`scripts/` 放 Python 内核）；`tools/verify_market.py` 在干净临时目录解压后跑 18 项判据（含四个样例的三数）。
+
+1.1.2 修掉了历史 CI 红灯：Python 3.9 兼容（`write_text(newline=...)` → `write_bytes`）、四个样例统一声明字体替代链使 U7 判定不随宿主机漂移、路径泄漏门不再误扫运行时产物。41 道判据与 18 个模板未改。
 
 `SKILL.md` 第 9 节是按需加载导航表，11 篇 `references/` 全部按阶段映射；`tools/verify_skill.py` 按 skill-creator 写完自检清单做 21 项可失败校验（含导航闭环与 80 行上限）。两个形态的 zip 都验：开发者包 `verify_dist.py` 断言双 `SKILL.md` 字节一致，平台包 `verify_market.py` 断言 `name == 顶层目录名`、双份 templates 一致、包内无绝对路径。
 

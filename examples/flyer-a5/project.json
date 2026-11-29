@@ -22,5 +22,8 @@
   "fonts": [
     "思源黑体"
   ],
+  "font_substitution": [
+    { "want": "思源黑体", "hit": "Noto Sans CJK SC", "how": "substitute" }
+  ],
   "root_relative": true
 }

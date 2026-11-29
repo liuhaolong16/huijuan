@@ -103,7 +103,9 @@ if md.exists():
 print("\n【5】额外硬门")
 p = subprocess.run([sys.executable, str(ROOT / "tests" / "test_path_leak.py")],
                    capture_output=True, cwd=str(ROOT))
-check("路径泄漏 0 命中", p.returncode == 0, "test_path_leak 通过" if p.returncode == 0 else "有命中")
+leak_out = ((p.stdout or b"") + (p.stderr or b"")).decode("utf-8", "replace")
+check("路径泄漏 0 命中", p.returncode == 0,
+      "test_path_leak 通过" if p.returncode == 0 else "有命中：" + leak_out.strip()[-700:])
 
 print("\n" + ("全部通过" if not FAILS else "不达标：%s" % "、".join(FAILS)))
 sys.exit(0 if not FAILS else 1)

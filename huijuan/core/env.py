@@ -87,11 +87,14 @@ def read_json(path, default=None):
         return default
 
 
+# Python 3.9 的 Path.write_text 不支持 newline= 参数（3.10+ 才有），
+# 但项目声明 requires-python >=3.9。统一用 write_bytes 写 UTF-8 字节：
+# 既避开版本差异，也保证落盘恒为 LF，不被 Windows 换行转换破坏。
 def write_json(path, obj):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(p.suffix + ".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    tmp.write_bytes((json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     tmp.replace(p)          # 原子替换，避免读端读到半个文件（§8.2/§旧 03 §8）
     return p
 
@@ -99,7 +102,7 @@ def write_json(path, obj):
 def write_text(path, text):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8", newline="\n")
+    p.write_bytes(text.encode("utf-8"))
     return p
 
 

@@ -59,9 +59,9 @@ def apply(changes: list) -> None:
         if path.suffix == ".json":
             d = json.loads(t)
             d["version"] = read_version()
-            path.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+            path.write_bytes((json.dumps(d, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
         else:
-            path.write_text(t.replace(old, new, 1), encoding="utf-8", newline="\n")
+            path.write_bytes(t.replace(old, new, 1).encode("utf-8"))
 
 
 def check() -> int:

@@ -84,8 +84,7 @@ def main() -> int:
             print("   -", d)
         print("   修法：python tools/templates_index.py")
         return 1
-    idx_path.write_text(json.dumps(fresh, ensure_ascii=False, indent=2) + "\n",
-                        encoding="utf-8", newline="\n")
+    idx_path.write_bytes((json.dumps(fresh, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     print("✓ 已写 %s：%d 个（%s）" % (idx_path.relative_to(ROOT), fresh["count"], fresh["by_kind"]))
     return 0
 

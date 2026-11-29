@@ -19,7 +19,11 @@ PATTERNS = [
     (re.compile(r"file://"), "file:// 协议"),
 ]
 TEXT_EXT = {".py", ".json", ".md", ".toml", ".txt", ".yml", ".yaml"}
-SKIP_DIRS = {".git", "__pycache__", ".huijuan", "pages", "gates", "jobs", "dist", "fixtures"}
+SKIP_DIRS = {".git", "__pycache__", ".huijuan", "pages", "gates", "jobs", "dist",
+             "fixtures", "build", ".pytest_cache", "node_modules"}
+# 运行时生成的产物不是源码，且都在 .gitignore 里；扫描它们会把 CI 工作目录
+# 的绝对路径误判成「源码泄漏」。build/ 是 setuptools 的包副本，同理跳过。
+SKIP_FILES = {"deliver.md", "run.json", "baseline.json"}
 SELF = Path(__file__).resolve()
 # 自指豁免：扫描器本身必须写规则串；豁免必须显形计数，不许静默跳过
 WAIVER = "path-leak: ignore"
@@ -32,7 +36,7 @@ class TestPathLeak(unittest.TestCase):
         for p in ROOT.rglob("*"):
             if not p.is_file() or p.suffix.lower() not in TEXT_EXT:
                 continue
-            if p.resolve() == SELF or any(part in SKIP_DIRS for part in p.parts):
+            if p.resolve() == SELF or p.name in SKIP_FILES or any(part in SKIP_DIRS for part in p.parts):
                 continue
             try:
                 text = p.read_text(encoding="utf-8")

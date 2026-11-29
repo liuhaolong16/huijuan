@@ -2,6 +2,20 @@
 
 criteria_digest 恒见 `python tools/digest.py`。**改阈值必须记在这里**（改了多少、为什么）。
 
+## 1.1.2（2026-11-29）· CI 全绿修复（跨平台确定性）
+
+功能与 1.1.1 等价：41 道判据、18 个模板、CLI 契约、¥9 买断零改动。本版修的是「CI 从未全绿」这一历史问题——1.0.0 / 1.1.0 / 1.1.1 的流水线均为 failure，上一轮靠手动挂 Release 掩盖了它。
+
+### 三类根因（均有 CI 日志证据）
+- **Python 3.9 兼容**：`Path.write_text(..., newline=...)` 是 3.10+ API，项目却声明 `requires-python >=3.9`；CI 的 windows/3.9 报 `TypeError: write_text() got an unexpected keyword argument 'newline'`，连锁导致 8 个单测 FAIL 与 `KeyError: 'entries'`（门表没写出来）。共 **10 处**改为 `write_bytes(text.encode("utf-8"))`，落盘恒为 LF；用 AST 扫描全仓确认 0 处残留。
+- **U7 判据随宿主机漂移**：`comic-mini` 样例声明了 `font_substitution`，另三个样例没声明 → Ubuntu 无中文字体时报 `U7 RETRY：缺字体且未记录替代链：思源黑体`，ubuntu/3.12 与 3.13 的单测和验收各挂 3 项。给 `illust-1` / `poster-a3` / `flyer-a5` 补替代链（schema 已定义该字段），判据在任意宿主机结果一致；负控 N10 会主动 `pop` 该字段，仍 10/10 全红。
+- **路径泄漏门误扫运行时产物**：`tests/test_path_leak.py` 把 CI 工作目录写进的生成物当源码扫，windows/3.12 与 3.13 的验收报「路径泄漏 0 命中」。跳过 `build/`、`deliver.md`、`run.json`、`baseline.json` 等运行时产物（均在 .gitignore 内），并让 `tests/acceptance.py` 在失败时转发命中详情，便于定位。
+
+### 其他
+- 字体探测 `font_dirs()` 仍只扫顶层，未改动：U7 的正确用法是项目声明替代链，不该靠探测宿主机字体保证确定性。
+- `ubuntu/3.9` 的 `actions/setup-python@v5` 失败属 GitHub 侧工具缓存下载问题，非项目缺陷，如实记录。
+- 全仓版本同步 1.1.2；发布说明、审核清单、SOP、README 与交付报告同步。
+
 ## 1.1.1（2026-11-29）· 技能结构与验货加固
 
 功能与 1.1.0 等价：41 道判据、18 个模板、CLI 契约与退出码零改动。本版只补「渐进式披露」与验货覆盖，不触碰阈值。

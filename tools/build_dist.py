@@ -99,7 +99,7 @@ def main() -> int:
     w = build_wheel()
     sums = DIST / "SHA256SUMS"
     lines = ["%s  %s" % (sha256(p), p.name) for p in sorted(DIST.iterdir()) if p.name != "SHA256SUMS"]
-    sums.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    sums.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     total = sum(p.stat().st_size for p in DIST.iterdir())
     print("✓ 产物：%s（%d 文件 / %.2f MB）" % (DIST, len(list(DIST.iterdir())), total / 1024 / 1024))
     for line in lines:

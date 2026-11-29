@@ -108,7 +108,7 @@ def main() -> int:
         # 一个 release 根本不上传的文件，导致买方拿到对不上号的校验和。
         (current if VER in p.name else stale).append(p)
     lines = ["%s  %s" % (sha256(p), p.name) for p in current]
-    sums.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    sums.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
     tops = sorted({n.split("/")[0] for n in zipfile.ZipFile(out).namelist()})
     print("✓ 上架包：%s（%d 条目 / %.2f MB）" % (out.name, len(items) + 1, out.stat().st_size / 1024 / 1024))
