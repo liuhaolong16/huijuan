@@ -13,7 +13,7 @@ examples_en:
   - "Plan panel reading order for a 4-panel comic and run all gates"
   - "Check QR quiet zone and CTA on this A3 poster, gate by gate"
   - "Build an A5 trifold flyer with bleed and safe-area numbers"
-version: "1.1.0"
+version: "1.1.1"
 author: "liuhaolong16"
 ---
 
@@ -43,9 +43,7 @@ author: "liuhaolong16"
 
 ## 4. 三条红线
 
-1. 不许假绿：`null` 不是通过；交付固定给「应跑 / 实跑 / 未判定」三数。
-2. 不许假「已生成」：无出图执行器时 `render` 只产任务包（`state=queued_text`）。
-3. 不许跨项目写：产物落在项目根内，越界直接拒绝。
+不许假绿（`null` 不是通过，交付固定给「应跑 / 实跑 / 未判定」三数）；不许假「已生成」（无执行器时 `render` 只产 `state=queued_text` 任务包）；不许跨项目写（产物落在项目根内，越界直接拒绝）。
 
 ## 5. 步骤
 
@@ -53,17 +51,29 @@ author: "liuhaolong16"
 命令：`python scripts/run.py <cmd> --project <项目> --page p001`（子命令见 `guide`；示例项目见 `examples/`）。
 卡住时看 `gate` 的 `attribution`：`layout` 改坐标、`param` 改参数、`asset` 换素材、`structure` 回拆格表。
 
-## 6. 判据（阈值只在 `gates/*.json`，代码零阈值）
+## 6. 判据（阈值只在 JSON，代码零阈值）
 
 - 41 门四组：U 8 · C 15 · S 8 · P 10；按形态裁剪：漫画 ≥2 格 31、单格 23、插画 10、海报/传单 18。
-- `frozen` 越阈即红；`provisional` 越阈记 null 给差值；`uncalibrated` 恒 null。
+- 阈值真源：平台包 `scripts/huijuan/gates/*.json`、开发者包 `huijuan/gates/*.json`；`frozen` 越阈即红、`provisional` 记 null 给差值、`uncalibrated` 恒 null。
 - 改阈值 = 改判据：版本 `+0.0.1` → 旧门表标过期 → CHANGELOG 记明。**agent 不得自行改阈值。**
 
 ## 7. 输出契约与验收
 
-固定交付清单（三数、逐门证据、未判定原因、`ai_generated: true`）、CLI 退出码与 JSON 键契约，见 `@references/11-delivery-contract.md`；缺三数即不合格。
+固定交付清单（三数、逐门证据、未判定原因、`ai_generated: true`）、CLI 退出码与 JSON 键契约见 `@references/11-delivery-contract.md`；缺三数即不合格。
 四样例期望：漫画 31/31/0、插画 10/10/0、海报 18/18/0、传单 18/18/0；未判定非 0 如实报出，不得抹平。
 
 ## 8. 许可与来源
 
 MIT。源码可免费获取，付费版卖云端即用、维护与合规台账，**不删减任何功能**。来源见 `PROVENANCE.md`；不含字体、模型权重与第三方原文。
+
+## 9. 按需加载（references/）
+
+只按当前阶段读，不要一次全读；下表 11 篇覆盖全部 references，路径相对包根 `references/`。
+
+| 阶段 / 问题 | 读哪篇 |
+|---|---|
+| P0 三张合同、跨系统对接 | `01-contracts.md`、`09-interop.md` |
+| 版式几何、判据、拆格 | `02-layout-system.md`、`05-gates.md` |
+| 提示词、模型、字体 | `03-prompt-rules.md`、`04-models.md`、`07-typography.md` |
+| 印前参数、许可来源 | `06-print.md`、`08-licensing.md` |
+| 云端无 Python、输出契约 | `10-degraded-mode.md`、`11-delivery-contract.md` |

@@ -59,6 +59,9 @@ jobs:
       - name: 上架材料门（frontmatter / 断链 / 许可 / 定价）
         run: python tools/check_store.py
 
+      - name: 技能自检（skill-creator 写完自检清单）
+        run: python tools/verify_skill.py
+
       - name: 平台专用包 + 干净环境验货
         run: |
           python tools/build_market.py

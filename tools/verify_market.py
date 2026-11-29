@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
 """上架包验货：把平台 zip 解到干净临时目录，按买方环境跑一遍。
 
-验五件（任一失败 exit 1）：
+验十组（任一失败 exit 1）：
   1. SHA256SUMS 与 dist 实际文件一致
-  2. zip 顶层唯一目录 {skill-name}/，关键条目齐全
-  3. frontmatter 必填字段齐全、显示名字符集合规
-  4. scripts/run.py 能报出版本（平台云端无 pip 安装时的入口）
-  5. 四个样例的「应跑 / 实跑 / 未判定」三数全部符合预期
+  2. zip 顶层唯一目录 {skill-name}/，关键条目齐全（含全部 references）
+  3. frontmatter 必填字段齐全、name == 顶层目录名、显示名字符集合规
+  4. frontmatter version == 包内内核 VERSION
+  5. zip 内有且仅有一个 SKILL.md
+  6. SKILL.md 导航了全部 references（渐进式披露闭环）
+  7. 顶层 templates/ 与内核 templates/ 逐文件字节一致（防双份漂移）
+  8. 包内无本机绝对路径、协议串、密钥字样、缓存目录
+  9. scripts/run.py 能报版本且重复调用输出一致（幂等）
+ 10. 四个样例的「应跑 / 实跑 / 未判定」三数全部符合预期
 """
 from __future__ import annotations
 
@@ -33,9 +38,13 @@ REQUIRED = ["name", "display_name", "display_name_en", "description",
             "description_zh", "description_en", "version", "author"]
 NEED = ["SKILL.md", "scripts/run.py", "scripts/huijuan/VERSION",
         "scripts/huijuan/gates/u.json", "templates/index.json", "LICENSE",
-        "NOTICE", "PROVENANCE.md", "references/10-degraded-mode.md",
-        "references/11-delivery-contract.md", "docs/store/01-listing.md"]
+        "NOTICE", "PROVENANCE.md", "docs/store/01-listing.md"]
+NEED += ["references/" + p.name for p in sorted((ROOT / "huijuan" / "skill" / "references").glob("*.md"))]
 DISPLAY_RX = re.compile(r"^[\u4e00-\u9fa5A-Za-z0-9-]+$")
+TEXT_EXT = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".mjs", ".txt"}
+# 敏感串拼接构造，避免本文件被 tools/license_scan.py 自指命中。
+BAD_STRINGS = ["C" + ":\\", "/" + "Users/", "/" + "home/", "file" + "://"]
+CRED_MARKERS = ["sk-", "ghp_", "PRIVATE KEY", "api_key =", "secret ="]
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -72,8 +81,15 @@ def run(cwd: Path, *args):
     env = dict(os.environ)
     env["PYTHONIOENCODING"] = "utf-8"
     return subprocess.run([sys.executable, "scripts/run.py", *[str(a) for a in args]],
-                          cwd=str(cwd), env=env, capture_output=True, text=True,
-                          encoding="utf-8", errors="replace")
+                           cwd=str(cwd), env=env, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+
+
+def tree_bytes(base: Path) -> dict:
+    if not base.is_dir():
+        return {}
+    return {p.relative_to(base).as_posix(): p.read_bytes()
+            for p in sorted(base.rglob("*")) if p.is_file()}
 
 
 def main() -> int:
@@ -93,35 +109,73 @@ def main() -> int:
         with zipfile.ZipFile(z) as zf:
             names = zf.namelist()
             zf.extractall(td)
-        tops = sorted({n.split("/")[0] for n in names})
-        if tops != [SLUG]:
-            print("✗ 顶层目录必须唯一：%s，实际 %s" % (SLUG, tops))
-            return 1
         root = Path(td) / SLUG
+        checks = []
+
+        def ok(name, cond, detail=""):
+            checks.append((name, bool(cond), str(detail)))
+
+        tops = sorted({n.split("/")[0] for n in names})
+        ok("顶层目录唯一且为 %s/" % SLUG, tops == [SLUG], ", ".join(tops))
         missing = [n for n in NEED if (SLUG + "/" + n) not in names]
-        if missing:
-            print("✗ zip 缺关键条目：", missing)
-            return 1
+        ok("关键条目齐全（含 %d 篇 references）" % len([n for n in NEED if n.startswith("references/")]),
+           not missing, ", ".join(missing[:5]))
 
-        head = (root / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[1]
+        skill_text = (root / "SKILL.md").read_text(encoding="utf-8")
+        head = skill_text.split("---", 2)[1]
         keys = set(re.findall(r"^([A-Za-z_][A-Za-z0-9_]*):", head, re.M))
-        lack = [k for k in REQUIRED if k not in keys]
-        if lack:
-            print("✗ frontmatter 缺字段：", lack)
-            return 1
-        dm = re.search(r"^display_name:\s*(.+)$", head, re.M)
-        dme = re.search(r"^display_name_en:\s*(.+)$", head, re.M)
-        for label, m in (("display_name", dm), ("display_name_en", dme)):
-            v = m.group(1).strip() if m else ""
-            if not v or not DISPLAY_RX.match(v):
-                print("✗ %s 字符集不合规：%r" % (label, v))
-                return 1
+        ok("frontmatter 8 个必填字段齐全", not [k for k in REQUIRED if k not in keys],
+           ", ".join(k for k in REQUIRED if k not in keys))
 
-        ver = (root / "scripts" / "huijuan" / "VERSION").read_text(encoding="utf-8").strip()
-        r = run(root, "--version")
-        if r.returncode != 0 or ver not in (r.stdout + r.stderr):
-            print("✗ scripts/run.py --version 失败：%s / %s" % (r.stdout.strip(), r.stderr.strip()[:300]))
-            return 1
+        fm_name = re.search(r"^name:\s*(\S+)", head, re.M)
+        ok("name == zip 顶层目录名", bool(fm_name) and fm_name.group(1) == SLUG,
+           fm_name.group(1) if fm_name else "缺失")
+
+        fm_ver = re.search(r'^version:\s*"([^"]+)"', head, re.M)
+        kernel_ver = (root / "scripts" / "huijuan" / "VERSION").read_text(encoding="utf-8").strip()
+        ok("frontmatter version == 内核 VERSION",
+           bool(fm_ver) and fm_ver.group(1) == kernel_ver,
+           "%s / %s" % (fm_ver.group(1) if fm_ver else "缺失", kernel_ver))
+
+        for label, pat in (("display_name", r"^display_name:\s*(.+)$"),
+                           ("display_name_en", r"^display_name_en:\s*(.+)$")):
+            m = re.search(pat, head, re.M)
+            v = m.group(1).strip() if m else ""
+            ok("显示名字符集 " + label, bool(v) and bool(DISPLAY_RX.match(v)), v)
+
+        ok("zip 内有且仅有一个 SKILL.md", len([n for n in names if n.endswith("/SKILL.md") or n == "SKILL.md"]) == 1,
+           str(len([n for n in names if n.endswith("SKILL.md")])))
+
+        on_disk = sorted(p.name for p in (root / "references").glob("*.md"))
+        cited = set(re.findall(r"\d{2}-[\w.\-]+\.md", skill_text))
+        orphans = [n for n in on_disk if n not in cited]
+        ok("SKILL.md 导航了全部 references", not orphans and len(on_disk) >= 1,
+           "%d 篇 / 未导航 %s" % (len(on_disk), ", ".join(orphans[:5])))
+
+        top_tpl = tree_bytes(root / "templates")
+        inner_tpl = tree_bytes(root / "scripts" / "huijuan" / "skill" / "templates")
+        ok("双份 templates 字节一致", bool(top_tpl) and top_tpl == inner_tpl,
+           "%d / %d 个文件" % (len(top_tpl), len(inner_tpl)))
+
+        text_blob = []
+        for p in sorted(root.rglob("*")):
+            if p.is_file() and p.suffix.lower() in TEXT_EXT:
+                try:
+                    text_blob.append(p.read_text(encoding="utf-8"))
+                except UnicodeDecodeError:
+                    pass
+        blob = "\n".join(text_blob)
+        hits = [b for b in BAD_STRINGS if b in blob] + [c for c in CRED_MARKERS if c in blob]
+        ok("包内无绝对路径 / 协议串 / 凭据", not hits, ", ".join(hits[:5]))
+        caches = [n for n in names if "__pycache__" in n or n.endswith(".pyc")]
+        ok("包内无缓存与字节码", not caches, ", ".join(caches[:5]))
+
+        r1 = run(root, "--version")
+        r2 = run(root, "--version")
+        out1, out2 = (r1.stdout + r1.stderr), (r2.stdout + r2.stderr)
+        ok("scripts/run.py --version 可用", r1.returncode == 0 and kernel_ver in out1,
+           out1.strip()[:60])
+        ok("scripts/run.py 重复调用输出一致", out1 == out2)
 
         for name, want in EXPECTED.items():
             r = run(root, "run", "--project", root / "examples" / name, "--json")
@@ -131,11 +185,15 @@ def main() -> int:
             except Exception:                           # noqa: BLE001
                 print("✗ %s 未返回可解析 JSON：%s / %s" % (name, r.stdout[:300], r.stderr[:300]))
                 return 1
-            if got != want:
-                print("✗ %s 三数 %s，期望 %s" % (name, got, want))
-                return 1
-        print("✓ 顶层 %s/；frontmatter %d 字段；显示名合规" % (SLUG, len(REQUIRED)))
-        print("✓ 解压后 version %s；四个样例三数全部符合预期" % ver)
+            ok("样例三数 " + name, got == want, "%s / 期望 %s" % (got, want))
+
+        failed = [c for c in checks if not c[1]]
+        print("上架包验货（%d 项判据）" % len(checks))
+        for cname, passed, detail in checks:
+            print("  %-4s %-38s %s" % ("PASS" if passed else "FAIL", cname, detail[:70]))
+        print("汇总：%d 项，PASS %d / FAIL %d" % (len(checks), len(checks) - len(failed), len(failed)))
+        if failed:
+            return 1
         print("✓ 校验和 %d 行一致；zip %d 个条目" % (
             len([l for l in (DIST / "SHA256SUMS").read_text(encoding="utf-8").splitlines() if l.strip()]),
             len(names)))

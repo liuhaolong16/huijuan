@@ -2,6 +2,25 @@
 
 criteria_digest 恒见 `python tools/digest.py`。**改阈值必须记在这里**（改了多少、为什么）。
 
+## 1.1.1（2026-11-29）· 技能结构与验货加固
+
+功能与 1.1.0 等价：41 道判据、18 个模板、CLI 契约与退出码零改动。本版只补「渐进式披露」与验货覆盖，不触碰阈值。
+
+### 技能结构（skill-creator 写完自检清单）
+- `SKILL.md` 新增「9. 按需加载」导航表：11 篇 references 全部按阶段映射到触发场景，孤儿引用清零（1.1.0 仅导航 2 篇）。
+- 修正阈值路径表述：平台包为 `scripts/huijuan/gates/*.json`、开发者包为 `huijuan/gates/*.json`；三条红线压缩为一行，容纳新章节后 SKILL.md 仍为 79 行（house ≤80）。
+- 新增 `tools/verify_skill.py`：把 name/目录名、触发与排除、主指令六块、步骤无空话、量化验收、无路径凭据、references 导航闭环、80 行上限、版本一致变成 21 项可失败判据；接入 `verify_all.py` 与 CI。
+
+### 验货与打包加固
+- `tools/verify_market.py` 由 5 项扩为 10 组判据：新增 name == 顶层目录、frontmatter 版本 == 内核 VERSION、zip 内唯一 SKILL.md、11 篇 references 齐全且全被导航、双份 templates 字节一致、包内无绝对路径/凭据/缓存、run.py 幂等。
+- `tools/check_store.py` 新增 docs/store 内部互引扫描（共 9 个来源文件），判据 36 → 42 项；裸文件名按「商店材料 → references」两级解析，避免误报。
+- `tools/build_market.py` 的 SHA256SUMS 只纳入当前版本产物，防止 dist 残留的旧版 zip 混进清单。
+- `tools/verify_dist.py` 新增双 SKILL.md 字节一致断言；`verify_all.py` 把平台包构建与验货纳入全量总检（14 → 17 项）。
+- `docs/store/01-listing.md` 修正参考文档数量漂移（9 → 11 篇）。
+
+### 版本与文案
+- 全仓版本同步到 1.1.1；发布说明、审核自查清单、发布 SOP 与 README 同步。
+
 ## 1.1.0（2026-11-29）· WorkBuddy 开放平台上架版
 
 功能与 1.0.0 等价：41 道判据、18 个模板、CLI 契约与退出码零改动。变化只在发行物与平台兼容。

@@ -84,6 +84,12 @@ def main() -> int:
         if missing:
             print("✗ zip 缺关键条目：", missing)
             return 1
+        # 开发者形态故意保有两份 SKILL.md（顶层入口 + 包内运行时副本），
+        # 但必须字节一致，否则「解析到的说明」与「跑起来的版本」会分叉。
+        top_skill, inner_skill = root / "SKILL.md", root / "huijuan" / "skill" / "SKILL.md"
+        if not inner_skill.is_file() or top_skill.read_bytes() != inner_skill.read_bytes():
+            print("✗ 顶层 SKILL.md 与包内副本字节不一致")
+            return 1
         ver_file = (root / "huijuan" / "VERSION").read_text(encoding="utf-8").strip()
         r = run(root, "--version")
         if r.returncode != 0 or ver_file not in (r.stdout + r.stderr):

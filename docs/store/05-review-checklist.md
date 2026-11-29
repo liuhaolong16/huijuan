@@ -19,7 +19,7 @@
 - [ ] 显示名**只含中英文、数字与连字符**：无空格、无 emoji、无标点（付费资产显示名解析后表单只读，改要重新打包）。
 - [ ] `description` 写清用途与触发词，且 ≤240 字符（`tools/budget.py` 会判红）。
 - [ ] `description_zh`、`description_en` 均已填。
-- [ ] `version` = `1.1.0`，与 `VERSION` / `pyproject.toml` / `package.json` 一致。
+- [ ] `version` = `1.1.1`，与 `VERSION` / `pyproject.toml` / `package.json` / `huijuan.plugin.json` 一致。
 - [ ] `author` 已填。
 - [ ] `examples_zh` 与 `examples_en` 各 3 条，是用户会说的原话，不是功能列表。
 
@@ -30,7 +30,9 @@
 - [ ] 输出格式契约固定：三数（应跑 / 实跑 / 未判定）不可省略，`null` 不算通过。
 - [ ] `render` 无执行器时只产任务包，不写「已生成」。
 - [ ] 云端无 Python 的降级路径已写明，且输出格式与 CLI 一致。
-- [ ] 长内容在 `references/`，`SKILL.md` ≤500 行（house 建议 ≤80 行，超出只警告）。
+- [ ] 长内容在 `references/`，`SKILL.md` ≤500 行（house ≤80 行，本版 79 行）。
+- [ ] `SKILL.md` 第 9 节有「按需加载」导航表，11 篇 references 全部被引用、无孤儿（`tools/verify_skill.py` 判红）。
+- [ ] `SKILL.md` 里的阈值路径按形态区分：平台包 `scripts/huijuan/gates/`、开发者包 `huijuan/gates/`。
 - [ ] `SKILL.md` + `references/` 合计 ≤60 KB。
 
 ## D. 许可与来源（法务尽调）
@@ -53,9 +55,11 @@
 ## F. 自动验收（一条命令）
 
 ```bash
-python tools/check_store.py        # 本清单的机器可判部分
-python tools/verify_all.py        # 全量 14 项门
-python tools/build_market.py      # 生成平台专用 zip + SHA256SUMS
+python tools/check_store.py        # 本清单的机器可判部分（42 项）
+python tools/verify_skill.py       # skill-creator 写完自检清单（21 项）
+python tools/verify_all.py         # 全量 17 项门（含平台包构建与干净环境验货）
+python tools/build_market.py       # 生成平台专用 zip + SHA256SUMS
+python tools/verify_market.py      # 干净目录解压验货（18 项判据）
 ```
 
-三项全绿后再提交。`tools/check_store.py` 覆盖 A/B/D/E 中可自动判定的部分；C 中的语义项仍需人工过一遍。
+全绿后再提交。`tools/check_store.py` 覆盖 A/B/D/E 中可自动判定的部分，`tools/verify_skill.py` 覆盖 C 中的结构项，`tools/verify_market.py` 按买方环境复验包内事实；仍需人工过一遍的是语义与合规表述。

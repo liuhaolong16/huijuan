@@ -100,8 +100,14 @@ def main() -> int:
             z.write(src, arc)
 
     sums = DIST / "SHA256SUMS"
-    lines = ["%s  %s" % (sha256(p), p.name) for p in sorted(DIST.iterdir())
-             if p.is_file() and p.name != "SHA256SUMS"]
+    current, stale = [], []
+    for p in sorted(DIST.iterdir()):
+        if not p.is_file() or p.name == "SHA256SUMS":
+            continue
+        # 清单只纳入当前版本产物：dist 里可能残留上一版 zip，混进清单会挂上
+        # 一个 release 根本不上传的文件，导致买方拿到对不上号的校验和。
+        (current if VER in p.name else stale).append(p)
+    lines = ["%s  %s" % (sha256(p), p.name) for p in current]
     sums.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
     tops = sorted({n.split("/")[0] for n in zipfile.ZipFile(out).namelist()})
@@ -109,6 +115,8 @@ def main() -> int:
     print("  顶层目录：%s" % ", ".join(tops))
     for line in lines:
         print("   ", line)
+    if stale:
+        print("  （忽略 dist 内非当前版本产物：%s）" % ", ".join(p.name for p in stale))
     if tops != [SLUG]:
         print("✗ 顶层目录必须是唯一 %s/" % SLUG)
         return 1

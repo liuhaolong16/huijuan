@@ -78,14 +78,29 @@ def main() -> int:
 
     for name in STORE_FILES:
         ok("商店材料存在 " + name, (STORE / name).is_file())
-    for src in ("README.md", "COMMERCIAL.md", "SKILL.md"):
-        p = ROOT / src if src != "SKILL.md" else SKILL
+
+    # 全量扫引用：不仅扫 README / COMMERCIAL / SKILL.md，也扫 docs/store 内部互引。
+    # 带前缀的按前缀定位；裸文件名先按商店材料找、找不到再按 references 找（SKILL.md 导航表用裸名）。
+    refs_dir = ROOT / "huijuan" / "skill" / "references"
+    sources = [(ROOT / "README.md", "README.md"),
+               (ROOT / "COMMERCIAL.md", "COMMERCIAL.md"),
+               (SKILL, "SKILL.md")]
+    sources += [(p, "docs/store/" + p.name) for p in sorted(STORE.glob("*.md"))]
+    for p, label in sources:
         t = p.read_text(encoding="utf-8")
-        refs = re.findall(r"docs/store/([\w.\-]+\.md)", t)
-        refs += re.findall(r"`(\d{2}-[\w.\-]+\.md)`", t)
-        refs = list(dict.fromkeys(refs))
-        missing = [r for r in refs if not (STORE / r).is_file()]
-        ok("商店引用不断链 " + src, not missing, "缺失：" + ", ".join(missing) if missing else "%d 处引用" % len(refs))
+        found = []
+        for m in re.finditer(r"(?:(docs/store|references)/)?(\d{2}-[\w.\-]+\.md)", t):
+            prefix, name = m.group(1), m.group(2)
+            if prefix == "references":
+                target = refs_dir / name
+            elif prefix == "docs/store" or (STORE / name).is_file():
+                target = STORE / name
+            else:
+                target = refs_dir / name
+            found.append((m.group(0), target))
+        missing = [ref for ref, target in found if not target.is_file()]
+        ok("引用不断链 " + label, not missing,
+           "缺失：" + ", ".join(missing[:4]) if missing else "%d 处引用" % len(found))
 
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))

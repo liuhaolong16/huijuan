@@ -35,10 +35,14 @@ BASE = [
     ("版本四处一致", [PY, "tools/sync_version.py", "--check"]),
     ("CLI 契约测试", [PY, "-m", "unittest", "discover", "-s", "tests", "-p", "test_contract.py"]),
     ("上架材料门", [PY, "tools/check_store.py"]),
+    ("技能自检（skill-creator 清单）", [PY, "tools/verify_skill.py"]),
 ]
 SLOW = [
+    # build_dist 会清空 dist，必须排在 build_market 之前；verify_market 再验两遍产物。
     ("打包 + 校验和", [PY, "tools/build_dist.py"]),
     ("解压后验货（31/31/0）", [PY, "tools/verify_dist.py"]),
+    ("平台专用包 + 校验和", [PY, "tools/build_market.py"]),
+    ("上架包干净环境验货", [PY, "tools/verify_market.py"]),
 ]
 EXTRA = [
     ("产品仓 == 真源子集", [PY, "tools/sync_product.py", "--check"], "HUIJUAN_PRODUCT_DIR"),
