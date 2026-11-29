@@ -19,6 +19,8 @@
 
 这一节解决的是「降级模式下能否稳定复现三数」：对随包样例，答案来自**包内可自证的冻结证据 + 本地一致性门**，不需要先在平台云端实测一遍。诚实边界：它证明的是「降级回放与 CLI 同源」，不是「平台一定装了 Python」；云端是否有解释器由平台环境决定，与本判定路径无关。
 
+**跨平台差异（已知且已声明）**：U7 字体门的 `evidence` 会如实记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）。基线保留生成机器的原值；`tools/check_degraded_parity.py` 只在比对时把 `found[].hit` 与 `substitution[].hit` 规范化为占位符，其余字段逐项严格比对。豁免清单写在基线 `host_sensitive_fields`，并由该门断言范围精确、不得扩大。CI（Ubuntu）与本地（Windows）双环境均已验证 32/32。
+
 ## 探测顺序
 
 1. 先试平台技能包入口：`python scripts/run.py doctor`。

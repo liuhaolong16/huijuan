@@ -23,6 +23,32 @@ EXPECT = {"comic-mini": 31, "illust-1": 10, "poster-a3": 18, "flyer-a5": 18}
 CMP_KEYS = ("gate", "verdict", "attribution", "status_class", "evidence")
 GATE_DIR = ROOT / "huijuan" / "gates"
 
+# 环境相关字段白名单（精确到这里列出的门 + 字段 + 子键，不得扩大）：
+# U7 会记录宿主机实际命中的字体名，Windows 上是 Microsoft YaHei、
+# Linux 上是 Noto Sans CJK SC。判定与三数不受影响，但 evidence 字符串不同。
+# 这类差异本就该如实记录，因此只在「比对」时规范化，不改基线与实跑输出。
+HOST_SENSITIVE = {"U7": ("found", "substitution")}
+
+
+def normalize_evidence(gate, ev):
+    """只把 U7 的宿主机字体名替换成占位符；结构与其余键原样保留。"""
+    if gate not in HOST_SENSITIVE or not isinstance(ev, dict):
+        return ev
+    out = dict(ev)
+    for key in HOST_SENSITIVE[gate]:
+        val = out.get(key)
+        if isinstance(val, list):
+            out[key] = [dict(x, hit="<host-font>")
+                        if isinstance(x, dict) and "hit" in x else x for x in val]
+    return out
+
+
+def entry_equal(a, e):
+    if any(a.get(k) != e.get(k) for k in CMP_KEYS if k != "evidence"):
+        return False
+    return (normalize_evidence(a.get("gate"), a.get("evidence"))
+            == normalize_evidence(e.get("gate"), e.get("evidence")))
+
 
 def run_gate(name: str):
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
@@ -58,6 +84,11 @@ def main() -> int:
     ok("公约 2.5.1 演示数据已显式标注",
        b.get("demo") is True and "演示" in b.get("demo_notice", ""),
        "demo=%s" % b.get("demo"))
+    declared = b.get("host_sensitive_fields", {})
+    ok("宿主机差异字段已声明且豁免范围精确",
+       HOST_SENSITIVE == {"U7": ("found", "substitution")}
+       and declared.get("U7") == ["found[].hit", "substitution[].hit"],
+       "U7 found/substitution 的 hit")
     ok("基线版本 == VERSION", b.get("version") == ver, "%s / %s" % (b.get("version"), ver))
     ok("四样例名齐全", sorted(b.get("samples", {})) == sorted(EXPECT),
        ", ".join(sorted(b.get("samples", {}))))
@@ -98,14 +129,19 @@ def main() -> int:
         frozen = s.get("entries", [])
         live_entries = rep.get("entries", [])
         same = len(frozen) == len(live_entries) and all(
-            all(a.get(k) == e.get(k) for k in CMP_KEYS)
-            for a, e in zip(frozen, live_entries)
+            entry_equal(a, e) for a, e in zip(frozen, live_entries)
         )
         bad = ""
         if not same:
             for a, e in zip(frozen, live_entries):
-                if any(a.get(k) != e.get(k) for k in CMP_KEYS):
-                    bad = "%s: %s != %s" % (a.get("gate"), a.get("verdict"), e.get("verdict"))
+                if not entry_equal(a, e):
+                    diff = [k for k in CMP_KEYS
+                            if (normalize_evidence(a.get("gate"), a.get(k))
+                                if k == "evidence" else a.get(k))
+                            != (normalize_evidence(e.get("gate"), e.get(k))
+                                if k == "evidence" else e.get(k))]
+                    bad = "%s: %s 不一致 (%s)" % (a.get("gate"), ",".join(diff),
+                                                  str(a.get("verdict")) + "!=" + str(e.get("verdict")))
                     break
         ok("%s 逐门证据与现场实跑一致（%d 门）" % (name, len(frozen)), same, bad)
 

@@ -7,16 +7,17 @@ criteria_digest 由 `huijuan/core/digest.py` 生成（`huijuan report` 与产物
 功能与此前版本逐字等价：41 道判据、18 个模板、CLI 契约、退出码、四样例三数、¥9 买断全部未改。本版把两个「只能口头解释」的审核风险改造成包内可验证的事实。
 
 ### 新增
-- **降级模式三数可确定性复现**：`tools/freeze_baseline.py` 从 `python -m huijuan gate` 实跑导出 `contracts/degraded-baseline.json`（46.6 KB / 4 样例 / 77 门 / 未判定 0，头部 `demo: true` 与演示数据说明，对应公约 2.5.1）；`tools/check_degraded_parity.py` 重跑 CLI 逐门比对（31 项）；`references/10-degraded-mode.md` 加「第 0 步：先读冻结基线」，随包样例走冻结回放、用户新项目才按门表判定。
+- **降级模式三数可确定性复现**：`tools/freeze_baseline.py` 从 `python -m huijuan gate` 实跑导出 `contracts/degraded-baseline.json`（46.6 KB / 4 样例 / 77 门 / 未判定 0，头部 `demo: true` 与演示数据说明，对应公约 2.5.1）；`tools/check_degraded_parity.py` 重跑 CLI 逐门比对（32 项）；`references/10-degraded-mode.md` 加「第 0 步：先读冻结基线」，随包样例走冻结回放、用户新项目才按门表判定。
 - **平台版专属实体交付**：`tools/build_market.py` 注入 `PLATFORM-DELIVERY.md`（只写进市场包，源码仓无同名成品），写明必要性、逐项实际差异、收费范围、商用台账、版本维护与演示数据标注；对应公约 2.3.2 / 2.6.2。
 - **2.6.2 必要性与实际差异**：`01-listing.md` 新增对照表与必要性段落；`COMMERCIAL.md` 表格去掉把「云端运行能力由平台提供 / 7 天无理由退款」误列为资产差异的两行旧措辞，改由两个实体文件承载差异。
 
 ### 修正
 - 复查公约 2.1.1 原文：只要求主体信息真实、有效、及时更新，**并未要求包内 `author` 与后台认证主体显示名逐字一致**；`05-review-checklist.md` 两条过严自查项与 `01-listing.md` 展示信息表一并更正，撤掉「认证后可能要发版改 author」的伪触发条件。
 - `05-review-checklist.md` 的「随包 `docs/store/`」改为「仓库内」，与 1.1.6 起提交包已剔除该目录的事实一致。
+- **CI 跨平台假阳性**：release 流水线在 Ubuntu 上 `check_degraded_parity.py` 报 27/31 FAIL，定位为 U7 字体门 `evidence` 如实记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）；判定与三数不受影响，仅字符串不同。修复：一致性门只在**比对时**把 `found[].hit` 与 `substitution[].hit` 规范化为占位符，其余证据逐字段严格比对；基线新增 `host_sensitive_fields` 声明，新增第 32 条判据断言豁免范围精确、不得扩大。四项负控：只改 U7 `hit` 仍 32/32、改 U7 `want` 31/32、改 C1 `evidence` 31/32、偷偷扩大豁免到 U6 31/32，均符合预期。
 
 ### 复核
-- 门数：上架门 48 → 52、平台包验货 20 → 23、全量总检 19 → 20；新增一致性门 31 项。
+- 门数：上架门 48 → 52、平台包验货 20 → 23、全量总检 19 → 20；新增一致性门 32 项。
 - 法律标的 `03-license-commercial.md` 与版本号解耦，本次升版一字未改。
 
 ## 1.1.6（2026-11-29）· 按开放平台《开发者公约》整改上架材料（零功能改动）
