@@ -1,7 +1,7 @@
 {
   "schema": "huijuan.plugin/1",
   "name": "huijuan-provider",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "kind": "provider",
   "entry": {
     "cli": "bin/huijuan.mjs",
