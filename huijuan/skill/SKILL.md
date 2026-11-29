@@ -13,7 +13,7 @@ examples_en:
   - "Plan panel reading order for a 4-panel comic and run all gates"
   - "Check QR quiet zone and CTA on this A3 poster, gate by gate"
   - "Build an A5 trifold flyer with bleed and safe-area numbers"
-version: "1.1.2"
+version: "1.1.3"
 author: "liuhaolong16"
 ---
 

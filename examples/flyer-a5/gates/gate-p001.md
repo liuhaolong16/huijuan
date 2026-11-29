@@ -32,5 +32,5 @@
 | U4 | U | PASS | param | colorspace=CMYK; required=CMYK; basis=declared |
 | U5 | U | PASS | param | has_alpha=False; basis=declared; background=CMYK |
 | U6 | U | PASS | layout | items=[{'text': '周末旧物修理集市', 'est_width': 608.0, 'box_width': 1464, 'est_lines': 1, 'overflow_ratio': 0.0, 'ap… |
-| U7 | U | PASS | asset | declared=['思源黑体']; found=[{'want': '思源黑体', 'hit': 'Noto Sans CJK SC', 'how': 'substitute'}]; substitution=[];… |
+| U7 | U | PASS | asset | declared=['思源黑体']; found=[{'want': '思源黑体', 'hit': 'Noto Sans CJK SC', 'how': 'substitute'}]; substitution=[{'… |
 | U8 | U | PASS | asset | asset_source=[{'slot': 'BG', 'panel': 1, 'asset_source': 'self'}, {'slot': 'C', 'panel': 1, 'asset_source': '… |

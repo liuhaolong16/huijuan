@@ -1,6 +1,19 @@
 # CHANGELOG · huijuan
 
-criteria_digest 恒见 `python tools/digest.py`。**改阈值必须记在这里**（改了多少、为什么）。
+criteria_digest 由 `huijuan/core/digest.py` 生成（`huijuan report` 与产物页会带）。**改阈值必须记在这里**（改了多少、为什么）。
+
+## 1.1.3（2026-11-29）· 文档指针修正（零功能改动）
+
+功能与 1.1.2 等价：41 道判据、18 个模板、CLI 契约、退出码、¥9 买断均未改动。
+
+### 修正
+- 本文件开头原写「criteria_digest 恒见 `python tools/digest.py`」——**该文件不存在**。真实实现是 `huijuan/core/digest.py` 的 `criteria_digest()`，由 `huijuan report` 与产物页输出。改为指向真实实现，不再给读者一条走不通的命令。
+- 三副本（真源 / 插件镜像 / 产品仓）按 1.1.3 重同步；`make_plugin_mirror --check` 与 `sync_product --check` 均 0 漂移。
+
+### 复核
+- `verify_all` 全绿；`doc_drift` 一致（门 41 / 模板 18 / 负控 10 / 样例 4 / 版本 1.1.3）。
+- 本版不改任何阈值，`frozen` 门表与上一版逐字相同。
+
 
 ## 1.1.2（2026-11-29）· CI 全绿修复（跨平台确定性）
 

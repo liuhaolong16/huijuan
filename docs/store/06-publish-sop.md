@@ -31,7 +31,7 @@
 ```bash
 python tools/verify_all.py       # 全量 17 项门，必须全绿（已含平台包构建与验货）
 python tools/verify_skill.py      # skill-creator 写完自检清单（21 项）
-python tools/build_market.py     # 产出 dist/huijuan-market-1.1.2.zip
+python tools/build_market.py     # 产出 dist/huijuan-market-1.1.3.zip
 python tools/verify_market.py    # 干净目录解压验货（18 项判据，含四样例三数）
 cd dist && sha256sum -c SHA256SUMS   # 清单里是纯文件名，必须在 dist/ 内跑
 ```
@@ -40,7 +40,7 @@ cd dist && sha256sum -c SHA256SUMS   # 清单里是纯文件名，必须在 dist
 
 ## 4. 提交
 
-开放平台后台 → 技能发布管理 → 上传 `huijuan-market-1.1.2.zip` → 填写展示信息（从 `01-listing.md` 复制）→ 选择「付费 / 一次性付费 / 9」→ 提交审核。
+开放平台后台 → 技能发布管理 → 上传 `huijuan-market-1.1.3.zip` → 填写展示信息（从 `01-listing.md` 复制）→ 选择「付费 / 一次性付费 / 9」→ 提交审核。
 
 提交后**不要反复改文件重新上传**，审核期间改动可能打断流程。官方口径约 7 个工作日；实测有次日上午通过的，也有长时间只显示「已发布」的，按最坏情况排期。
 

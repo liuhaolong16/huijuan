@@ -24,5 +24,5 @@
 | U4 | U | PASS | param | colorspace=sRGB; required=sRGB; basis=declared |
 | U5 | U | PASS | param | has_alpha=False; basis=declared; background=sRGB |
 | U6 | U | PASS | layout | items=[{'text': '雨停之前', 'est_width': 256.0, 'box_width': 972, 'est_lines': 1, 'overflow_ratio': 0.0, 'approx'… |
-| U7 | U | PASS | asset | declared=['思源黑体']; found=[{'want': '思源黑体', 'hit': 'Noto Sans CJK SC', 'how': 'substitute'}]; substitution=[];… |
+| U7 | U | PASS | asset | declared=['思源黑体']; found=[{'want': '思源黑体', 'hit': 'Noto Sans CJK SC', 'how': 'substitute'}]; substitution=[{'… |
 | U8 | U | PASS | asset | asset_source=[{'slot': 'BG', 'panel': 1, 'asset_source': 'self'}, {'slot': 'S', 'panel': 1, 'asset_source': '… |

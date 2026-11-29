@@ -19,7 +19,7 @@
 - [ ] 显示名**只含中英文、数字与连字符**：无空格、无 emoji、无标点（付费资产显示名解析后表单只读，改要重新打包）。
 - [ ] `description` 写清用途与触发词，且 ≤240 字符（`tools/budget.py` 会判红）。
 - [ ] `description_zh`、`description_en` 均已填。
-- [ ] `version` = `1.1.2`，与 `VERSION` / `pyproject.toml` / `package.json` / `huijuan.plugin.json` 一致。
+- [ ] `version` = `1.1.3`，与 `VERSION` / `pyproject.toml` / `package.json` / `huijuan.plugin.json` 一致。
 - [ ] `author` 已填。
 - [ ] `examples_zh` 与 `examples_en` 各 3 条，是用户会说的原话，不是功能列表。
 
