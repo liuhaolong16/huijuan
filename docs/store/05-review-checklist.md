@@ -19,7 +19,7 @@
 - [ ] 显示名**只含中英文、数字与连字符**：无空格、无 emoji、无标点（付费资产显示名解析后表单只读，改要重新打包）。
 - [ ] `description` 写清用途与触发词，且 ≤240 字符（`tools/budget.py` 会判红）。
 - [ ] `description_zh`、`description_en` 均已填。
-- [ ] `version` = `1.1.4`，与 `VERSION` / `pyproject.toml` / `package.json` / `huijuan.plugin.json` 一致。
+- [ ] `version` = `1.1.5`，与 `VERSION` / `pyproject.toml` / `package.json` / `huijuan.plugin.json` 一致。
 - [ ] 随包 `docs/store/` 内不出现「把旧版本当作当前版本」的写法（`tools/check_version_drift.py` 判红）；法律标的与版本号解耦。
 - [ ] 文档里出现的 `python tools/<name>.py` 全部真实存在（`tools/check_doc_refs.py` 判红）。
 - [ ] `author` 已填。
@@ -57,7 +57,7 @@
 ## F. 自动验收（一条命令）
 
 ```bash
-python tools/check_store.py          # 上架材料门（42 项）
+python tools/check_store.py          # 上架材料门（43 项，含发布权威产物声明）
 python tools/check_version_drift.py  # 随包文档版本漂移（19 项）
 python tools/check_doc_refs.py       # 文档命令可执行性（13 项）
 python tools/verify_skill.py         # skill-creator 写完自检清单（21 项）
@@ -68,4 +68,6 @@ python tools/verify_market.py        # 干净目录解压验货（18 项判据�
 
 全绿后再提交。`tools/check_store.py` 覆盖 A/B/D/E 中可自动判定的部分，`tools/check_version_drift.py` 与 `tools/check_doc_refs.py` 覆盖随包文档的版本与命令一致性，`tools/verify_skill.py` 覆盖 C 中的结构项，`tools/verify_market.py` 按买方环境复验包内事实；仍需人工过一遍的是语义与合规表述。
 
-**发布后（不是发布前）**：GitHub Release 资产挂完必须跑 `python tools/verify_release.py`，把资产下载回来逐件比对字节数与 sha256。历史事故：曾出现「上传成功但 zip 少 28 字节」，uploaded 状态不等于内容一致。
+**发布后（不是发布前）**：
+- [ ] SOP 已写明「以本地 `dist/` 为唯一权威产物」；自动发布流水线挂的是 CI 产物，须用本地四件（含 `SHA256SUMS`）`--clobber` 覆盖后才回比。wheel 非确定性构建，CI 清单与本地清单必然不一致。
+- [ ] GitHub Release 资产挂完必须跑 `python tools/verify_release.py`，把资产下载回来逐件比对字节数与 sha256。历史事故：曾出现「上传成功但 zip 少 28 字节」，uploaded 状态不等于内容一致。

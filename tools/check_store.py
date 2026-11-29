@@ -123,6 +123,13 @@ def main() -> int:
     ok("价格在 1-9999 且为整数", 1 <= price <= 9999, "¥%d" % price)
     ok("付费模式为一次性付费", "一次性付费" in listing and "按月订阅" not in listing)
 
+    # 发布权威产物：CI 自动构建的 wheel 非确定性，SOP 必须写明以本地 dist/ 为准
+    # 且给出 --clobber 覆盖动作，否则下一版会再次出现「CI 清单 != 本地清单」。
+    sop = (STORE / "06-publish-sop.md").read_text(encoding="utf-8")
+    ok("SOP 声明本地 dist/ 为唯一权威产物",
+       "唯一权威" in sop and "dist/" in sop and "--clobber" in sop,
+       "06-publish-sop.md")
+
     binaries = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*")
                 if p.is_file() and p.suffix.lower() in BINARY_EXT
                 and not any(x in p.parts for x in (".git", "dist", "__pycache__", "node_modules"))]

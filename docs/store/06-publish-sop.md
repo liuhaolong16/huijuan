@@ -28,12 +28,14 @@
 
 ## 3. 本地打包与验收
 
+**唯一权威产物是本机 `dist/`。** 由本机 `verify_all.py` / `build_market.py` 产出的三件文件与 `SHA256SUMS` 才是交付基准；`release.yml` 会在 CI 上重建同名资产并自动创建 Release，但 **wheel 不是确定性构建**——同一份源码在 CI 与本地产出的字节数不同（上一版实测 113782 B vs 113812 B，两个 zip 则字节一致），因此自动发布流水线自带的 `SHA256SUMS` 与本地清单必然不一致。发布时一律以本地 `dist/` 为准：**不要把 CI 产物当成交付物，也不要为对齐 CI 清单去改本地产物**；正确做法见第 7 节的覆盖动作。
+
 ```bash
 python tools/verify_all.py           # 全量 19 项门，必须全绿（已含平台包构建与验货）
 python tools/check_version_drift.py  # 随包文档版本漂移（19 项）
 python tools/check_doc_refs.py       # 文档命令可执行性（13 项）
 python tools/verify_skill.py         # skill-creator 写完自检清单（21 项）
-python tools/build_market.py         # 产出 dist/huijuan-market-1.1.4.zip
+python tools/build_market.py         # 产出 dist/huijuan-market-1.1.5.zip
 python tools/verify_market.py        # 干净目录解压验货（18 项判据，含四样例三数）
 cd dist && sha256sum -c SHA256SUMS   # 清单里是纯文件名，必须在 dist/ 内跑
 ```
@@ -42,7 +44,7 @@ cd dist && sha256sum -c SHA256SUMS   # 清单里是纯文件名，必须在 dist
 
 ## 4. 提交
 
-开放平台后台 → 技能发布管理 → 上传 `huijuan-market-1.1.4.zip` → 填写展示信息（从 `01-listing.md` 复制）→ 选择「付费 / 一次性付费 / 9」→ 提交审核。
+开放平台后台 → 技能发布管理 → 上传 `huijuan-market-1.1.5.zip` → 填写展示信息（从 `01-listing.md` 复制）→ 选择「付费 / 一次性付费 / 9」→ 提交审核。
 
 提交后**不要反复改文件重新上传**，审核期间改动可能打断流程。官方口径约 7 个工作日；实测有次日上午通过的，也有长时间只显示「已发布」的，按最坏情况排期。
 
@@ -60,13 +62,22 @@ cd dist && sha256sum -c SHA256SUMS   # 清单里是纯文件名，必须在 dist
 
 ## 7. 迭代
 
-改判据阈值 → 版本 `+0.0.1` + CHANGELOG 记明 → `sync_version.py` 同步四处 → `check_version_drift.py` 校验随包文档锚点 → 重跑全量门 → 新 tag 触发 `release.yml` 自动出包。**不要覆盖已发布资产的文件来「热更新」**，按平台流程发新版本。
+改判据阈值 → 版本 `+0.0.1` + CHANGELOG 记明 → `sync_version.py` 同步四处 → `check_version_drift.py` 校验随包文档锚点 → 重跑全量门 → 新 tag 触发 `release.yml` 自动出包。**已对外发布的版本不要靠替换资产「热更新」**，变更一律走新版本与新 tag。
 
-**发布后强制门（历史事故固化）**：GitHub Release 资产挂载完成后，无论自动还是手动上传，都必须执行
+**自动发布后的对齐动作（同一个 tag，不是热更新）**：`release.yml` success 会创建 Release，但它挂的是 CI 产物而非本地 `dist/`。流水线完成后必须立刻用本地四件一起覆盖（含 `SHA256SUMS`；少覆盖任一件都会让清单与资产自相矛盾）：
+
+```bash
+gh release upload v<当前版本> --repo liuhaolong16/huijuan \
+  dist/*.whl dist/huijuan-market-*.zip dist/huijuan-skill-*.zip dist/SHA256SUMS --clobber
+```
+
+**发布后强制门（历史事故固化）**：资产挂载完成后，无论自动还是手动上传，都必须执行
 
 ```bash
 python tools/verify_release.py     # 下载该 tag 全部资产，逐件比对字节数与 sha256
 ```
+
+覆盖后再跑这道门，确认「远端资产 = 本地 `dist/` = `SHA256SUMS`」三者逐件一致。
 
 理由：`gh release create` / `upload` 返回成功只表示对象已登记，不表示内容一致。**历史事故**：1.1.3 首次上传的 zip 比本地小 28 字节（173301 vs 173329），下载回来哈希才暴露；`gh release upload --clobber` 重传后才一致。该门同时校验远端 `SHA256SUMS` 与本地逐字一致、以及下载件内部的自校验。
 
