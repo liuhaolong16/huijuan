@@ -2,6 +2,18 @@
 
 criteria_digest 由 `huijuan/core/digest.py` 生成（`huijuan report` 与产物页会带）。**改阈值必须记在这里**（改了多少、为什么）。
 
+## 1.1.10（2026-11-30）· 目录层级拍平（修复平台上传「目录层级超限」，零功能改动）
+
+**触发**：用户在开放平台后台首次上传 `huijuan-market-1.1.9.zip`，配置技能阶段解析失败：「目录层级超限 —— Skill 包仅支持两级目录结构（根目录/二级目录/文件），请调整目录嵌套」。此前 1.1.5–1.1.9 只在 GitHub 发布，从未经过平台解析器，这道结构性缺陷一直未被触发。实测 1.1.9 包内 **92 个文件深度 ≥3**：`templates/<kind>/<id>.json` 18 个、`examples/<name>/*` 18 个、Python 内核 `scripts/huijuan/**` 47 个（含重复的 `skill/templates/**` 18 个，最深 6 层）。
+
+**修复**（源码树与其它分发形态零改动，只改 market 包构建）：
+- 模板拍平：`templates/comic/strip-4.json` → `templates/comic__strip-4.json`；样例拍平：`examples/comic-mini/project.json` → `examples/comic-mini__project.json`。外层包所有条目深度 ≤2（实测 15 个深度1 + 55 个深度2，超限 0）。
+- Python 内核与完整样例树打包为 `scripts/huijuan-core.zip`（深度 2）。`run.py` 启动时解压到系统临时目录（本地、进程结束清理、不外联），`--project` 的样例名重映射到临时目录中的完整样例树；原型与正式包均实测四样例三数 31/10/18/18 逐字一致。
+- 包内文档的路径引用由构建脚本按同一映射表改写：`examples/<name>/<file>` → `examples/<name>__<file>`、`templates/<kind>/<id>` → `templates/<kind>__<id>`、`scripts/huijuan/gates/` → `scripts/huijuan-core.zip#huijuan/gates/`。引用闭包门 27/27 保持绿，不回到「内置文件缺失」。
+- `PLATFORM-DELIVERY.md` 差异表新增「目录结构」一行，说明拍平映射与内核压缩包，供审核解包逐项核对。
+
+**新门与验收**：`verify_market.py` 新增「包内目录深度全部 ≤2」判据（25 → 26 项），版本从内核 zip 读取，双份模板按拍平映射比对（19/19 字节一致）。验货门 **26/26**、引用闭包 **27/27**、上架 **53/53**、版本漂移 **19/19**。
+
 ## 1.1.9（2026-11-30）· 平台资产定价 ¥9 → ¥6（零功能改动）
 
 **触发**：用户在首次提交前把定价改为 ¥6。开放平台规则是「付费方式一经发布不可修改、免费资产不能转付费」，资产尚未提交，故此时改价无需撤架或改镜像绕行。

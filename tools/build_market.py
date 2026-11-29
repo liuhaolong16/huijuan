@@ -1,9 +1,19 @@
 # -*- coding: utf-8 -*-
-"""产出 WorkBuddy 开放平台专用技能 zip（顶层单目录，符合官方技能基础结构）。
+"""产出 WorkBuddy 开放平台专用技能 zip（顶层单目录 + 目录深度 ≤2）。
 
 与 build_dist.py 的区别：
   build_dist.py     → 开发者形态：SKILL.md 在 zip 根，平铺
-  build_market.py   → 上架形态：{skill-name}/ 顶层目录，scripts/ 放 Python 内核
+  build_market.py   → 上架形态：{skill-name}/ 顶层目录，scripts/ 放内核压缩包
+
+目录层级（平台硬约束 1.1.10）：平台解析器要求「根目录/二级目录/文件」，
+即任何条目路径深度 ≤2。实测 1.1.9 有 92 个文件深度 ≥3（templates 分类目录、
+examples 样例目录、scripts/huijuan 内核包），后台上传报「目录层级超限」而
+无法生成技能 ID。本版把三类深层实体拍平：
+  · templates/comic/strip-4.json → templates/comic__strip-4.json
+  · examples/comic-mini/project.json → examples/comic-mini__project.json
+  · Python 内核与样例完整树 → scripts/huijuan-core.zip（zip 内部层级不受外层约束）
+run.py 启动时把内核 zip 解压到系统临时目录并重映射 --project，功能零删减；
+包内文档的路径引用由 build_market.py 按同一张映射表改写，引用闭包门同步校验。
 
 提交包边界（对应《开发者公约》2.1.2「不得提交无关材料」）：
   docs/store/ 六份是内部上架材料，只留在仓库，不进平台技能包；
@@ -22,6 +32,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import sys
 import zipfile
 from pathlib import Path
@@ -34,14 +45,77 @@ INCLUDE_STORE_IN_MARKET = False
 SKIP_PARTS = {"__pycache__", ".git", ".pytest_cache", "node_modules", "dist"}
 SKIP_EXAMPLE_OUTPUTS = {"pages", "gates", "dist", "jobs"}
 RUN_PY = '''#!/usr/bin/env python3
-"""绘卷平台技能包入口：把 scripts 目录加入 sys.path，复用 python -m huijuan。"""
+"""绘卷平台技能包入口：解压内核 zip 到本地临时目录后运行 CLI。
+
+平台只校验外层包目录深度 ≤2，因此 Python 内核以 scripts/huijuan-core.zip
+随包。这里把内核解到本地临时目录（系统 temp，进程结束即清理，不外联），
+再把该目录加入 sys.path；--project 传入的随包样例名重映射到临时目录中的
+完整样例树。功能、三数与源码树逐字一致。
+"""
+import atexit
 import runpy
+import shutil
 import sys
+import tempfile
+import zipfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+CORE = HERE / "huijuan-core.zip"
+if not CORE.is_file():
+    raise SystemExit("缺少内核包 scripts/huijuan-core.zip")
+TMP = Path(tempfile.mkdtemp(prefix="huijuan-core-"))
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
+with zipfile.ZipFile(CORE) as zf:
+    zf.extractall(TMP)
+sys.path.insert(0, str(TMP))
+
+BUILTIN = {"comic-mini", "illust-1", "poster-a3", "flyer-a5"}
+args = sys.argv[1:]
+for i, arg in enumerate(args):
+    if arg != "--project" or i + 1 >= len(args):
+        continue
+    raw = args[i + 1]
+    parts = Path(raw).parts
+    if raw in BUILTIN:
+        args[i + 1] = str(TMP / "examples" / raw)
+    elif "examples" in parts and parts[-1] in BUILTIN:
+        args[i + 1] = str(TMP / "examples" / parts[-1])
+sys.argv = [sys.argv[0]] + args
 runpy.run_module("huijuan", run_name="__main__")
 '''
+
+# 目录层级拍平映射：外层条目深度 ≤2，zip 内部层级不受约束。
+# 所有改写（文档引用、验货门、引用闭包门）都以此规则为准。
+KIND_PREFIXES = ("comic", "illust", "poster", "flyer")
+SAMPLE_NAMES = ("comic-mini", "illust-1", "poster-a3", "flyer-a5")
+
+
+def flat_tpl_name(rel: str) -> str:
+    """templates/comic/strip-4.json → comic__strip-4.json。"""
+    parts = rel.split("/")
+    return "__".join(parts) if len(parts) > 1 else rel
+
+
+def flat_example_name(rel: str) -> str:
+    """examples/comic-mini/project.json → comic-mini__project.json。"""
+    parts = rel.split("/")
+    return "__".join(parts) if len(parts) > 1 else rel
+
+
+def rewrite_doc(text: str) -> str:
+    """把包内文档里的深层路径引用改写为拍平后名字。"""
+    # examples/<name>/<file> → examples/<name>__<file>（先长后短，避免前缀误伤）
+    for name in SAMPLE_NAMES:
+        text = text.replace("examples/%s/" % name, "examples/%s__" % name)
+    # templates/<kind>/<id>.json → templates/<kind>__<id>.json
+    for kind in KIND_PREFIXES:
+        text = text.replace("templates/%s/" % kind, "templates/%s__" % kind)
+    # 内核路径改名：门表阈值真源现在位于 scripts/huijuan-core.zip 内。
+    # 写成可核对的具体位置，避免审核员解包后按旧路径找不到而质疑。
+    # 带 * 的通配路径由引用闭包门的 PLACEHOLDER_RX 豁免，不会判「缺失」。
+    text = text.replace("scripts/huijuan/gates/", "scripts/huijuan-core.zip#huijuan/gates/")
+    return text
 
 # 只写进市场包、源码仓不存在同名成品：让「同源不同交付」成为可解包核对的事实。
 # __VERSION__ 在打包时替换为 huijuan/VERSION，避免版本锚点手写漂移。
@@ -61,6 +135,7 @@ PLATFORM_DELIVERY_MD = '''# 平台版交付清单 · 绘卷 __VERSION__
 | 项 | 源码仓库（MIT，免费） | 平台付费包（¥6） |
 |---|---|---|
 | 获取方式 | 自行 clone / 下载 Release | 平台内直接装载，无需命令行 |
+| 目录结构 | 源码树按模块分层（如 `templates/comic/`） | 平台解析器限定目录深度 ≤2，故模板与样例文件名用 `__` 拍平（如 `templates/comic__strip-4.json`）；Python 内核与完整样例树打包为 `scripts/huijuan-core.zip`，`run.py` 启动时解到本地临时目录后运行，功能与三数逐字一致 |
 | 环境装配 | 自行准备 Python 3.9+、处理包路径 | 预构建 `scripts/run.py` 入口，随包即跑 |
 | 运行说明 | 分散在 README / docs | 随包 `RUNNING.md`：运行条件、权限、默认不外联、数据用途与保留安排 |
 | 无 Python 环境 | 需自行阅读判据源码 | 随包 `DEGRADED-BASELINE.json`：四个演示样例的冻结逐门证据，可确定性回放 |
@@ -104,8 +179,9 @@ PLATFORM_DELIVERY_MD = '''# 平台版交付清单 · 绘卷 __VERSION__
 '''
 
 
-def add_file(items, arc, src):
-    items.append((arc, src))
+def add_file(items, arc, src, override=None):
+    # override 为改写后的字节：深层路径拍平后，文档引用必须同步改写。
+    items.append((arc, src, override))
 
 
 def add_dir(items, src_dir, arc_prefix, skip_first=None):
@@ -115,34 +191,41 @@ def add_dir(items, src_dir, arc_prefix, skip_first=None):
         rel = p.relative_to(src_dir)
         if skip_first and rel.parts[0] in skip_first:
             continue
-        items.append(("%s/%s" % (arc_prefix, rel.as_posix()), p))
+        items.append(("%s/%s" % (arc_prefix, rel.as_posix()), p, None))
 
 
 def collect():
+    """外层条目：每个路径深度 ≤2（根目录 SLUG/ + 二级目录 + 文件）。"""
     items = []
     skill = ROOT / "huijuan" / "skill"
 
-    add_file(items, "%s/SKILL.md" % SLUG, skill / "SKILL.md")
-    add_dir(items, skill / "references", "%s/references" % SLUG)
-    add_dir(items, skill / "templates", "%s/templates" % SLUG)
+    # SKILL.md 的深层路径引用改写为拍平名，否则引用闭包门会判「缺失」。
+    skill_md = rewrite_doc((skill / "SKILL.md").read_text(encoding="utf-8"))
+    add_file(items, "%s/SKILL.md" % SLUG, skill / "SKILL.md", override=skill_md.encode("utf-8"))
 
-    # Python 内核进 scripts/：保留 gates / schemas / core / tools / VERSION 与 skill/templates，
-    # 去掉包内重复的 SKILL.md 与 references（顶层已有）。
-    for p in sorted((ROOT / "huijuan").rglob("*")):
+    # references 全在二级目录，深度 2，原样随包；但正文同理改写路径引用。
+    for p in sorted((skill / "references").glob("*.md")):
+        text = rewrite_doc(p.read_text(encoding="utf-8"))
+        add_file(items, "%s/references/%s" % (SLUG, p.name), p, override=text.encode("utf-8"))
+
+    # templates 拍平：templates/comic/strip-4.json → templates/comic__strip-4.json
+    for p in sorted((skill / "templates").rglob("*")):
         if not p.is_file() or any(x in SKIP_PARTS for x in p.parts):
             continue
-        rel = p.relative_to(ROOT / "huijuan")
-        if rel.as_posix() in ("skill/SKILL.md",) or rel.parts[:2] == ("skill", "references"):
-            continue
-        items.append(("%s/scripts/huijuan/%s" % (SLUG, rel.as_posix()), p))
+        rel = p.relative_to(skill / "templates").as_posix()
+        add_file(items, "%s/templates/%s" % (SLUG, flat_tpl_name(rel)), p)
 
+    # examples 拍平：examples/comic-mini/project.json → examples/comic-mini__project.json
     for p in sorted((ROOT / "examples").rglob("*")):
         if not p.is_file() or any(x in SKIP_PARTS for x in p.parts):
             continue
-        rel = p.relative_to(ROOT / "examples")
-        if any(part in SKIP_EXAMPLE_OUTPUTS for part in rel.parts[:-1]):
+        rel = p.relative_to(ROOT / "examples").as_posix()
+        if any(part in SKIP_EXAMPLE_OUTPUTS for part in rel.split("/")[:-1]):
             continue
-        items.append(("%s/examples/%s" % (SLUG, rel.as_posix()), p))
+        data = p.read_bytes()
+        if p.suffix.lower() in (".md", ".json"):
+            data = rewrite_doc(data.decode("utf-8")).encode("utf-8")
+        add_file(items, "%s/examples/%s" % (SLUG, flat_example_name(rel)), p, override=data)
 
     # 随包文档引用到的实体契约 / 插件清单必须一并交付。依据：平台审核
     # 「内置文件缺失」判据按包内文档的引用链核对，缺一项即整包驳回
@@ -151,7 +234,12 @@ def collect():
                  "COMMERCIAL.md", "SECURITY.md", "SUPPORT.md", "RUNNING.md",
                  "package.json", "huijuan.plugin.json", "huijuan.caps.json"):
         p = ROOT / name
-        if p.is_file():
+        if not p.is_file():
+            continue
+        if p.suffix.lower() == ".md":
+            add_file(items, "%s/%s" % (SLUG, name), p,
+                     override=rewrite_doc(p.read_text(encoding="utf-8")).encode("utf-8"))
+        else:
             add_file(items, "%s/%s" % (SLUG, name), p)
 
     # 11-delivery-contract.md 点名的 CLI 键契约，原本只在源码仓，随包补齐。
@@ -162,6 +250,23 @@ def collect():
     if INCLUDE_STORE_IN_MARKET:
         add_dir(items, ROOT / "docs" / "store", "%s/docs/store" % SLUG)
     return items
+
+
+def kernel_members():
+    """内核 zip 条目：Python 内核 + 完整样例树（zip 内部层级不受平台约束）。"""
+    out = []
+    for p in sorted((ROOT / "huijuan").rglob("*")):
+        if not p.is_file() or any(x in SKIP_PARTS for x in p.parts):
+            continue
+        out.append((p.relative_to(ROOT).as_posix(), p))
+    for p in sorted((ROOT / "examples").rglob("*")):
+        if not p.is_file() or any(x in SKIP_PARTS for x in p.parts):
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        if any(part in SKIP_EXAMPLE_OUTPUTS for part in rel.split("/")[:-1]):
+            continue
+        out.append((rel, p))
+    return out
 
 
 def sha256(p: Path) -> str:
@@ -180,14 +285,26 @@ def main() -> int:
     if not baseline.is_file():
         print("✗ 缺少降级基线 %s；先跑 python tools/freeze_baseline.py" % baseline.name)
         return 1
-    extra = 3  # scripts/run.py + PLATFORM-DELIVERY.md + DEGRADED-BASELINE.json
+    # 内核 zip 在内存里构建（内层层级不受平台约束）；不落 dist，避免中间产物
+    # 混进 SHA256SUMS 和 Release 资产清单。
+    kernel_buf = io.BytesIO()
+    with zipfile.ZipFile(kernel_buf, "w", zipfile.ZIP_DEFLATED) as kz:
+        for arc, src in kernel_members():
+            kz.write(src, arc)
+
+    extra = 4  # scripts/run.py + scripts/huijuan-core.zip + PLATFORM-DELIVERY.md + DEGRADED-BASELINE.json
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("%s/scripts/run.py" % SLUG, RUN_PY)
+        z.writestr("%s/scripts/huijuan-core.zip" % SLUG, kernel_buf.getvalue())
         z.writestr("%s/PLATFORM-DELIVERY.md" % SLUG,
                    PLATFORM_DELIVERY_MD.replace("__VERSION__", VER))
         z.write(baseline, "%s/DEGRADED-BASELINE.json" % SLUG)
-        for arc, src in items:
-            z.write(src, arc)
+        for entry in items:
+            arc, src, override = entry
+            if override is None:
+                z.write(src, arc)
+            else:
+                z.writestr(arc, override)
 
     sums = DIST / "SHA256SUMS"
     current, stale = [], []

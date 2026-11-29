@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 """上架包验货：把平台 zip 解到干净临时目录，按买方环境跑一遍。
 
-验十组（任一失败 exit 1），共 20 项判据：
+验十一组（任一失败 exit 1），共 21 项判据：
   1. SHA256SUMS 与 dist 实际文件一致
   2. zip 顶层唯一目录 {skill-name}/，关键条目齐全（含全部 references）
   3. frontmatter 必填字段齐全、name == 顶层目录名、显示名字符集合规
   4. frontmatter version == 包内内核 VERSION
   5. zip 内有且仅有一个 SKILL.md
   6. SKILL.md 导航了全部 references（渐进式披露闭环）
-  7. 顶层 templates/ 与内核 templates/ 逐文件字节一致（防双份漂移）
-  8. 包内无本机绝对路径、协议串、密钥字样、缓存目录
-  9. scripts/run.py 能报版本且重复调用输出一致（幂等）
- 10. 四个样例的「应跑 / 实跑 / 未判定」三数全部符合预期
+  7. 顶层 templates/ 与内核 templates/ 逐文件字节一致（防双份漂移，拍平映射）
+  8. 包内所有条目路径深度 ≤2（平台「根目录/二级目录/文件」硬约束）
+  9. 包内无本机绝对路径、协议串、密钥字样、缓存目录
+ 10. scripts/run.py 能报版本且重复调用输出一致（幂等）
+ 11. 四个样例的「应跑 / 实跑 / 未判定」三数全部符合预期
 """
 from __future__ import annotations
 
@@ -36,8 +37,8 @@ EXPECTED = {
 }
 REQUIRED = ["name", "display_name", "display_name_en", "description",
             "description_zh", "description_en", "version", "author"]
-NEED = ["SKILL.md", "scripts/run.py", "scripts/huijuan/VERSION",
-        "scripts/huijuan/gates/u.json", "templates/index.json", "LICENSE",
+NEED = ["SKILL.md", "scripts/run.py", "scripts/huijuan-core.zip",
+        "templates/index.json", "LICENSE",
         "NOTICE", "PROVENANCE.md", "COMMERCIAL.md", "RUNNING.md",
         "PLATFORM-DELIVERY.md", "DEGRADED-BASELINE.json"]
 NEED += ["references/" + p.name for p in sorted((ROOT / "huijuan" / "skill" / "references").glob("*.md"))]
@@ -133,7 +134,8 @@ def main() -> int:
            fm_name.group(1) if fm_name else "缺失")
 
         fm_ver = re.search(r'^version:\s*"([^"]+)"', head, re.M)
-        kernel_ver = (root / "scripts" / "huijuan" / "VERSION").read_text(encoding="utf-8").strip()
+        with zipfile.ZipFile(root / "scripts" / "huijuan-core.zip") as kz:
+            kernel_ver = kz.read("huijuan/VERSION").decode("utf-8").strip()
         ok("frontmatter version == 内核 VERSION",
            bool(fm_ver) and fm_ver.group(1) == kernel_ver,
            "%s / %s" % (fm_ver.group(1) if fm_ver else "缺失", kernel_ver))
@@ -153,9 +155,21 @@ def main() -> int:
         ok("SKILL.md 导航了全部 references", not orphans and len(on_disk) >= 1,
            "%d 篇 / 未导航 %s" % (len(on_disk), ", ".join(orphans[:5])))
 
+        # 目录层级门（平台硬约束）：根目录/二级目录/文件，任何条目深度 >2 即驳回。
+        # 1.1.9 实测 92 个深度 ≥3 文件导致后台「目录层级超限」无法生成技能 ID。
+        deep = [n for n in names if not n.endswith("/") and len(n.split("/")) - 1 > 2]
+        ok("包内目录深度全部 ≤2（平台硬约束）", not deep,
+           "%d 个超限，如 %s" % (len(deep), ", ".join(deep[:3])))
+
+        # 双份模板：外层拍平 comic__strip-4.json ↔ 内核 zip 内 comic/strip-4.json。
         top_tpl = tree_bytes(root / "templates")
-        inner_tpl = tree_bytes(root / "scripts" / "huijuan" / "skill" / "templates")
-        ok("双份 templates 字节一致", bool(top_tpl) and top_tpl == inner_tpl,
+        inner_tpl = {}
+        with zipfile.ZipFile(root / "scripts" / "huijuan-core.zip") as kz:
+            prefix = "huijuan/skill/templates/"
+            for n in kz.namelist():
+                if n.startswith(prefix) and not n.endswith("/"):
+                    inner_tpl["__".join(n[len(prefix):].split("/"))] = kz.read(n)
+        ok("双份 templates 字节一致（拍平映射）", bool(top_tpl) and top_tpl == inner_tpl,
            "%d / %d 个文件" % (len(top_tpl), len(inner_tpl)))
 
         text_blob = []
