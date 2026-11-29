@@ -49,6 +49,7 @@ SELECT = [
     ("huijuan/__main__.py", "huijuan/__main__.py"),
     ("LICENSE", "LICENSE"),
     ("NOTICE", "NOTICE"),
+    ("COMMERCIAL.md", "COMMERCIAL.md"),
     ("PROVENANCE.md", "PROVENANCE.md"),
     ("README.md", "README.md"),
     ("CHANGELOG.md", "CHANGELOG.md"),
