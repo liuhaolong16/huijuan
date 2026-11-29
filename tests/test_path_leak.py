@@ -11,6 +11,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Windows CI 的 stdout 默认是 cp1252，打印中文命中信息会抛 UnicodeEncodeError
+# 并被上层误判成「门没过」。自身先把输出固定为 UTF-8，不依赖调用方环境变量。
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:                                       # noqa: BLE001
+    pass
 PATTERNS = [
     # 只认「盘符 + 反斜杠 + ≥2 个路径字符」；否则正则转义（`\s*`、`\d+`）会被误报成绝对路径
     (re.compile(r"[A-Za-z]:\\[A-Za-z0-9_.\-]{2,}"), "Windows 盘符路径"),

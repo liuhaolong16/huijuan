@@ -101,8 +101,11 @@ if md.exists():
     check("标注 ai_generated", "ai_generated" in text, "有")
 
 print("\n【5】额外硬门")
+import os
+child_env = dict(os.environ)
+child_env["PYTHONIOENCODING"] = "utf-8"
 p = subprocess.run([sys.executable, str(ROOT / "tests" / "test_path_leak.py")],
-                   capture_output=True, cwd=str(ROOT))
+                   capture_output=True, cwd=str(ROOT), env=child_env)
 leak_out = ((p.stdout or b"") + (p.stderr or b"")).decode("utf-8", "replace")
 check("路径泄漏 0 命中", p.returncode == 0,
       "test_path_leak 通过" if p.returncode == 0 else "有命中：" + leak_out.strip()[-700:])

@@ -7,6 +7,9 @@ on:
 
 jobs:
   test:
+    env:
+      # Windows runner 默认 cp1252，中文测试名/命中信息会触发 UnicodeEncodeError
+      PYTHONIOENCODING: utf-8
     strategy:
       fail-fast: false
       matrix:
