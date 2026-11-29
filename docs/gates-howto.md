@@ -21,7 +21,7 @@ python bin/huijuan.py gate --project <项目> --page p001
 
 1. 在 `gates/*.json` 改 `threshold`；
 2. 版本 +0.0.1，`CHANGELOG.md` 记明「哪条门、从多少到多少、为什么」；
-3. 重算 `criteria_digest`（`python tools/digest.py`）；
+3. 重算 `criteria_digest`（执行 `huijuan report`，实现见 `huijuan/core/digest.py` 的 `criteria_digest()`）；
 4. 旧门表全部标「判据已过期」——历史统计从此按新版本口径解释。
 
 **agent 不得改阈值。** 判据一改，历史门表就失去可比性，返工半径统计全部失真。

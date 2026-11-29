@@ -35,6 +35,8 @@ BASE = [
     ("版本四处一致", [PY, "tools/sync_version.py", "--check"]),
     ("CLI 契约测试", [PY, "-m", "unittest", "discover", "-s", "tests", "-p", "test_contract.py"]),
     ("上架材料门", [PY, "tools/check_store.py"]),
+    ("随包文档版本漂移", [PY, "tools/check_version_drift.py"]),
+    ("文档命令可执行性", [PY, "tools/check_doc_refs.py"]),
     ("技能自检（skill-creator 清单）", [PY, "tools/verify_skill.py"]),
 ]
 SLOW = [

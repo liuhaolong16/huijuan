@@ -1,6 +1,6 @@
 {
   "name": "huijuan-aigc-skill",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "绘卷：静态图像与版面链路（漫画格序 / 插图 / 海报 / 传单）。41 道可失败判据 + 18 个模板，无插件也能跑完 P0–P6 并产出提示词、版式与任务包。",
   "license": "MIT",
   "author": "liuhaolong16",

@@ -2,12 +2,26 @@
 
 criteria_digest 由 `huijuan/core/digest.py` 生成（`huijuan report` 与产物页会带）。**改阈值必须记在这里**（改了多少、为什么）。
 
+## 1.1.4（2026-11-29）· 随包文档收口与发布校验固化（零功能改动）
+
+功能与此前版本等价：41 道判据、18 个模板、CLI 契约、退出码、¥9 买断均未改动。本版只处理「门禁全绿但交付物自相矛盾」。
+
+### 修正
+- **随包版本漂移**：已发布的市场包内，`docs/store/03-license-commercial.md` 标的仍写「绘卷 1.1.2 技能包」、`04-release-notes.md` 标题仍为 1.1.2。前者改为与版本号解耦的「以平台上架的当前版本为准」，后者更新为当前版并把旧版归入历史段落。
+- **根因**：`sync_version.py` 只同步四处，`check_store.py` 只查 frontmatter 与 plugin.json，随包 `docs/store/` 正文靠手工同步。新增 `tools/check_version_drift.py`：5 个当前版本锚点必须等于 `VERSION`，普通正文里出现非当前版本且非历史叙述即判红。
+- **同类死指针**：1.1.3 只修了本文件开头的指针，`docs/gates-howto.md` 仍教用户执行不存在的 `tools/digest.py`。改为 `huijuan report`；新增 `tools/check_doc_refs.py` 断言文档里的 `python tools/<name>.py` 全部真实存在。
+- **发布事故固化**：1.1.3 首次上传的 zip 比本地小 28 字节，重传后才一致。新增 `tools/verify_release.py`，把 Release 资产下载回来逐件比对字节数与 sha256，并写入 `06-publish-sop.md` 第 7 节；结论从「交接文件里的一句话」变成可失败门。
+
+### 复核
+- 新增两门均先在旧基线上实测会红（版本漂移 17/19、命令门 12/13），修完必须转绿。
+- 全量总检 17 → 19 项；`verify_release.py` 作为发布后独立门，不进总检（需已发布的 tag 与网络）。
+
 ## 1.1.3（2026-11-29）· 文档指针修正（零功能改动）
 
 功能与 1.1.2 等价：41 道判据、18 个模板、CLI 契约、退出码、¥9 买断均未改动。
 
 ### 修正
-- 本文件开头原写「criteria_digest 恒见 `python tools/digest.py`」——**该文件不存在**。真实实现是 `huijuan/core/digest.py` 的 `criteria_digest()`，由 `huijuan report` 与产物页输出。改为指向真实实现，不再给读者一条走不通的命令。
+- 本文件开头原写「criteria_digest 恒见 `tools/digest.py`」——**该文件不存在**。真实实现是 `huijuan/core/digest.py` 的 `criteria_digest()`，由 `huijuan report` 与产物页输出。改为指向真实实现，不再给读者一条走不通的命令。
 - 三副本（真源 / 插件镜像 / 产品仓）按 1.1.3 重同步；`make_plugin_mirror --check` 与 `sync_product --check` 均 0 漂移。
 
 ### 复核

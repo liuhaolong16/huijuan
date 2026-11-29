@@ -4,7 +4,7 @@
 
 ## 修了什么
 
-- `CHANGELOG.md` 开头原写「criteria_digest 恒见 `python tools/digest.py`」——**该文件不存在**。真实实现是 `huijuan/core/digest.py` 的 `criteria_digest()`，由 `huijuan report` 与产物页输出。改为指向真实实现，不再给读者一条走不通的命令。
+- `CHANGELOG.md` 开头原写「criteria_digest 恒见 `tools/digest.py`」——**该文件不存在**。真实实现是 `huijuan/core/digest.py` 的 `criteria_digest()`，由 `huijuan report` 与产物页输出。改为指向真实实现，不再给读者一条走不通的命令。
 - 上架材料版本引用同步到 1.1.3（`huijuan.plugin.json`、`01-listing.md`、`05-review-checklist.md`、`06-publish-sop.md`、`README.md`）。
 
 ## 怎么验（同机实跑）
@@ -27,7 +27,9 @@ python tools/sync_version.py --check   # VERSION / pyproject / package.json / SK
 
 下载后先 `sha256sum -c SHA256SUMS`（Windows：`Get-FileHash` 比对）。
 
-## 未决
+## 后续（已由 1.1.4 关闭）
 
-- 商业许可正文（`docs/store/03-license-commercial.md`）仍以「绘卷 1.1.2 技能包」为标的：法律文本换版本涉及条款解释，留给人改。
-- `docs/store/04-release-notes.md` 是 v1.1.2 的存档，不回溯改。
+本文件是 1.1.3 的历史归档，不回溯改写正文；下列两项未决已由 1.1.4 处理，当前版说明见 `docs/store/04-release-notes.md`。
+
+- 商业许可正文原以「绘卷 1.1.2 技能包」为标的：1.1.4 把标的与版本号解耦为「以平台上架的当前版本为准」，不再随补丁版本改动法律文本。
+- `docs/store/04-release-notes.md` 原为 1.1.2 存档：该文件随市场包交付，1.1.4 起更新为当前版本，旧版发行说明归入历史段落。

@@ -68,6 +68,12 @@ jobs:
       - name: 上架材料门（frontmatter / 断链 / 许可 / 定价）
         run: python tools/check_store.py
 
+      - name: 随包文档版本漂移（锚点 + 正文扫描）
+        run: python tools/check_version_drift.py
+
+      - name: 文档命令可执行性（无死指针）
+        run: python tools/check_doc_refs.py
+
       - name: 技能自检（skill-creator 写完自检清单）
         run: python tools/verify_skill.py
 

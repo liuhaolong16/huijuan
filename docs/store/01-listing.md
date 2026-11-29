@@ -1,4 +1,4 @@
-# 商店详情页文案 · 绘卷 1.1.3
+# 商店详情页文案 · 绘卷 1.1.4
 
 > 提交前逐字段核对 `05-review-checklist.md`。付费资产的显示名解析后在表单里只读，改要重新打包。
 
@@ -9,7 +9,7 @@
 | name | `huijuan` |
 | display_name | `绘卷` |
 | display_name_en | `Huijuan` |
-| version | `1.1.3` |
+| version | `1.1.4` |
 | author | `liuhaolong16` |
 | 付费模式 | 一次性付费 |
 | 价格 | `9`（整数，单位元） |
