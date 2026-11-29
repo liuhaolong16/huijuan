@@ -33,7 +33,7 @@ python tools/verify_all.py       # 全量 17 项门，必须全绿（已含平�
 python tools/verify_skill.py      # skill-creator 写完自检清单（21 项）
 python tools/build_market.py     # 产出 dist/huijuan-market-1.1.2.zip
 python tools/verify_market.py    # 干净目录解压验货（18 项判据，含四样例三数）
-sha256sum -c dist/SHA256SUMS
+cd dist && sha256sum -c SHA256SUMS   # 清单里是纯文件名，必须在 dist/ 内跑
 ```
 
 按 `05-review-checklist.md` 逐项打勾，尤其是显示名字符集与 `docs/store/` 无断链。

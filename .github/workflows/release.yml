@@ -29,7 +29,9 @@ jobs:
           python tools/verify_market.py
 
       - name: 校验和复核
-        run: sha256sum -c dist/SHA256SUMS
+        # SHA256SUMS 里是纯文件名，必须在 dist/ 内执行；在仓库根跑会把文件名
+        # 解析到根目录导致 "No such file or directory"（1.1.2 首跑已踩过）。
+        run: cd dist && sha256sum -c SHA256SUMS
 
       - name: 发布 Release 资产
         uses: softprops/action-gh-release@v2
