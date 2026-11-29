@@ -9,7 +9,7 @@
 | 防循环 | ① handler 调技能强制 `--no-plugin`；② 技能回调插件只走 HTTP；③ 调用深度上限 1 层 |
 | 技能侧发现 | `huijuan.plugin.json`（provider manifest）+ `huijuan.caps.json` |
 
-本轮只落了 manifest 与 `doctor` 的探测/握手/降档，**没接 handler**（M4）。
+本轮只落了 manifest 与 `doctor` 的探测/握手/降档，**没接 handler**（M4）。插件仓 `capabilities/` 路径属 M4 接线内容，不在本技能包内；随包只交付 `huijuan.plugin.json` 与 `huijuan.caps.json` 两份 provider manifest。
 
 ## §2 与 `huimeng`（动态影像）
 

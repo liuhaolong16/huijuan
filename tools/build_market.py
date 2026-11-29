@@ -144,12 +144,20 @@ def collect():
             continue
         items.append(("%s/examples/%s" % (SLUG, rel.as_posix()), p))
 
+    # 随包文档引用到的实体契约 / 插件清单必须一并交付。依据：平台审核
+    # 「内置文件缺失」判据按包内文档的引用链核对，缺一项即整包驳回
+    # （书梦 0.3.1 因 modules/11-deliver.md 引用 examples/README.md 被驳）。
     for name in ("README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "PROVENANCE.md",
                  "COMMERCIAL.md", "SECURITY.md", "SUPPORT.md", "RUNNING.md",
-                 "package.json"):
+                 "package.json", "huijuan.plugin.json", "huijuan.caps.json"):
         p = ROOT / name
         if p.is_file():
             add_file(items, "%s/%s" % (SLUG, name), p)
+
+    # 11-delivery-contract.md 点名的 CLI 键契约，原本只在源码仓，随包补齐。
+    contract = ROOT / "contracts" / "cli.schema.json"
+    if contract.is_file():
+        add_file(items, "%s/contracts/cli.schema.json" % SLUG, contract)
 
     if INCLUDE_STORE_IN_MARKET:
         add_dir(items, ROOT / "docs" / "store", "%s/docs/store" % SLUG)

@@ -32,7 +32,7 @@
 | 4 | 插件不可用（已降级） | **否** |
 | 5 | 内部错 | 是，报缺陷并附命令与输出 |
 
-JSON 键与退出码由 `contracts/cli.schema.json` 锁死；改键名必须先改契约并让契约测试变红。无插件时 `doctor` 报 `standalone` 并列出缺什么，**降级不是报错**。
+JSON 键与退出码由 `contracts/cli.schema.json` 锁死（平台包内已随包交付，路径相对包根）；改键名必须先改契约并让契约测试变红。无插件时 `doctor` 报 `standalone` 并列出缺什么，**降级不是报错**。
 
 ## 三、attribution 回退映射
 

@@ -203,6 +203,17 @@ def main() -> int:
            bcounts == EXPECTED and b.get("totals", {}).get("undetermined") == 0,
            "%d 个样例" % len(bcounts))
 
+        # 平台「内置文件缺失」判据：包内文档引用的资源必须真实存在。
+        ref_must = ["examples/README.md", "contracts/cli.schema.json",
+                    "huijuan.plugin.json", "huijuan.caps.json", "SECURITY.md"]
+        ok("包内文档引用资源均已随包（内置文件缺失）",
+           all((root / f).is_file() for f in ref_must),
+           "缺 %s" % ",".join(f for f in ref_must if not (root / f).is_file()))
+        readme = (root / "examples" / "README.md")
+        ok("随包样例索引标题为「随包样例」",
+           readme.is_file() and "随包样例" in readme.read_text(encoding="utf-8", errors="replace"),
+           str(readme.name))
+
         r1 = run(root, "--version")
         r2 = run(root, "--version")
         out1, out2 = (r1.stdout + r1.stderr), (r2.stdout + r2.stderr)

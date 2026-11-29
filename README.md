@@ -91,11 +91,11 @@ python tools/verify_all.py                    # 一条命令跑完全部门
 | `tools/` | 开发门：预算、漂移、许可、索引、版本、上架校验、上架包构建与验货 |
 | `SECURITY.md` `CONTRIBUTING.md` `SUPPORT.md` | 漏洞披露、贡献规则、支持渠道 |
 
-## 开放平台上架版（1.1.7）
+## 开放平台上架版（1.1.8）
 
-`tools/build_market.py` 产出符合官方技能基础结构的 `huijuan-market-1.1.7.zip`（顶层唯一目录 `huijuan/`，`scripts/` 放 Python 内核）；`tools/verify_market.py` 在干净临时目录解压后跑 23 项判据（含四个样例的三数）。**内部上架材料 `docs/store/` 不随平台技能包交付**，`RUNNING.md` 随包写明运行条件、权限与数据用途；`PLATFORM-DELIVERY.md`（平台版专属交付清单）与 `DEGRADED-BASELINE.json`（降级冻结基线）由构建脚本只注入市场包，源码仓无前者成品文件。
+`tools/build_market.py` 产出符合官方技能基础结构的 `huijuan-market-1.1.8.zip`（顶层唯一目录 `huijuan/`，`scripts/` 放 Python 内核）；`tools/verify_market.py` 在干净临时目录解压后跑 25 项判据（含四个样例的三数）。**内部上架材料 `docs/store/` 不随平台技能包交付**，`RUNNING.md` 随包写明运行条件、权限与数据用途；`PLATFORM-DELIVERY.md`（平台版专属交付清单）与 `DEGRADED-BASELINE.json`（降级冻结基线）由构建脚本只注入市场包，源码仓无前者成品文件。
 
-1.1.7 新增随包 `DEGRADED-BASELINE.json`（四样例冻结逐门证据，无 Python 时三数可确定性回放）与 `PLATFORM-DELIVERY.md`（平台版专属交付清单：必要性、实际差异、商用台账、版本维护），并补上基线一致性门；功能、41 道判据与 18 个模板与此前版本逐字等价。历史版本说明见 `CHANGELOG.md` 与 `docs/store/04-release-notes.md`。
+1.1.8 补齐包内引用闭包：新增 `examples/README.md`（随包样例索引）、随包注入 `contracts/cli.schema.json` 与两份插件清单，并新增 `tools/check_package_refs.py`（27 项）防止「包内文档引用的文件未随包」——与书梦 0.3.1 被判「内置文件缺失」同类。1.1.7 新增的 `DEGRADED-BASELINE.json` 与 `PLATFORM-DELIVERY.md` 仍在包内。功能、41 道判据与 18 个模板与此前版本逐字等价。历史版本说明见 `CHANGELOG.md` 与 `docs/store/04-release-notes.md`。
 
 `SKILL.md` 第 9 节是按需加载导航表，11 篇 `references/` 全部按阶段映射；`tools/verify_skill.py` 按 skill-creator 写完自检清单做 21 项可失败校验（含导航闭环与 80 行上限）。两个形态的 zip 都验：开发者包 `verify_dist.py` 断言双 `SKILL.md` 字节一致，平台包 `verify_market.py` 断言 `name == 顶层目录名`、双份 templates 一致、包内无绝对路径。
 

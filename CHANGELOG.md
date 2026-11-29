@@ -2,6 +2,23 @@
 
 criteria_digest 由 `huijuan/core/digest.py` 生成（`huijuan report` 与产物页会带）。**改阈值必须记在这里**（改了多少、为什么）。
 
+## 1.1.8（2026-11-30）· 补齐包内引用闭包（修复「内置文件缺失」类驳回，零功能改动）
+
+同日书梦 0.3.1 被开放平台判「资产包缺少必需资源 1 项：随包样例」，评级「内置文件缺失」。根因是包内文档引用了 `examples/README.md`，而该文件未随包交付。绘卷此前 52 项上架门 / 23 项验货门只校验「清单内文件存在」，不校验「包内文档引用的文件存在」，属同类盲区。本版按同一口径修复，**41 道判据 / 18 模板 / CLI 契约 / 四样例三数 / ¥9 买断零改动**。
+
+### 补齐的随包实体
+- 新增 `examples/README.md`（标题即「随包样例」）：四样例目录、形态与三数索引，明确是演示冻结证据、不是真实项目成绩。
+- `contracts/cli.schema.json`（`11-delivery-contract.md:35` 引用）、`huijuan.plugin.json` 与 `huijuan.caps.json`（`09-interop.md:7-10` 引用）由构建脚本注入市场包；`09-interop.md` 补明 `capabilities/` 属插件仓 M4，不在本包内。
+
+### 修正的引用
+- `SKILL.md:50` 裸 `deliver.md` → `examples/comic-mini/deliver.md`，`examples/` → `examples/README.md`，让引用可解析、可核对。
+- `11-delivery-contract.md:35` 补「平台包内已随包交付，路径相对包根」。
+
+### 新增的门（先红后绿 + 负控）
+- `tools/check_package_refs.py`（27 项）：显式必带清单、`SKILL.md` 的 `@references/` 链与 11 篇导航、包内文档的 17 条路径式引用逐条核对包内实体，豁免范围（`tools/`、`capabilities/`）由门自身锁定。
+- 补齐前实测 21/27（6 项红）；补齐后 27/27。四项负控：删 `examples/README.md` 24/27、删 `cli.schema.json` 25/27、删 `huijuan.plugin.json` 26/27、删 `11-delivery-contract.md` 25/27，均 `exit 1` 后还原转绿。
+- `verify_market.py` 23 → 25 项（干净解压后核对 5 份引用资源 + 随包样例索引标题）；`check_store.py` 52 → 53 项（断言闭包门接入总检）；`verify_all.py` 20 → 21 项（新增闭包门）。
+
 ## 1.1.7（2026-11-29）· 降级基线与平台版实体交付（零功能改动）
 
 功能与此前版本逐字等价：41 道判据、18 个模板、CLI 契约、退出码、四样例三数、¥9 买断全部未改。本版把两个「只能口头解释」的审核风险改造成包内可验证的事实。

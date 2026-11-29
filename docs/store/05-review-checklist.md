@@ -24,7 +24,7 @@
 - [ ] **显示名体现具体任务 / 服务对象 / 适用场景**（公约 2.2.1）：品牌词「绘卷」之后必须跟具体服务方向，不得只留品牌词。
 - [ ] `description` 写清用途与触发词，且 ≤240 字符（`tools/budget.py` 会判红）。
 - [ ] `description_zh`、`description_en` 均已填；按公约 2.2.3 分别写明**服务对象、核心能力、适用场景、主要交付结果**，不用「专业 / 全面 / 智能」等泛化词。
-- [ ] `version` = `1.1.7`，与 `VERSION` / `pyproject.toml` / `package.json` / `huijuan.plugin.json` 一致。
+- [ ] `version` = `1.1.8`，与 `VERSION` / `pyproject.toml` / `package.json` / `huijuan.plugin.json` 一致。
 - [ ] 仓库内 `docs/store/` 不出现「把旧版本当作当前版本」的写法（`tools/check_version_drift.py` 判红）；法律标的与版本号解耦；这六份内部材料**不进提交包**。
 - [ ] 文档里出现的 `python tools/<name>.py` 全部真实存在（`tools/check_doc_refs.py` 判红）。
 - [ ] `author` 已填且真实可对应（当前为 GitHub 账号 ID `liuhaolong16`）。公约 2.1.1 要求的是**主体信息真实、有效、及时更新**，并未要求包内 `author` 与后台认证主体显示名逐字一致；后台展示信息按真实主体填写、不与资产名称混淆即可（2.2.1 / 2.2.4）。

@@ -13,7 +13,7 @@ examples_en:
   - "Plan panel reading order for a 4-panel comic and run all gates"
   - "Check QR quiet zone and CTA on this A3 poster, gate by gate"
   - "Build an A5 trifold flyer with bleed and safe-area numbers"
-version: "1.1.7"
+version: "1.1.8"
 author: "liuhaolong16"
 ---
 
@@ -47,8 +47,8 @@ author: "liuhaolong16"
 
 ## 5. 步骤
 
-`init → spec → breakdown → layout → prompt → gate → render → export`；`run` 一条命令看三数，收尾看 `deliver.md`。
-命令：`python scripts/run.py <cmd> --project <项目> --page p001`（子命令见 `guide`；示例项目见 `examples/`）。
+`init → spec → breakdown → layout → prompt → gate → render → export`；`run` 一条命令看三数，收尾看 `examples/comic-mini/deliver.md`（四样例同名文件在各自目录）。
+命令：`python scripts/run.py <cmd> --project <项目> --page p001`（子命令见 `guide`；随包样例索引见 `examples/README.md`）。
 卡住时看 `gate` 的 `attribution`：`layout` 改坐标、`param` 改参数、`asset` 换素材、`structure` 回拆格表。
 
 ## 6. 判据（阈值只在 JSON，代码零阈值）

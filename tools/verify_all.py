@@ -46,6 +46,7 @@ SLOW = [
     ("解压后验货（31/31/0）", [PY, "tools/verify_dist.py"]),
     ("平台专用包 + 校验和", [PY, "tools/build_market.py"]),
     ("上架包干净环境验货", [PY, "tools/verify_market.py"]),
+    ("包内引用闭包（内置文件缺失）", [PY, "tools/check_package_refs.py"]),
 ]
 EXTRA = [
     ("产品仓 == 真源子集", [PY, "tools/sync_product.py", "--check"], "HUIJUAN_PRODUCT_DIR"),

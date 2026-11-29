@@ -197,6 +197,15 @@ def main() -> int:
        and (ROOT / "tools" / "check_degraded_parity.py").is_file(),
        "verify_all.py / check_degraded_parity.py")
 
+    # 平台「内置文件缺失」判据（书梦 0.3.1 驳回根因）：包内文档引用链
+    # 必须闭合。该门必须存在、且接入全量总检，否则同类缺失会静默漏过。
+    pkg_refs = (ROOT / "tools" / "check_package_refs.py").read_text(encoding="utf-8")
+    ok("包内引用闭包门已纳入全量总检（内置文件缺失）",
+       "check_package_refs.py" in allsrc
+       and (ROOT / "tools" / "check_package_refs.py").is_file()
+       and "examples/README.md" in pkg_refs and "cli.schema.json" in pkg_refs,
+       "verify_all.py / check_package_refs.py")
+
     failed = [c for c in checks if not c[1]]
     print("绘卷上架门（%d 项判据）" % len(checks))
     for name, passed, detail in checks:
