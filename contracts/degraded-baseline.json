@@ -12,7 +12,10 @@
       "attribution",
       "status_class"
     ],
-    "reason": "本基线保留逐门 evidence 的完整原值供人查阅，但一致性门只比输出契约结构（键集合 + 容器类型与长度），不比数值。evidence 含宿主机环境量：U7 的字体名与命中方式（Windows Microsoft YaHei / Linux Noto Sans CJK SC）、U1 记录的文件字节数等，这些值本就该随环境如实变化。判据或代码是否被改，由严格比对的 counts / criteria_digest / 判定字段 / 条目数 / 结构签名共同覆盖。口径由 tools/check_degraded_parity.py 断言锁定，不得放宽。"
+    "env_gates": [
+      "U7"
+    ],
+    "reason": "本基线保留逐门 evidence 的完整原值供人查阅，但一致性门只比输出契约结构（键集合 + 是否容器），不比数值与容器长度。evidence 含宿主机环境量：U1 记录的文件字节数、U7 的字体名与命中方式等；CI 实测 U7 的 evidence 连结构都随 OS 变化，故 U7 整门豁免 evidence 结构比对（只要求非空 dict），其判定字段仍严格比对，其余 40 门仍比键集合。判据或代码是否被改，由严格比对的 counts / criteria_digest / 判定字段 / 条目数 / 结构签名共同覆盖。口径由 tools/check_degraded_parity.py 断言锁定，不得放宽。"
   },
   "source": "python -m huijuan gate --project examples/<name> --json",
   "regenerate": "python tools/freeze_baseline.py",

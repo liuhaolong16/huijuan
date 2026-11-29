@@ -19,7 +19,7 @@
 
 这一节解决的是「降级模式下能否稳定复现三数」：对随包样例，答案来自**包内可自证的冻结证据 + 本地一致性门**，不需要先在平台云端实测一遍。诚实边界：它证明的是「降级回放与 CLI 同源」，不是「平台一定装了 Python」；云端是否有解释器由平台环境决定，与本判定路径无关。
 
-**跨平台口径（已知且已声明）**：`evidence` 含宿主机环境量 —— U7 的字体名与命中方式（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）、U1 记录的文件字节数等。基线保留生成机器的完整原值供查阅；`tools/check_degraded_parity.py` 对 `counts` / `criteria_digest` / `gate` / `verdict` / `attribution` / `status_class` / 条目数**逐项严格比对**，对 `evidence` 只比「输出契约结构」（键集合 + 容器类型与长度），不比数值。判据、模板或代码漂移仍会判红，环境量不会造成假阳性。口径写在基线 `evidence_compare`，由第 32 条判据锁定；门的汇总行会列出红项名与差异键，便于 CI 定位。
+**跨平台口径（已知且已声明）**：`evidence` 含宿主机环境量 —— U7 的字体名与命中方式（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）、U1 记录的文件字节数等。基线保留生成机器的完整原值供查阅；`tools/check_degraded_parity.py` 对 `counts` / `criteria_digest` / `gate` / `verdict` / `attribution` / `status_class` / 条目数**逐项严格比对**，对 `evidence` 只比「输出契约结构」（键集合 + 是否容器），不比数值与容器长度。CI 实测 U7 字体门的 evidence 连结构都随 OS 变化，故 U7 整门豁免结构比对（只要求非空 dict），其判定字段仍严格锁定，其余 40 门仍比键集合。判据、模板或代码漂移仍会判红，环境量不会造成假阳性。口径写在基线 `evidence_compare`，由第 32 条判据锁定；门的汇总行会列出红项名与差异键，便于 CI 定位。
 
 ## 探测顺序
 

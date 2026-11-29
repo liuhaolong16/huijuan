@@ -14,7 +14,7 @@
 | 2.1.1 主体一致性 | 自查清单误写「`author` 须与认证主体显示名逐字一致」 | 复查公约原文后更正：2.1.1 只要求主体信息真实有效，无逐字一致要求；撤掉伪发版触发条件 |
 | 门禁覆盖 | 上架门 48 / 验货 20 / 总检 19 | 上架门 **52** / 验货 **23** / 总检 **20**（新增一致性门 32 项） |
 
-**跨平台复核**：release 流水线在 Ubuntu 首跑曾报 `check_degraded_parity.py` 27/31 FAIL，根因是 U7 字体门 `evidence` 记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`），判定与三数不受影响。最终改为「判定字段严格比对 + evidence 只比输出契约结构」，基线以 `evidence_compare` 声明口径并由第 32 条判据锁定；负控验证判定字段或结构被改仍会判红。
+**跨平台复核**：release 流水线在 Ubuntu 首跑曾报 `check_degraded_parity.py` 27/31 FAIL，根因是 U7 字体门 `evidence` 记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`），判定与三数不受影响。最终改为「判定字段严格比对 + evidence 只比输出契约结构」，并对 CI 实测结构也随 OS 变化的 U7 整门豁免结构比对（判定字段仍严格锁定）；基线以 `evidence_compare` / `env_gates` 声明口径并由第 32 条判据锁定；负控验证判定字段或结构被改仍会判红。
 
 **买方可见变化**：包内新增 `PLATFORM-DELIVERY.md` 与 `DEGRADED-BASELINE.json`，`RUNNING.md`、`SKILL.md` 第 8 节、`references/10-degraded-mode.md` 说明更新；判据、模板、CLI 契约、四样例三数、价格（¥9 一次性买断）完全不变。
 

@@ -14,7 +14,7 @@ criteria_digest 由 `huijuan/core/digest.py` 生成（`huijuan report` 与产物
 ### 修正
 - 复查公约 2.1.1 原文：只要求主体信息真实、有效、及时更新，**并未要求包内 `author` 与后台认证主体显示名逐字一致**；`05-review-checklist.md` 两条过严自查项与 `01-listing.md` 展示信息表一并更正，撤掉「认证后可能要发版改 author」的伪触发条件。
 - `05-review-checklist.md` 的「随包 `docs/store/`」改为「仓库内」，与 1.1.6 起提交包已剔除该目录的事实一致。
-- **CI 跨平台假阳性**：release 流水线在 Ubuntu 上 `check_degraded_parity.py` 报 27/31 FAIL，定位为 U7 字体门 `evidence` 如实记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）；判定与三数不受影响，仅字符串不同。修复：一致性门改为「判定字段逐项严格比对 + evidence 只比输出契约结构」。`counts` / `criteria_digest` / `gate` / `verdict` / `attribution` / `status_class` / 条目数严格比对；`evidence` 只比键集合、容器类型与长度，不比数值 —— 因为其中含 U7 字体名、U1 文件字节数等宿主机环境量，冻结数值反而不诚实。基线新增 `evidence_compare` 口径声明，第 32 条判据锁定该口径，汇总行列出红项名与差异键便于 CI 定位。负控验证判定字段或结构被改仍会判红。
+- **CI 跨平台假阳性**：release 流水线在 Ubuntu 上 `check_degraded_parity.py` 报 27/31 FAIL，定位为 U7 字体门 `evidence` 如实记录宿主机实际命中的字体名（Windows `Microsoft YaHei` / Linux `Noto Sans CJK SC`）；判定与三数不受影响，仅字符串不同。修复：一致性门改为「判定字段逐项严格比对 + evidence 只比输出契约结构」。`counts` / `criteria_digest` / `gate` / `verdict` / `attribution` / `status_class` / 条目数严格比对；`evidence` 只比键集合与是否容器，不比数值和容器长度 —— 因为其中含 U7 字体名、U1 文件字节数等宿主机环境量；CI 实测 U7 的 evidence 连结构都随 OS 变化，故 U7 整门豁免结构比对（只要求非空 dict），其判定字段仍严格锁定。基线新增 `evidence_compare` 口径声明与 `env_gates: ["U7"]`，第 32 条判据锁定该口径，汇总行列出红项名与差异键便于 CI 定位。负控验证判定字段或结构被改仍会判红。
 
 ### 复核
 - 门数：上架门 48 → 52、平台包验货 20 → 23、全量总检 19 → 20；新增一致性门 32 项。
