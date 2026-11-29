@@ -39,6 +39,7 @@ MAP = [
     ("PROVENANCE.md", "PROVENANCE.md"),
     ("README.md", "README.md"),
     ("CHANGELOG.md", "CHANGELOG.md"),
+    ("RUNNING.md", "RUNNING.md"),
 ]
 # 只跳真正的垃圾；**不能把 gates/ 写进来**——那是判据表，跳了就会跑出「0 门」
 SKIP_ALWAYS = {"__pycache__", ".git", ".pytest_cache"}

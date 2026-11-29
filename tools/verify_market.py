@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """上架包验货：把平台 zip 解到干净临时目录，按买方环境跑一遍。
 
-验十组（任一失败 exit 1）：
+验十组（任一失败 exit 1），共 20 项判据：
   1. SHA256SUMS 与 dist 实际文件一致
   2. zip 顶层唯一目录 {skill-name}/，关键条目齐全（含全部 references）
   3. frontmatter 必填字段齐全、name == 顶层目录名、显示名字符集合规
@@ -38,7 +38,7 @@ REQUIRED = ["name", "display_name", "display_name_en", "description",
             "description_zh", "description_en", "version", "author"]
 NEED = ["SKILL.md", "scripts/run.py", "scripts/huijuan/VERSION",
         "scripts/huijuan/gates/u.json", "templates/index.json", "LICENSE",
-        "NOTICE", "PROVENANCE.md", "docs/store/01-listing.md"]
+        "NOTICE", "PROVENANCE.md", "COMMERCIAL.md", "RUNNING.md"]
 NEED += ["references/" + p.name for p in sorted((ROOT / "huijuan" / "skill" / "references").glob("*.md"))]
 DISPLAY_RX = re.compile(r"^[\u4e00-\u9fa5A-Za-z0-9-]+$")
 TEXT_EXT = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".mjs", ".txt"}
@@ -169,6 +169,15 @@ def main() -> int:
         ok("包内无绝对路径 / 协议串 / 凭据", not hits, ", ".join(hits[:5]))
         caches = [n for n in names if "__pycache__" in n or n.endswith(".pyc")]
         ok("包内无缓存与字节码", not caches, ", ".join(caches[:5]))
+
+        store_files = [n for n in names if n.startswith(SLUG + "/docs/store/")]
+        ok("提交包不含内部上架材料 docs/store/", not store_files,
+           "%d 个" % len(store_files))
+        rpath = root / "RUNNING.md"
+        rtext = rpath.read_text(encoding="utf-8") if rpath.is_file() else ""
+        rkw = ("运行条件", "权限", "默认不外联", "数据保留", "收费")
+        ok("运行与数据用途说明随包且要素齐全", all(k in rtext for k in rkw),
+           "RUNNING.md %d 字 / 缺 %s" % (len(rtext), ",".join(k for k in rkw if k not in rtext)))
 
         r1 = run(root, "--version")
         r2 = run(root, "--version")

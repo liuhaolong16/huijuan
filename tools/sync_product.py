@@ -50,6 +50,7 @@ SELECT = [
     ("LICENSE", "LICENSE"),
     ("NOTICE", "NOTICE"),
     ("COMMERCIAL.md", "COMMERCIAL.md"),
+    ("RUNNING.md", "RUNNING.md"),
     ("PROVENANCE.md", "PROVENANCE.md"),
     ("README.md", "README.md"),
     ("CHANGELOG.md", "CHANGELOG.md"),

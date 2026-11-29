@@ -27,6 +27,10 @@ HISTORY_RX = re.compile(
     r"相对|历史|存档|上一版|上一轮|等价|首跑|均如此|不回溯|"
     r"CHANGELOG|修掉的|此前的|原写|改为|从\s*\d|见\s*`|归档"
 )
+# 《开发者公约》的条款号（2.1.2 / 2.2.1 等）与版本号同为 X.Y.Z，
+# 会被正文扫描误判成旧版本。只在「行内含公约/条款」且「值以 2–9 开头」时跳过，
+# 真实的 1.x.y 旧版本号仍会判红。
+CLAUSE_RX = re.compile(r"公约|条款")
 
 # (相对路径, 正则, 说明)；允许多个匹配，全部必须 == VERSION
 ANCHORS = [
@@ -72,6 +76,8 @@ def main() -> int:
                 continue
             for v in VER_RX.findall(line):
                 if v != VERSION:
+                    if CLAUSE_RX.search(line) and re.match(r"^[2-9]\.", v):
+                        continue
                     bad.append("L%d %s" % (lineno, v))
         ok("正文无旧版本 " + rel, not bad, ", ".join(bad[:5]) if bad else "0 处漂移")
 

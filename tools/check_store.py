@@ -5,7 +5,9 @@
 任一判据不通过 exit 1；结论打印到 stdout，逐项明细给人看。
 
 覆盖：frontmatter 必填 / 显示名字符集 / description 长度 / 版本一致 /
-     商店材料不断链 / canonical URL / 许可一致 / 价格与付费模式 / 无二进制。
+     商店材料不断链 / canonical URL / 许可一致 / 价格与付费模式 / 无二进制，
+     以及《开放平台开发者公约（试行）》的 5 条语义条款（2.1.2 / 2.2.1 /
+     2.2.3 / 2.3.2 / 2.8.2）。
 """
 from __future__ import annotations
 
@@ -134,6 +136,43 @@ def main() -> int:
                 if p.is_file() and p.suffix.lower() in BINARY_EXT
                 and not any(x in p.parts for x in (".git", "dist", "__pycache__", "node_modules"))]
     ok("仓库内无二进制素材", not binaries, ", ".join(binaries[:5]))
+
+    # ── 《开放平台开发者公约（试行）》语义条款（v1.1.6 新增 5 条）──────────
+    # 2.2.1 名称必须体现具体任务 / 服务对象 / 适用场景，不能只留品牌词。
+    disp = fm.get("display_name", "")
+    ok("公约 2.2.1 显示名含具体服务方向",
+       len(disp) > 2 and disp != "绘卷"
+       and bool(re.search(r"判据|分镜|版式|印前|排版|合规|校验", disp)), disp)
+
+    # 2.2.3 描述与简介要写清服务对象与主要交付结果。
+    zh, en = fm.get("description_zh", ""), fm.get("description_en", "")
+    ok("公约 2.2.3 简介含服务对象与交付结果",
+       bool(re.search(r"面向|适合|创作者|运营", zh))
+       and bool(re.search(r"交付|任务包|产出", zh)) and "deliver" in en.lower(),
+       "zh %d 字 / en %d 字" % (len(zh), len(en)))
+
+    # 2.1.2 / 2.8.2 运行条件、权限与数据用途说明必须随包交付。
+    running = ROOT / "RUNNING.md"
+    rt = running.read_text(encoding="utf-8") if running.is_file() else ""
+    need_kw = ["运行条件", "权限", "默认不外联", "数据类别", "数据保留", "收费"]
+    ok("公约 2.1.2/2.8.2 运行与数据说明随包", all(k in rt for k in need_kw),
+       "RUNNING.md %d 字 / 缺 %s" % (len(rt), ",".join(k for k in need_kw if k not in rt)))
+
+    # 2.1.2 提交包不得混入内部上架材料，且必须包含 RUNNING.md。
+    bm = (ROOT / "tools" / "build_market.py").read_text(encoding="utf-8")
+    ok("公约 2.1.2 提交包排除 docs/store 且含 RUNNING.md",
+       "INCLUDE_STORE_IN_MARKET = False" in bm
+       and "INCLUDE_STORE_IN_MARKET = True" not in bm
+       and '"RUNNING.md"' in bm, "build_market.py")
+
+    # 2.3.2 / 2.5.1 不把平台侧能力列为本资产另行出售的内容（防旧措辞回归）。
+    claims = "\n".join([SKILL.read_text(encoding="utf-8"), listing,
+                        (ROOT / "COMMERCIAL.md").read_text(encoding="utf-8")])
+    bad_claims = ["付费购买的是「平台", "付费版卖云端即用",
+                  "云端可用 + 平台退款保障", "平台退款保障 + 持续维护"]
+    hit_claims = [b for b in bad_claims if b in claims]
+    ok("公约 2.3.2/2.5.1 付费标的未夹带平台侧能力", not hit_claims,
+       ", ".join(hit_claims))
 
     failed = [c for c in checks if not c[1]]
     print("绘卷上架门（%d 项判据）" % len(checks))

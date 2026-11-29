@@ -5,6 +5,11 @@
   build_dist.py     → 开发者形态：SKILL.md 在 zip 根，平铺
   build_market.py   → 上架形态：{skill-name}/ 顶层目录，scripts/ 放 Python 内核
 
+提交包边界（对应《开发者公约》2.1.2「不得提交无关材料」）：
+  docs/store/ 六份是内部上架材料，只留在仓库，不进平台技能包；
+  RUNNING.md 是买方必须看到的运行条件 / 权限 / 数据用途说明，必须随包。
+  INCLUDE_STORE_IN_MARKET 恒为 False，由 tools/check_store.py 断言。
+
 产物：dist/huijuan-market-<ver>.zip + 更新 dist/SHA256SUMS（包含 dist 下所有产物）
 校验：tools/verify_market.py
 """
@@ -19,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 VER = (ROOT / "huijuan" / "VERSION").read_text(encoding="utf-8").strip()
 SLUG = "huijuan"
+INCLUDE_STORE_IN_MARKET = False
 SKIP_PARTS = {"__pycache__", ".git", ".pytest_cache", "node_modules", "dist"}
 SKIP_EXAMPLE_OUTPUTS = {"pages", "gates", "dist", "jobs"}
 RUN_PY = '''#!/usr/bin/env python3
@@ -73,12 +79,14 @@ def collect():
         items.append(("%s/examples/%s" % (SLUG, rel.as_posix()), p))
 
     for name in ("README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "PROVENANCE.md",
-                 "COMMERCIAL.md", "SECURITY.md", "SUPPORT.md", "package.json"):
+                 "COMMERCIAL.md", "SECURITY.md", "SUPPORT.md", "RUNNING.md",
+                 "package.json"):
         p = ROOT / name
         if p.is_file():
             add_file(items, "%s/%s" % (SLUG, name), p)
 
-    add_dir(items, ROOT / "docs" / "store", "%s/docs/store" % SLUG)
+    if INCLUDE_STORE_IN_MARKET:
+        add_dir(items, ROOT / "docs" / "store", "%s/docs/store" % SLUG)
     return items
 
 

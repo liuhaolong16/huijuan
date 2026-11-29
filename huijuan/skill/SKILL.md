@@ -1,10 +1,10 @@
 ---
 name: huijuan
-display_name: 绘卷
-display_name_en: Huijuan
-description: "当用户需要为漫画/条漫拆格排读序、为插画/海报/传单定版式与印前参数，或要求逐条判定「这版能不能过」时使用；按 41 道判据给证据，产出提示词、版式与任务包。不适用于视频剪辑、剧本正文与审美评判。"
-description_zh: "漫画/插画/海报/传单的静态画面与版面链路：41 道可失败判据、18 个模板，判不了记 null，不假绿。"
-description_en: "Static image and layout pipeline for comics, illustrations, posters and flyers: 41 falsifiable gates, 18 templates, honest nulls."
+display_name: 绘卷-静态版面与印前判据
+display_name_en: Huijuan-Layout-Print-Gates
+description: "当用户需要为漫画/条漫拆格排读序、为插画/海报/传单定版式与印前参数，或要求逐条判定「这版能不能过」时使用；面向漫画插画创作者与电商活动运营，按 41 道判据给证据，交付逐格双语提示词、版式与可执行任务包。不适用于视频剪辑、剧本正文与审美评判。"
+description_zh: "面向漫画插画创作者与电商活动运营：把静态画面与版面拆成 41 道可失败判据、18 个模板，交付提示词、版式与可执行任务包；判不了记 null，不假绿。"
+description_en: "For comic and illustration creators and campaign ops: 41 falsifiable gates and 18 templates that deliver prompts, layouts and executable task packs, with honest nulls."
 examples_zh:
   - "帮我给 4 格条漫排读序，逐格写双语出图提示词，再跑一遍判据"
   - "这张 A3 海报的二维码静区和 CTA 合规吗？逐门给证据"
@@ -13,7 +13,7 @@ examples_en:
   - "Plan panel reading order for a 4-panel comic and run all gates"
   - "Check QR quiet zone and CTA on this A3 poster, gate by gate"
   - "Build an A5 trifold flyer with bleed and safe-area numbers"
-version: "1.1.5"
+version: "1.1.6"
 author: "liuhaolong16"
 ---
 
@@ -64,7 +64,7 @@ author: "liuhaolong16"
 
 ## 8. 许可与来源
 
-MIT。源码可免费获取，付费版卖云端即用、维护与合规台账，**不删减任何功能**。来源见 `PROVENANCE.md`；不含字体、模型权重与第三方原文。
+MIT。源码可免费获取；平台版与开源版同源、功能零删减，付费买的是免配环境的即用交付、版本维护与商用合规台账，平台侧能力按平台规则执行。运行条件、权限与数据用途见 `RUNNING.md`；来源见 `PROVENANCE.md`；不含字体、模型权重与第三方原文。
 
 ## 9. 按需加载（references/）
 
