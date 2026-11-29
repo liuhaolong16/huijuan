@@ -45,6 +45,7 @@ SELECT = [
     ("huijuan/gates", "huijuan/gates"),
     ("huijuan/schemas", "huijuan/schemas"),
     ("huijuan/VERSION", "huijuan/VERSION"),
+    ("contracts", "contracts"),
     ("huijuan/__init__.py", "huijuan/__init__.py"),
     ("huijuan/__main__.py", "huijuan/__main__.py"),
     ("LICENSE", "LICENSE"),

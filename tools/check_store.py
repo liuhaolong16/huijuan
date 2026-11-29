@@ -174,6 +174,29 @@ def main() -> int:
     ok("公约 2.3.2/2.5.1 付费标的未夹带平台侧能力", not hit_claims,
        ", ".join(hit_claims))
 
+    # 2.6.2 分开交付必须「说明必要性及实际差异」，且不能只是价格不同。
+    commercial = (ROOT / "COMMERCIAL.md").read_text(encoding="utf-8")
+    ok("公约 2.6.2 已说明必要性与实际差异",
+       "必要性" in listing and "实际差异" in listing
+       and "必要性" in commercial and "实际差异" in commercial,
+       "01-listing.md / COMMERCIAL.md")
+    ok("平台版专属交付物为实体且源码仓无同名成品",
+       "PLATFORM_DELIVERY_MD" in bm and "PLATFORM-DELIVERY.md" in bm
+       and not (ROOT / "PLATFORM-DELIVERY.md").exists(),
+       "build_market.py 注入 / 源码树无成品")
+
+    # 2.3.1 / 2.5.1 降级可复现性：冻结基线随包、演示标注、一致性门纳入总检。
+    bl = ROOT / "contracts" / "degraded-baseline.json"
+    bobj = json.loads(bl.read_text(encoding="utf-8")) if bl.is_file() else {}
+    allsrc = (ROOT / "tools" / "verify_all.py").read_text(encoding="utf-8")
+    ok("降级冻结基线随包且演示数据已标注（2.5.1）",
+       bobj.get("demo") is True and "演示" in bobj.get("demo_notice", "")
+       and "DEGRADED-BASELINE.json" in bm, bl.name)
+    ok("降级基线一致性门已纳入全量总检",
+       "check_degraded_parity.py" in allsrc
+       and (ROOT / "tools" / "check_degraded_parity.py").is_file(),
+       "verify_all.py / check_degraded_parity.py")
+
     failed = [c for c in checks if not c[1]]
     print("绘卷上架门（%d 项判据）" % len(checks))
     for name, passed, detail in checks:

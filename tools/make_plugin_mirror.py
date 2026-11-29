@@ -37,6 +37,7 @@ MAP = [
     ("LICENSE", "LICENSE"),
     ("NOTICE", "NOTICE"),
     ("PROVENANCE.md", "PROVENANCE.md"),
+    ("COMMERCIAL.md", "COMMERCIAL.md"),
     ("README.md", "README.md"),
     ("CHANGELOG.md", "CHANGELOG.md"),
     ("RUNNING.md", "RUNNING.md"),

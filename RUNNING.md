@@ -6,7 +6,7 @@
 
 - Python 3.9+，仅用标准库，零第三方依赖；不需要安装、不需要外部账号或授权。
 - 入口二选一：平台包 `python scripts/run.py <cmd>`；已安装包 `python -m huijuan <cmd>`。
-- 运行环境若没有 Python，按 `@references/10-degraded-mode.md` 手工核验，输出格式与 CLI 一致。
+- 运行环境若没有 Python，先读包根 `DEGRADED-BASELINE.json` 做冻结回放（随包四个演示样例可确定性复现三数），用户自己的项目再按 `@references/10-degraded-mode.md` 手工核验；输出格式与 CLI 一致。
 - `doctor` 永远是第一条命令；退出码 3 表示环境降级，不阻断 P0–P6。
 
 ## 2. 权限与写入范围
@@ -29,6 +29,8 @@
 - `python scripts/run.py run --project examples/comic-mini --json`
 - 四个样例的「应跑 / 实跑 / 未判定」三数期望：漫画 31/31/0、插画 10/10/0、海报 18/18/0、传单 18/18/0。
 - 交付清单固定带 `ai_generated: true`；判不了的门记 `null`，`null` 不算通过。
+- 无 Python 环境：包根 `DEGRADED-BASELINE.json` 是四个**演示样例**的逐门证据冻结副本（标 `demo: true`），由 `tools/freeze_baseline.py` 从 CLI 实跑导出、`tools/check_degraded_parity.py` 逐门比对防漂移。它证明降级回放与 CLI 同源，不是真实项目的评测成绩，也不代表平台云端一定装有 Python；用户新项目按 `scripts/huijuan/gates/*.json` 现场判定。
+- 平台包专属的 `PLATFORM-DELIVERY.md` 列明收费范围、与源码版的实际差异、商用合规台账与版本维护记录；源码仓不含该成品文件。
 
 ## 5. 收费与额外费用
 

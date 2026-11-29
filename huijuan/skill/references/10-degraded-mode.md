@@ -6,23 +6,37 @@
 
 开放平台的付费资产在云端运行并加密防护。运行环境可能没有 Python 3.9+，也可能不允许执行 `scripts/` 下的代码。绘卷的判据是**纯数据与几何约束**，不依赖模型推理，所以即使不能跑 CLI，也必须能给出同样诚实的结果。
 
+## 0. 先读冻结基线
+
+包根 `DEGRADED-BASELINE.json` 是四个随包演示样例的**逐门证据冻结副本**，由 `tools/freeze_baseline.py` 从 `python -m huijuan gate` 实跑导出；`tools/check_degraded_parity.py` 每次验收都会重跑 CLI 并逐门比对，判据或代码变化会判红并要求重新冻结，不会静默漂移。
+
+**先判断当前任务是不是随包演示样例**：
+
+- 是（`examples/comic-mini`、`illust-1`、`poster-a3`、`flyer-a5`）→ 直接进入**冻结回放**：按该样例的 `entries` 逐门输出 `gate | verdict | evidence | attribution | status_class`，三数直接取 `counts`，不重新计算、不凭记忆补写。四个样例的三数由此**确定性复现**：31/31/0、10/10/0、18/18/0、18/18/0。
+- 不是（用户自己的项目）→ 走下面的**手工核验模式**，按门表现场判定，结果取决于输入，不得套用上表三数。
+
+> 基线头部 `demo: true` 与 `demo_notice` 是强制标注：这些是演示数据，不是真实项目的评测成绩，不得作为效果宣传或成功记录（公约 2.5.1）。
+
+这一节解决的是「降级模式下能否稳定复现三数」：对随包样例，答案来自**包内可自证的冻结证据 + 本地一致性门**，不需要先在平台云端实测一遍。诚实边界：它证明的是「降级回放与 CLI 同源」，不是「平台一定装了 Python」；云端是否有解释器由平台环境决定，与本判定路径无关。
+
 ## 探测顺序
 
 1. 先试平台技能包入口：`python scripts/run.py doctor`。
 2. 再试已安装包 / 源码树入口：`python -m huijuan doctor`。
-3. 两者都不可用（命令不存在、解释器缺失、沙箱禁止执行）→ 进入**手工核验模式**，不要报错退出，也不要假装跑过。
+3. 两者都不可用（命令不存在、解释器缺失、沙箱禁止执行）→ 进入降级路径，**不要报错退出，也不要假装跑过**。
 
 `doctor` 返回退出码 3 属于**环境降级**，不是失败，P0–P6 仍可继续。
 
-## 手工核验模式
+## 手工核验模式（用户自己的项目）
 
 按以下顺序读包内文件，全部是纯 JSON / Markdown，不需要任何第三方库：
 
 1. `templates/index.json` —— 选模板，取画布、dpi、出血、安全距、色彩空间。
 2. `references/01-contracts.md`、`references/02-layout-system.md` —— 三张合同与版面字段口径。
-3. `references/05-gates.md` 与 `scripts/huijuan/gates/*.json` —— 41 道门的阈值与判据定义；**阈值只认 JSON，不凭记忆**。
+3. `references/05-gates.md` 与 `scripts/huijuan/gates/*.json` —— 41 道门的阈值与判据定义；**阈值只认 JSON，不凭记忆**。每门的 `kinds`、`status_class`、`threshold`、`evidence`、`attribution` 都是声明式字段，可直接按表逐项查值。
 4. `references/06-print.md`、`references/07-typography.md`、`references/08-licensing.md` —— 印前、字形容量、许可档位。
 5. `references/03-prompt-rules.md` —— 双语提示词写法。
+6. `DEGRADED-BASELINE.json` —— 取输出契约范例：逐门字段、三数口径、`criteria_digest` 形态。
 
 ## 判定规则（与 CLI 完全一致）
 
@@ -49,4 +63,6 @@
 
 ## 验收
 
-无论走 CLI 还是手工模式，四个样例的三数口径一致：漫画 31/31/0、插画 10/10/0、海报 18/18/0、传单 18/18/0。若手工模式无法复现某个数，如实写出差异与原因，不要抹平。
+- 随包四个演示样例：走冻结回放，三数固定为 31/31/0、10/10/0、18/18/0、18/18/0；`tools/check_degraded_parity.py` 保证基线与 CLI 逐门一致。
+- 用户新项目：走手工核验，三数如实报出；若无法复现某个数，写出差异与原因，不要抹平。
+- 两种模式的输出格式、三数口径、`ai_generated: true` 标识完全一致。

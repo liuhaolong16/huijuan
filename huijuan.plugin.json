@@ -1,13 +1,19 @@
 {
   "schema": "huijuan.plugin/1",
   "name": "huijuan-provider",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "kind": "provider",
   "entry": {
     "cli": "bin/huijuan.mjs",
     "caps_file": "huijuan.caps.json"
   },
-  "capabilities": ["render.image", "layout.validate", "asset.store", "job.queue", "model.list"],
+  "capabilities": [
+    "render.image",
+    "layout.validate",
+    "asset.store",
+    "job.queue",
+    "model.list"
+  ],
   "transport": {
     "http": {
       "health": "/health",

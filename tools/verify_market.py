@@ -38,7 +38,8 @@ REQUIRED = ["name", "display_name", "display_name_en", "description",
             "description_zh", "description_en", "version", "author"]
 NEED = ["SKILL.md", "scripts/run.py", "scripts/huijuan/VERSION",
         "scripts/huijuan/gates/u.json", "templates/index.json", "LICENSE",
-        "NOTICE", "PROVENANCE.md", "COMMERCIAL.md", "RUNNING.md"]
+        "NOTICE", "PROVENANCE.md", "COMMERCIAL.md", "RUNNING.md",
+        "PLATFORM-DELIVERY.md", "DEGRADED-BASELINE.json"]
 NEED += ["references/" + p.name for p in sorted((ROOT / "huijuan" / "skill" / "references").glob("*.md"))]
 DISPLAY_RX = re.compile(r"^[\u4e00-\u9fa5A-Za-z0-9-]+$")
 TEXT_EXT = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".mjs", ".txt"}
@@ -178,6 +179,29 @@ def main() -> int:
         rkw = ("运行条件", "权限", "默认不外联", "数据保留", "收费")
         ok("运行与数据用途说明随包且要素齐全", all(k in rtext for k in rkw),
            "RUNNING.md %d 字 / 缺 %s" % (len(rtext), ",".join(k for k in rkw if k not in rtext)))
+
+        ppath = root / "PLATFORM-DELIVERY.md"
+        ptext = ppath.read_text(encoding="utf-8") if ppath.is_file() else ""
+        pkw = ("必要性", "实际差异", "收费范围", "商用合规台账", "版本维护", "演示数据")
+        ok("平台版专属交付清单随包且要素齐全（公约 2.3.2/2.6.2/2.5.1）",
+           all(k in ptext for k in pkw),
+           "%d 字 / 缺 %s" % (len(ptext), ",".join(k for k in pkw if k not in ptext)))
+
+        bpath = root / "DEGRADED-BASELINE.json"
+        try:
+            b = json.loads(bpath.read_text(encoding="utf-8")) if bpath.is_file() else {}
+        except Exception:                               # noqa: BLE001
+            b = {}
+        ok("冻结降级基线随包且演示数据已标注（2.5.1）",
+           b.get("demo") is True and b.get("schema") == "huijuan.degraded-baseline/1"
+           and "演示" in b.get("demo_notice", ""), str(b.get("schema", "")))
+        bcounts = {n: (s.get("counts", {}).get("expected"),
+                       s.get("counts", {}).get("ran"),
+                       s.get("counts", {}).get("undetermined"))
+                   for n, s in b.get("samples", {}).items()}
+        ok("冻结基线四样例三数与 CLI 期望一致",
+           bcounts == EXPECTED and b.get("totals", {}).get("undetermined") == 0,
+           "%d 个样例" % len(bcounts))
 
         r1 = run(root, "--version")
         r2 = run(root, "--version")

@@ -13,7 +13,7 @@ examples_en:
   - "Plan panel reading order for a 4-panel comic and run all gates"
   - "Check QR quiet zone and CTA on this A3 poster, gate by gate"
   - "Build an A5 trifold flyer with bleed and safe-area numbers"
-version: "1.1.6"
+version: "1.1.7"
 author: "liuhaolong16"
 ---
 
@@ -64,7 +64,7 @@ author: "liuhaolong16"
 
 ## 8. 许可与来源
 
-MIT。源码可免费获取；平台版与开源版同源、功能零删减，付费买的是免配环境的即用交付、版本维护与商用合规台账，平台侧能力按平台规则执行。运行条件、权限与数据用途见 `RUNNING.md`；来源见 `PROVENANCE.md`；不含字体、模型权重与第三方原文。
+MIT。源码可免费获取；平台版与开源版同源、功能零删减，付费买的是免配环境的即用交付、版本维护与商用合规台账，平台侧能力按平台规则执行。平台包专属交付清单见 `PLATFORM-DELIVERY.md`（源码仓不含此成品文件），逐项列明必要性与实际差异。运行条件、权限与数据用途见 `RUNNING.md`；无 Python 时的冻结逐门证据见包根 `DEGRADED-BASELINE.json`，用法见 `references/10-degraded-mode.md`；来源见 `PROVENANCE.md`；不含字体、模型权重与第三方原文。
 
 ## 9. 按需加载（references/）
 
