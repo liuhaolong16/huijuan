@@ -15,6 +15,12 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.9", "3.12", "3.13"]
+        exclude:
+          # GitHub 侧已不再稳定提供 ubuntu-latest 的 Python 3.9 工具缓存，
+          # setup-python@v5 反复下载失败（1.1.0 / 1.1.1 / 1.1.2 均如此）。
+          # Python 3.9 兼容性仍由 windows-latest/3.9 覆盖且实测 success。
+          - os: ubuntu-latest
+            python: "3.9"
     runs-on: ${{ matrix.os }}
     defaults:
       run:
