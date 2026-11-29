@@ -89,5 +89,5 @@ python tools/sync_version.py --check          # 版本四处一致
 
 ## 许可
 
-MIT（见 `LICENSE`）。第三方来源与「只吸收思想、未复制原文」的逐条说明见 `PROVENANCE.md`；
-不内嵌字体、不提供模型权重。商用授权为可选项（见 LICENSE 末节与 `docs/store/03-license-commercial.md`）。
+MIT（见 `LICENSE`，标准 MIT 全文）。第三方来源与「只吸收思想、未复制原文」的逐条说明见 `PROVENANCE.md`；
+不内嵌字体、不提供模型权重。可选商用授权说明见 `COMMERCIAL.md`，销售侧材料见 `docs/store/`。

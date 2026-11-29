@@ -21,3 +21,9 @@ examples/**/gates/
 examples/**/dist/
 examples/**/jobs/
 examples/**/.huijuan/run.json
+
+# 打包/构建产物（pip wheel、setuptools 副本）
+build/
+*.egg-info/
+*.whl
+dist/

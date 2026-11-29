@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-商用授权说明（Commercial License，可选）
-
-- 开源许可（上述 MIT）已允许商用，不需要额外付费。
-- 需要以下内容时可另行购买商用授权：① 可直接交甲方法务的书面合规声明与来源台账；
-  ② 版本升级与专属支持；③ 商用交付的责任边界与赔付上限。
-- 商用授权不免除 MIT 许可中「保留版权与许可声明」的义务。
-- 第三方来源与版权见同目录 `NOTICE` 与 `PROVENANCE.md`；本仓库不含任何第三方原文镜像。
