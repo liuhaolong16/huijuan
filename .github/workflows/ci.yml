@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.9", "3.12"]
+        python: ["3.9", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -55,3 +55,11 @@ jobs:
         run: |
           python tools/build_dist.py
           python tools/verify_dist.py
+
+      - name: 上架材料门（frontmatter / 断链 / 许可 / 定价）
+        run: python tools/check_store.py
+
+      - name: 平台专用包 + 干净环境验货
+        run: |
+          python tools/build_market.py
+          python tools/verify_market.py

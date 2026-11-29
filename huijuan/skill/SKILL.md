@@ -1,60 +1,69 @@
 ---
 name: huijuan
-version: "1.0.0"
-description: 绘卷：漫画/插画/海报/传单的静态画面与版面链路——拆格读序、信息层级、出血安全区、二维码合规、双语出图提示词，41 道可失败判据逐条给证据；无插件也能跑完 P0–P6，产出提示词、版式与任务包。不负责出片剪辑（绘梦）与剧本正文（小说线）。
+display_name: 绘卷
+display_name_en: Huijuan
+description: "当用户需要为漫画/条漫拆格排读序、为插画/海报/传单定版式与印前参数，或要求逐条判定「这版能不能过」时使用；按 41 道判据给证据，产出提示词、版式与任务包。不适用于视频剪辑、剧本正文与审美评判。"
+description_zh: "漫画/插画/海报/传单的静态画面与版面链路：41 道可失败判据、18 个模板，判不了记 null，不假绿。"
+description_en: "Static image and layout pipeline for comics, illustrations, posters and flyers: 41 falsifiable gates, 18 templates, honest nulls."
+examples_zh:
+  - "帮我给 4 格条漫排读序，逐格写双语出图提示词，再跑一遍判据"
+  - "这张 A3 海报的二维码静区和 CTA 合规吗？逐门给证据"
+  - "做一张 A5 三折页传单，算出血与安全区，输出可交给执行的任务包"
+examples_en:
+  - "Plan panel reading order for a 4-panel comic and run all gates"
+  - "Check QR quiet zone and CTA on this A3 poster, gate by gate"
+  - "Build an A5 trifold flyer with bleed and safe-area numbers"
+version: "1.1.0"
+author: "liuhaolong16"
 ---
 
 # 绘卷 · huijuan（静态画面与版面）
 
-一句话：**先钉三张合同（规格书/拆格表/门表），再按 P0–P9 推进；判不了记 `null`，不假绿。**
+**先钉三张合同（规格书/拆格表/门表），再按 P0–P9 推进；判不了记 `null`，不假绿。**
 
-## 1. 何时用
+## 1. 何时使用
 
-- 漫画页 / 条漫：拆格、定读序、排页、跨格出血、逐格提示词。
-- 单图插画、活动海报、宣传单/三折页：信息层级、CTA、二维码位、印前参数。
-- 「这版能不能过」「凭什么」——41 门逐条给证据（含判不了的门）。
-- 需要把静态物料交给下游（出片/剪辑）时，只交产物与契约，不交内部状态。
+- 用户说「帮我排分镜／拆格／定读序」「跨格出血怎么算」「这版能不能过？凭什么？逐条给证据」时加载。
+- 用户问「海报／插画／传单的版式合规吗」「二维码静区够不够」「CTA 放哪里」「印前出血多少」时加载。
+- 交给下游（出片/印刷/剪辑）时只交产物与契约。四类形态：`comic` / `illust` / `poster` / `flyer`。
 
-## 2. 不做什么（边界）
+## 2. 何时不要使用
 
 | 请求 | 去哪 |
 |---|---|
-| 出视频、配音、剪辑、运镜、时间轴 | 绘梦 |
-| 写小说正文、剧本、分集 | 小说线（novel / 书梦） |
-| 判「画面好不好看」 | 没有可判代理，交人；本技能只判数据与几何 |
-| 用自己的审美替代判据 | 不允许；门红就是红 |
+| 视频、配音、剪辑、运镜、时间轴 | 绘梦 |
+| 小说正文、剧本、分集 | 小说线 |
+| 判「画面好不好看」/ 用审美替代判据 | 交人；只判数据与几何，门红就是红 |
 
-## 3. 输入（四件，缺一件就问，不要猜）
+## 3. 前置与降级
 
-1. `kind`：`comic / illust / poster / flyer`。
-2. 画布：由模板决定；模板与画布绑定，选错会直接拒绝初始化。
-3. 许可：`license_class`；`research-only` 不许进商业稿。
-4. 是否商用：决定 CTA/联系方式与素材来源的严格程度。
+1. 输入四件，缺一件就问：`kind`、画布（模板定）、`license_class`（`research-only` 不进商业稿）、是否商用。
+2. 入口二选一：平台包 `python scripts/run.py <cmd>`；已安装包 `python -m huijuan <cmd>`。都不可用按 `@references/10-degraded-mode.md` 手工核验。
+3. `doctor` 永远第一条；退出码 3 是环境降级，不阻断，P0–P6 仍可跑完。
 
 ## 4. 三条红线
 
-1. **不许假绿**：`null` 不是通过；交付必须显示「应跑 / 实跑 / 未判定」三数。
-2. **不许假「已生成」**：没有图像产物时 `render` 只出任务包（`state=queued_text`）。
-3. **不许跨项目写**：所有产物落在项目根内；越界直接拒绝。
+1. 不许假绿：`null` 不是通过；交付固定给「应跑 / 实跑 / 未判定」三数。
+2. 不许假「已生成」：无出图执行器时 `render` 只产任务包（`state=queued_text`）。
+3. 不许跨项目写：产物落在项目根内，越界直接拒绝。
 
-## 5. 一遍流程（命令细节见 `huijuan guide`）
+## 5. 步骤
 
-`init → spec → breakdown → layout → prompt → gate → render → export`，收尾看 `deliver.md` 的三数。
-被卡住时先看 `gate` 输出的 `attribution`：`layout` 改坐标、`param` 改参数、`asset` 换素材、`structure` 回拆格表。
+`init → spec → breakdown → layout → prompt → gate → render → export`；`run` 一条命令看三数，收尾看 `deliver.md`。
+命令：`python scripts/run.py <cmd> --project <项目> --page p001`（子命令见 `guide`；示例项目见 `examples/`）。
+卡住时看 `gate` 的 `attribution`：`layout` 改坐标、`param` 改参数、`asset` 换素材、`structure` 回拆格表。
 
-## 6. 判据（只读 `gates/*.json`，代码里零阈值）
+## 6. 判据（阈值只在 `gates/*.json`，代码零阈值）
 
-- 41 门四组：U 文件与图元（8）· C 漫画面（15）· S 序列镜头（8）· P 物料（10）。
-- 按形态裁剪：漫画 ≥2 格 31 门、单格 23 门、插画 10 门、海报/传单 18 门。
-- `status_class` 三态：`frozen` 越阈即红；`provisional` 越阈记 null 并给差值；`uncalibrated` 恒 null。
-- 改阈值 = 改判据：版本 +0.0.1 → 旧门表标「判据已过期」→ CHANGELOG 记明改了什么。**agent 不得自行改阈值。**
+- 41 门四组：U 8 · C 15 · S 8 · P 10；按形态裁剪：漫画 ≥2 格 31、单格 23、插画 10、海报/传单 18。
+- `frozen` 越阈即红；`provisional` 越阈记 null 给差值；`uncalibrated` 恒 null。
+- 改阈值 = 改判据：版本 `+0.0.1` → 旧门表标过期 → CHANGELOG 记明。**agent 不得自行改阈值。**
 
-## 7. 对外契约（插件、商店、第三方都只认这一层）
+## 7. 输出契约与验收
 
-- CLI：`huijuan <cmd> [--json]`，退出码 `0` 绿 / `1` 门红 / `2` 用法错 / `3` 环境缺（已降级）/ `4` 插件不可用（已降级）/ `5` 内部错。
-- JSON 键与退出码由 `contracts/cli.schema.json` 锁死；改键名必须先改契约并让契约测试变红。
-- 无插件时 `doctor` 报 `standalone` 并列出缺什么——**降级不是报错**，P0–P6 仍可跑完。
+固定交付清单（三数、逐门证据、未判定原因、`ai_generated: true`）、CLI 退出码与 JSON 键契约，见 `@references/11-delivery-contract.md`；缺三数即不合格。
+四样例期望：漫画 31/31/0、插画 10/10/0、海报 18/18/0、传单 18/18/0；未判定非 0 如实报出，不得抹平。
 
 ## 8. 许可与来源
 
-MIT。第三方来源与「只吸收思想、未复制原文」的逐条说明见 `PROVENANCE.md`；不含字体、模型权重与第三方原文。
+MIT。源码可免费获取，付费版卖云端即用、维护与合规台账，**不删减任何功能**。来源见 `PROVENANCE.md`；不含字体、模型权重与第三方原文。

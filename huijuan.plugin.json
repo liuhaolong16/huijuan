@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "kind": "provider",
   "entry": {
-    "cli": "bin/huijuan.py",
+    "cli": "bin/huijuan.mjs",
     "caps_file": "huijuan.caps.json"
   },
   "capabilities": ["render.image", "layout.validate", "asset.store", "job.queue", "model.list"],
@@ -35,7 +35,7 @@
     "env": "HUIJUAN_PLUGIN_TOKEN"
   },
   "license": {
-    "code": "Apache-2.0",
+    "code": "MIT",
     "assets": "excluded"
   },
   "_note": "本文件供任何宿主发现绘卷作为 provider（M4 才与 aigc-plugin 真正握手）。M1–M3 只落声明，不改插件。"

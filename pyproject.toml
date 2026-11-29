@@ -4,21 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "huijuan"
-version = "1.0.0"
+version = "1.1.0"
 description = "绘卷 · 静态图像与版面链路（漫画 / 插图 / 海报 / 传单）：41 道可失败判据 + 18 个模板，零第三方依赖"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "huijuan contributors" }]
+authors = [{ name = "liuhaolong16" }]
 keywords = ["comic", "layout", "poster", "flyer", "gates", "agent-skill"]
 classifiers = [
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
 ]
 
 # 运行期零第三方依赖：Python 3.9+ 标准库即可跑完 P0–P6 并出任务包。
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/liuhaolong16/huijuan"
+Repository = "https://github.com/liuhaolong16/huijuan"
+Issues = "https://github.com/liuhaolong16/huijuan/issues"
+Changelog = "https://github.com/liuhaolong16/huijuan/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 image = ["Pillow>=9.0"]

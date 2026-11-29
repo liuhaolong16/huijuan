@@ -1,0 +1,119 @@
+# -*- coding: utf-8 -*-
+"""产出 WorkBuddy 开放平台专用技能 zip（顶层单目录，符合官方技能基础结构）。
+
+与 build_dist.py 的区别：
+  build_dist.py     → 开发者形态：SKILL.md 在 zip 根，平铺
+  build_market.py   → 上架形态：{skill-name}/ 顶层目录，scripts/ 放 Python 内核
+
+产物：dist/huijuan-market-<ver>.zip + 更新 dist/SHA256SUMS（包含 dist 下所有产物）
+校验：tools/verify_market.py
+"""
+from __future__ import annotations
+
+import hashlib
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+VER = (ROOT / "huijuan" / "VERSION").read_text(encoding="utf-8").strip()
+SLUG = "huijuan"
+SKIP_PARTS = {"__pycache__", ".git", ".pytest_cache", "node_modules", "dist"}
+SKIP_EXAMPLE_OUTPUTS = {"pages", "gates", "dist", "jobs"}
+RUN_PY = '''#!/usr/bin/env python3
+"""绘卷平台技能包入口：把 scripts 目录加入 sys.path，复用 python -m huijuan。"""
+import runpy
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+runpy.run_module("huijuan", run_name="__main__")
+'''
+
+
+def add_file(items, arc, src):
+    items.append((arc, src))
+
+
+def add_dir(items, src_dir, arc_prefix, skip_first=None):
+    for p in sorted(src_dir.rglob("*")):
+        if not p.is_file() or any(x in SKIP_PARTS for x in p.parts):
+            continue
+        rel = p.relative_to(src_dir)
+        if skip_first and rel.parts[0] in skip_first:
+            continue
+        items.append(("%s/%s" % (arc_prefix, rel.as_posix()), p))
+
+
+def collect():
+    items = []
+    skill = ROOT / "huijuan" / "skill"
+
+    add_file(items, "%s/SKILL.md" % SLUG, skill / "SKILL.md")
+    add_dir(items, skill / "references", "%s/references" % SLUG)
+    add_dir(items, skill / "templates", "%s/templates" % SLUG)
+
+    # Python 内核进 scripts/：保留 gates / schemas / core / tools / VERSION 与 skill/templates，
+    # 去掉包内重复的 SKILL.md 与 references（顶层已有）。
+    for p in sorted((ROOT / "huijuan").rglob("*")):
+        if not p.is_file() or any(x in SKIP_PARTS for x in p.parts):
+            continue
+        rel = p.relative_to(ROOT / "huijuan")
+        if rel.as_posix() in ("skill/SKILL.md",) or rel.parts[:2] == ("skill", "references"):
+            continue
+        items.append(("%s/scripts/huijuan/%s" % (SLUG, rel.as_posix()), p))
+
+    for p in sorted((ROOT / "examples").rglob("*")):
+        if not p.is_file() or any(x in SKIP_PARTS for x in p.parts):
+            continue
+        rel = p.relative_to(ROOT / "examples")
+        if any(part in SKIP_EXAMPLE_OUTPUTS for part in rel.parts[:-1]):
+            continue
+        items.append(("%s/examples/%s" % (SLUG, rel.as_posix()), p))
+
+    for name in ("README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "PROVENANCE.md",
+                 "COMMERCIAL.md", "SECURITY.md", "SUPPORT.md", "package.json"):
+        p = ROOT / name
+        if p.is_file():
+            add_file(items, "%s/%s" % (SLUG, name), p)
+
+    add_dir(items, ROOT / "docs" / "store", "%s/docs/store" % SLUG)
+    return items
+
+
+def sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main() -> int:
+    DIST.mkdir(exist_ok=True)
+    out = DIST / ("huijuan-market-%s.zip" % VER)
+    items = collect()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("%s/scripts/run.py" % SLUG, RUN_PY)
+        for arc, src in items:
+            z.write(src, arc)
+
+    sums = DIST / "SHA256SUMS"
+    lines = ["%s  %s" % (sha256(p), p.name) for p in sorted(DIST.iterdir())
+             if p.is_file() and p.name != "SHA256SUMS"]
+    sums.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+    tops = sorted({n.split("/")[0] for n in zipfile.ZipFile(out).namelist()})
+    print("✓ 上架包：%s（%d 条目 / %.2f MB）" % (out.name, len(items) + 1, out.stat().st_size / 1024 / 1024))
+    print("  顶层目录：%s" % ", ".join(tops))
+    for line in lines:
+        print("   ", line)
+    if tops != [SLUG]:
+        print("✗ 顶层目录必须是唯一 %s/" % SLUG)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

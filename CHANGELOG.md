@@ -2,6 +2,29 @@
 
 criteria_digest 恒见 `python tools/digest.py`。**改阈值必须记在这里**（改了多少、为什么）。
 
+## 1.1.0（2026-11-29）· WorkBuddy 开放平台上架版
+
+功能与 1.0.0 等价：41 道判据、18 个模板、CLI 契约与退出码零改动。变化只在发行物与平台兼容。
+
+### 平台兼容
+- `SKILL.md` frontmatter 从 3 字段补齐官方必填：`display_name` / `display_name_en` / `description_zh` / `description_en` / `author`，并补 `examples_zh/en` 各 3 条。
+- `description` 改为「当用户…时使用 / 不适用于…」的触发式写法；输出格式固定为交付清单三数契约。
+- 新增 `references/10-degraded-mode.md`：云端无 Python 时按判据 JSON 手工核验，三数口径不变。
+- 新增 `tools/build_market.py` / `tools/verify_market.py`：产出顶层 `{skill-name}/` 的官方结构 zip 并干净环境验货。
+
+### 许可与来源一致性
+- `huijuan.plugin.json` 的 `license.code` 由 `Apache-2.0` 修正为 `MIT`（与主仓一致）；`entry.cli` 指向真实存在的 `bin/huijuan.mjs`。
+- `package.json` 的 `repository.url` 由占位符改为真实仓库；`pyproject.toml` 补 Homepage / Repository / Issues / Changelog。
+- 补齐 `COMMERCIAL.md` 与 README 引用但缺失的 `docs/store/` 全部六个文件。
+- 新增 `tools/check_store.py`：把 frontmatter 必填、显示名字符集、商店断链、canonical URL、许可一致、价格整数区间变成可失败判据，并纳入 `verify_all.py` 与 CI。
+
+### 工程
+- 新增 `SECURITY.md` / `CONTRIBUTING.md` / `SUPPORT.md`、Issue 与 PR 模板、`.github/workflows/release.yml`（打 tag 自动出包发 Release）。
+- CI 矩阵补 Python 3.13，新增上架门与上架包验货。
+
+### 商业模式
+同源不同交付：GitHub 保留 MIT 全功能，平台付费资产 ¥9 一次性买断，卖云端即用、维护与合规台账，不删功能、不做 DRM。详见 `COMMERCIAL.md` 与 `docs/store/04-release-notes.md`。
+
 ## 1.0.0（2026-11-29）· 首个公开发布（可售卖形态）
 
 这是第一个对外版本。内容与 0.2.x 等价，变的是**发行物本身**。

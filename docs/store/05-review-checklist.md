@@ -1,0 +1,61 @@
+# 上架审核自查清单（提交前逐项打勾）
+
+> 官方口径审核约 7 个工作日，走安全扫描 + AI 审核 + 人工抽检三关。提交期间不要反复改包重新上传，会打断流程。**第一版就要把触发条件、输出格式和显示名写死。**
+
+## A. 包结构（解析失败高发区）
+
+- [ ] zip 内**有且仅有一个**顶层目录 `huijuan/`，`SKILL.md` 位于该目录下。
+- [ ] 子目录只用 `references/` `scripts/` `templates/` `assets/`（本项目用前三者 + `examples/`）。
+- [ ] `SKILL.md` 存在且为合法 YAML frontmatter + Markdown 正文。
+- [ ] 无空目录、无 `__pycache__`、无 `.git`、无 `dist/`、无 `node_modules/`。
+- [ ] 无 `.png/.jpg/.ttf/.woff/.zip/.mp4` 等二进制素材（图标在开放平台后台单独上传，不放进技能包）。
+- [ ] 包内无本机绝对路径、无盘符、无家目录路径、无本地文件协议串。
+- [ ] 包内无密钥、token、凭据、私钥、`.env`。
+
+## B. frontmatter（官方必填，缺一即解析失败）
+
+- [ ] `name` = `huijuan`，与顶层目录名一致，纯 ASCII kebab-case。
+- [ ] `display_name` = `绘卷`，`display_name_en` = `Huijuan`。
+- [ ] 显示名**只含中英文、数字与连字符**：无空格、无 emoji、无标点（付费资产显示名解析后表单只读，改要重新打包）。
+- [ ] `description` 写清用途与触发词，且 ≤240 字符（`tools/budget.py` 会判红）。
+- [ ] `description_zh`、`description_en` 均已填。
+- [ ] `version` = `1.1.0`，与 `VERSION` / `pyproject.toml` / `package.json` 一致。
+- [ ] `author` 已填。
+- [ ] `examples_zh` 与 `examples_en` 各 3 条，是用户会说的原话，不是功能列表。
+
+## C. 内容与路由
+
+- [ ] 「何时使用」写的是用户原话场景，不是特性罗列。
+- [ ] 「何时不要使用」明确排除：视频剪辑、剧本正文、审美评判。
+- [ ] 输出格式契约固定：三数（应跑 / 实跑 / 未判定）不可省略，`null` 不算通过。
+- [ ] `render` 无执行器时只产任务包，不写「已生成」。
+- [ ] 云端无 Python 的降级路径已写明，且输出格式与 CLI 一致。
+- [ ] 长内容在 `references/`，`SKILL.md` ≤500 行（house 建议 ≤80 行，超出只警告）。
+- [ ] `SKILL.md` + `references/` 合计 ≤60 KB。
+
+## D. 许可与来源（法务尽调）
+
+- [ ] `LICENSE` 为 MIT 全文、`NOTICE` 存在、`PROVENANCE.md` 存在且 ≥8 条来源。
+- [ ] 所有声明许可的位置一致：`pyproject.toml` / `package.json` / `huijuan.plugin.json` 均为 MIT。
+- [ ] `repository.url` 为真实仓库 `https://github.com/liuhaolong16/huijuan`，无 `example.invalid` 之类占位符。
+- [ ] 第三方来源逐条标「只吸收思想、未复制原文」，无镜像标记。
+- [ ] 不含字体、模型权重、第三方原文、图片素材。
+- [ ] 详情页明示「源码可免费获取，付费不是买功能独占权」。
+
+## E. 付费设置（不可回头）
+
+- [ ] 首次发布即选「付费」→「一次性付费」；**不选免费，不选按月**。
+- [ ] 价格 `9`，为 1–9999 的整数，无小数。
+- [ ] 已确认「付费方式发布后不支持修改」「免费资产不能转付费」。
+- [ ] 详情页已写明 7 天无理由退款、同一资产最多退款 3 次。
+- [ ] 收款账户已完成资料审核 + 微信签约（若后台要求「≥1 个过审资产」，先另发一个免费引流包）。
+
+## F. 自动验收（一条命令）
+
+```bash
+python tools/check_store.py        # 本清单的机器可判部分
+python tools/verify_all.py        # 全量 14 项门
+python tools/build_market.py      # 生成平台专用 zip + SHA256SUMS
+```
+
+三项全绿后再提交。`tools/check_store.py` 覆盖 A/B/D/E 中可自动判定的部分；C 中的语义项仍需人工过一遍。

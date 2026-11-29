@@ -34,6 +34,7 @@ BASE = [
     ("模板索引未过期", [PY, "tools/templates_index.py", "--check"]),
     ("版本四处一致", [PY, "tools/sync_version.py", "--check"]),
     ("CLI 契约测试", [PY, "-m", "unittest", "discover", "-s", "tests", "-p", "test_contract.py"]),
+    ("上架材料门", [PY, "tools/check_store.py"]),
 ]
 SLOW = [
     ("打包 + 校验和", [PY, "tools/build_dist.py"]),

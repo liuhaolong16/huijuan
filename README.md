@@ -73,6 +73,8 @@ python tools/doc_drift.py                     # 文档数字 == 磁盘事实
 python tools/license_scan.py                  # 0 二进制、0 盘符、MIT+NOTICE+PROVENANCE
 python tools/templates_index.py --check       # 模板索引未过期
 python tools/sync_version.py --check          # 版本四处一致
+python tools/check_store.py                   # 上架材料：frontmatter / 断链 / 许可 / 定价
+python tools/verify_all.py                    # 一条命令跑完全部门
 ```
 
 ## 目录速览
@@ -82,12 +84,23 @@ python tools/sync_version.py --check          # 版本四处一致
 | `huijuan/` | Python 包（唯一顶级包）：`core` 探测/阶段/合同/门/报告，`tools` 计算，`skill/` 技能内容 |
 | `huijuan/gates/*.json` | **唯一阈值来源**（代码零阈值） |
 | `huijuan/skill/templates/` | 18 个模板 + 生成的 `index.json` |
-| `huijuan/skill/references/` | 旧 23 门原文 + 新 41 门映射、合同、版式、提示词、模型、印前、字体、许可、接口 |
+| `huijuan/skill/references/` | 判据映射、合同、版式、提示词、模型、印前、字体、许可、接口，以及云端降级模式 |
 | `bin/huijuan.mjs` | Node 包装（商店/插件入口；`version` 不需要 Python） |
 | `tests/` `examples/` `docs/` | 测试、四个样例、安装与判据说明 |
-| `tools/` | 开发门：预算、漂移、许可、索引、版本、产品同步、插件镜像、分发 |
+| `docs/store/` | 上架材料：详情页、来源清单、EULA 草案、发布说明、审核自查、发布 SOP |
+| `tools/` | 开发门：预算、漂移、许可、索引、版本、上架校验、上架包构建与验货 |
+| `SECURITY.md` `CONTRIBUTING.md` `SUPPORT.md` | 漏洞披露、贡献规则、支持渠道 |
+
+## 开放平台上架版（1.1.0）
+
+`tools/build_market.py` 产出符合官方技能基础结构的 `huijuan-market-1.1.0.zip`（顶层唯一目录 `huijuan/`，`scripts/` 放 Python 内核）；`tools/verify_market.py` 在干净临时目录解压后跑通四个样例的三数。
+
+付费资产为 **¥9 一次性买断**。它与本仓库**同源同功能**：不删判据、不锁模板、不做 DRM。付费买的是平台云端即用、免配环境、平台 7 天无理由退款、版本维护与商用合规台账，不是功能独占权。提交前逐项核对 `docs/store/05-review-checklist.md`。
 
 ## 许可
 
-MIT（见 `LICENSE`，标准 MIT 全文）。第三方来源与「只吸收思想、未复制原文」的逐条说明见 `PROVENANCE.md`；
-不内嵌字体、不提供模型权重。可选商用授权说明见 `COMMERCIAL.md`，销售侧材料见 `docs/store/`。
+MIT（见 `LICENSE`，标准 MIT 全文）——MIT 允许销售副本，但不授予独占权；`v1.0.0` 的 MIT 授权永久不可撤回。
+
+权威源码：`https://github.com/liuhaolong16/huijuan`
+
+第三方来源与「只吸收思想、未复制原文」的逐条说明见 `PROVENANCE.md`；不内嵌字体、不提供模型权重。商用授权与付费资产说明见 `COMMERCIAL.md`，销售侧材料见 `docs/store/`（详情页 `01-listing.md`、来源清单 `02-provenance.md`、EULA 草案 `03-license-commercial.md`、发布说明 `04-release-notes.md`、审核自查 `05-review-checklist.md`、发布 SOP `06-publish-sop.md`）。

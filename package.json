@@ -1,8 +1,9 @@
 {
   "name": "huijuan-aigc-skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "绘卷：静态图像与版面链路（漫画格序 / 插图 / 海报 / 传单）。41 道可失败判据 + 18 个模板，无插件也能跑完 P0–P6 并产出提示词、版式与任务包。",
   "license": "MIT",
+  "author": "liuhaolong16",
   "type": "module",
   "bin": {
     "huijuan": "bin/huijuan.mjs"
@@ -19,12 +20,19 @@
     "package.json",
     "README.md",
     "LICENSE",
+    "NOTICE",
+    "PROVENANCE.md",
+    "COMMERCIAL.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "CONTRIBUTING.md",
     "CHANGELOG.md",
     "bin/",
     "huijuan/",
     "tests/",
     "examples/",
-    "docs/"
+    "docs/",
+    "contracts/"
   ],
   "scripts": {
     "version": "node bin/huijuan.mjs version",
@@ -32,7 +40,8 @@
     "test:unit": "python -m unittest discover -s tests -p \"test_*.py\"",
     "test:neg": "python tests/negcontrol/run_all.py",
     "test:accept": "python tests/acceptance.py",
-    "test": "npm run test:unit && npm run test:neg && npm run test:accept"
+    "test:store": "python tools/check_store.py",
+    "test": "npm run test:unit && npm run test:neg && npm run test:accept && npm run test:store"
   },
   "keywords": [
     "aigc",
@@ -44,6 +53,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://example.invalid/huijuan.git"
+    "url": "https://github.com/liuhaolong16/huijuan.git"
+  },
+  "homepage": "https://github.com/liuhaolong16/huijuan#readme",
+  "bugs": {
+    "url": "https://github.com/liuhaolong16/huijuan/issues"
   }
 }

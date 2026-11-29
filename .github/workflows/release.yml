@@ -1,0 +1,41 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装构建依赖（保证 wheel 可产出）
+        run: python -m pip install --upgrade build setuptools
+
+      - name: 全量交付门（含单元测试 / 负控 / 验收 / 分发链）
+        run: python tools/verify_all.py
+
+      - name: 上架门与平台专用包
+        run: |
+          python tools/check_store.py
+          python tools/build_market.py
+          python tools/verify_market.py
+
+      - name: 校验和复核
+        run: sha256sum -c dist/SHA256SUMS
+
+      - name: 发布 Release 资产
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.zip
+            dist/*.whl
+            dist/SHA256SUMS
