@@ -1,4 +1,4 @@
-# 商店详情页文案 · 绘卷 1.1.11
+# 商店详情页文案 · 绘卷 1.1.12
 
 > 提交前逐字段核对 `05-review-checklist.md`。付费资产的显示名解析后在表单里只读，改要重新打包。
 > 本文件是**内部上架材料**，保留在仓库 `docs/store/`，不随平台技能包交付。
@@ -10,7 +10,7 @@
 | name | `huijuan` |
 | display_name | `绘卷-海报条漫排版与印前检查` |
 | display_name_en | `Huijuan-Poster-Comic-Layout-Print-Check` |
-| version | `1.1.11` |
+| version | `1.1.12` |
 | author | `liuhaolong16`（GitHub 账号 ID。公约 2.1.1 只要求主体信息真实有效、及时更新，未要求包内 `author` 与后台认证主体显示名逐字一致；后台展示信息按真实主体填写即可） |
 | 付费模式 | 一次性付费 |
 | 价格 | `6`（整数，单位元） |
@@ -20,21 +20,23 @@
 
 ## 一句话描述（description，路由用）
 
-当用户需要为漫画/条漫拆格排读序、为插画/海报/传单定版式与印前参数，或要求逐条判定「这版能不能过」时使用；面向漫画插画创作者与电商活动运营，按 41 道判据给证据，交付逐格双语提示词、版式与可执行任务包。不适用于视频剪辑、剧本正文与审美评判。
+条漫分格、页漫排页、插画版式、海报设计、传单三折页——当用户要拆格排读序、定版式算出血安全区、查二维码静区与CTA、逐条判定这版能不能过时使用；面向漫画插画创作者与电商活动运营，41 道可失败判据逐条给证据，交付双语出图提示词、规格书、版式参数与可执行任务包。不适用于出图、视频剪辑、剧本正文与审美评判。
 
 ## 简短中文介绍（description_zh）
 
-面向漫画插画创作者与电商活动运营：把静态画面与版面拆成 41 道可失败判据、18 个模板，交付提示词、版式与可执行任务包；判不了记 null，不假绿。
+条漫分格、页漫排页、插画版式、海报设计、传单三折页——面向漫画插画创作者与电商活动运营：把静态画面与版面拆成 41 道可失败判据、18 个模板，交付双语出图提示词、版式参数与可执行任务包；判不了记 null，不假绿。不适用于出图、视频剪辑与审美评判。
 
 ## 简短英文介绍（description_en）
 
-For comic and illustration creators and campaign ops: 41 falsifiable gates and 18 templates that deliver prompts, layouts and executable task packs, with honest nulls.
+Panel planning, page layout, illustration format, poster design, trifold flyers — for comic and illustration creators and campaign ops: 41 falsifiable gates and 18 templates deliver bilingual image prompts, layout specs and executable task packs, with honest nulls. Not for image generation, video editing or aesthetics calls.
 
 > 以上三个字段按《开发者公约》2.2.3 分别写明服务对象、核心能力、适用场景与主要交付结果，不使用「专业 / 全面 / 智能」等泛化词。
 
 ## 详情页正文
 
 **绘卷**把静态物料从「拍脑袋」变成「有合同、有判据、有证据」。先钉三张合同（规格书 / 拆格表 / 门表），再按 P0–P9 推进，每一步都有可失败的判据。
+
+**覆盖这些场景**：条漫分格 / 页漫排页 / 插画版式 / 海报设计 / 传单与三折页 / 二维码静区 / CTA 合规 / 出血与安全区 / 跨格出血 / 逐门证据清单。（关键词便于检索与触发；不产出像素、不剪辑视频、不写剧本正文。）
 
 **它解决什么**
 

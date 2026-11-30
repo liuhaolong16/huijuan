@@ -35,7 +35,7 @@ python tools/verify_all.py           # 全量 19 项门，必须全绿（已含�
 python tools/check_version_drift.py  # 随包文档版本漂移（19 项）
 python tools/check_doc_refs.py       # 文档命令可执行性（15 项）
 python tools/verify_skill.py         # skill-creator 写完自检清单（21 项）
-python tools/build_market.py         # 产出 dist/huijuan-market-1.1.11.zip
+python tools/build_market.py         # 产出 dist/huijuan-market-1.1.12.zip
 python tools/verify_market.py        # 干净目录解压验货（20 项判据，含四样例三数）
 cd dist && sha256sum -c SHA256SUMS   # 清单里是纯文件名，必须在 dist/ 内跑
 ```
@@ -44,7 +44,7 @@ cd dist && sha256sum -c SHA256SUMS   # 清单里是纯文件名，必须在 dist
 
 ## 4. 提交
 
-开放平台后台 → 技能发布管理 → 上传 `huijuan-market-1.1.11.zip` → 填写展示信息（从 `01-listing.md` 复制，含服务对象与主要交付结果）→ 上传图形图标 → 选择「付费 / 一次性付费 / 6」→ 提交审核。
+开放平台后台 → 技能发布管理 → 上传 `huijuan-market-1.1.12.zip` → 填写展示信息（从 `01-listing.md` 复制，含服务对象与主要交付结果）→ 上传图形图标 → 选择「付费 / 一次性付费 / 6」→ 提交审核。
 
 提交前确认三件：认证与微信签约已完成、图标已上传、详情页已明示源码免费获取与平台侧能力不属于另行收费标的。
 

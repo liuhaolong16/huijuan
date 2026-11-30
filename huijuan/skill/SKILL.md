@@ -2,9 +2,9 @@
 name: huijuan
 display_name: 绘卷-海报条漫排版与印前检查
 display_name_en: Huijuan-Poster-Comic-Layout-Print-Check
-description: "当用户需要为漫画/条漫拆格排读序、为插画/海报/传单定版式与印前参数，或要求逐条判定「这版能不能过」时使用；面向漫画插画创作者与电商活动运营，按 41 道判据给证据，交付逐格双语提示词、版式与可执行任务包。不适用于视频剪辑、剧本正文与审美评判。"
-description_zh: "面向漫画插画创作者与电商活动运营：把静态画面与版面拆成 41 道可失败判据、18 个模板，交付提示词、版式与可执行任务包；判不了记 null，不假绿。"
-description_en: "For comic and illustration creators and campaign ops: 41 falsifiable gates and 18 templates that deliver prompts, layouts and executable task packs, with honest nulls."
+description: "条漫分格、页漫排页、插画版式、海报设计、传单三折页——当用户要拆格排读序、定版式算出血安全区、查二维码静区与CTA、逐条判定这版能不能过时使用；面向漫画插画创作者与电商活动运营，41 道可失败判据逐条给证据，交付双语出图提示词、规格书、版式参数与可执行任务包。不适用于出图、视频剪辑、剧本正文与审美评判。"
+description_zh: "条漫分格、页漫排页、插画版式、海报设计、传单三折页——面向漫画插画创作者与电商活动运营：把静态画面与版面拆成 41 道可失败判据、18 个模板，交付双语出图提示词、版式参数与可执行任务包；判不了记 null，不假绿。不适用于出图、视频剪辑与审美评判。"
+description_en: "Panel planning, page layout, illustration format, poster design, trifold flyers — for comic and illustration creators and campaign ops: 41 falsifiable gates and 18 templates deliver bilingual image prompts, layout specs and executable task packs, with honest nulls. Not for image generation, video editing or aesthetics calls."
 examples_zh:
   - "帮我给 4 格条漫排读序，逐格写双语出图提示词，再跑一遍判据"
   - "这张 A3 海报的二维码静区和 CTA 合规吗？逐门给证据"
@@ -13,7 +13,7 @@ examples_en:
   - "Plan panel reading order for a 4-panel comic and run all gates"
   - "Check QR quiet zone and CTA on this A3 poster, gate by gate"
   - "Build an A5 trifold flyer with bleed and safe-area numbers"
-version: "1.1.11"
+version: "1.1.12"
 author: "liuhaolong16"
 ---
 

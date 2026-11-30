@@ -1,6 +1,6 @@
 {
   "schema": "huijuan.degraded-baseline/1",
-  "version": "1.1.11",
+  "version": "1.1.12",
   "purpose": "无 Python 环境下的降级验收基线：逐门回放冻结证据，三数由数据确定性统计得出。",
   "demo": true,
   "demo_notice": "本文件只覆盖随包四个演示样例，属于演示数据，不是真实项目的评测成绩，不得作为效果宣传或成功记录（公约 2.5.1）。用户新项目仍按 gates/*.json 现场判定。",
