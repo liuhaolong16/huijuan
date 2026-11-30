@@ -1,4 +1,4 @@
-# 商店详情页文案 · 绘卷 1.1.10
+# 商店详情页文案 · 绘卷 1.1.11
 
 > 提交前逐字段核对 `05-review-checklist.md`。付费资产的显示名解析后在表单里只读，改要重新打包。
 > 本文件是**内部上架材料**，保留在仓库 `docs/store/`，不随平台技能包交付。
@@ -8,9 +8,9 @@
 | 字段 | 值 |
 |---|---|
 | name | `huijuan` |
-| display_name | `绘卷-静态版面与印前判据` |
-| display_name_en | `Huijuan-Layout-Print-Gates` |
-| version | `1.1.10` |
+| display_name | `绘卷-海报条漫排版与印前检查` |
+| display_name_en | `Huijuan-Poster-Comic-Layout-Print-Check` |
+| version | `1.1.11` |
 | author | `liuhaolong16`（GitHub 账号 ID。公约 2.1.1 只要求主体信息真实有效、及时更新，未要求包内 `author` 与后台认证主体显示名逐字一致；后台展示信息按真实主体填写即可） |
 | 付费模式 | 一次性付费 |
 | 价格 | `6`（整数，单位元） |
